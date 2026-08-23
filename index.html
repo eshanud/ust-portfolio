@@ -465,49 +465,47 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 }
 .work-hd .cnt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-meta); white-space: nowrap; padding-bottom: 6px; }
 
-/* lead project */
-.lead-proj { display: block; border-top: 1px solid var(--ink); padding-top: 26px; margin-bottom: 76px; }
-.lead-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-bottom: 26px; }
-.lead-head .no { font-family: var(--mono); font-size: 11px; letter-spacing: .13em; color: var(--accent-ink); font-weight: 600; }
-.lead-head h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); letter-spacing: -.035em; font-weight: 600; line-height: 1.1; margin-top: 8px; }
-.lead-head .sb { font-size: 14.5px; color: var(--ink-3); margin-top: 6px; letter-spacing: -.01em; }
-.lead-head .rt { text-align: right; min-width: 200px; }
-.lead-head .rt .m { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-meta); display: block; line-height: 1.9; }
-@media (max-width: 760px) { .lead-head .rt { text-align: left; } }
+/* Four projects, equal weight — 2x2 so each gets real presence */
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 56px 40px; }
+@media (max-width: 760px) { .proj-grid { grid-template-columns: 1fr; gap: 44px; } }
 
-.shot {
-  position: relative; overflow: hidden;
-  border: 1px solid var(--line); border-radius: var(--r-lg);
-  background: var(--paper-sink);
-  aspect-ratio: 16/9;
+.proj { display: block; border-top: 1px solid var(--ink); padding-top: 20px; }
+.proj .no {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em;
+  color: var(--ink-meta);
 }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left;
-  transform: scale(1.005); transition: transform .9s var(--ease); }
-.lead-proj:hover .shot img { transform: scale(1.028); }
-.lead-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; flex-wrap: wrap; }
-.lead-foot .tags { display: flex; flex-wrap: wrap; gap: 0 14px; }
-.lead-foot .tags span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-meta); position: relative; }
-.lead-foot .tags span + span::before { content:''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%); width: 2.5px; height: 2.5px; border-radius: 50%; background: var(--line-2); }
-
-/* secondary grid */
-.proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 34px; }
-@media (max-width: 980px) { .proj-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; } }
-@media (max-width: 620px) { .proj-grid { grid-template-columns: 1fr; gap: 34px; } }
-
-.proj { display: block; border-top: 1px solid var(--line); padding-top: 18px; }
-.proj .no { font-family: var(--mono); font-size: 10px; letter-spacing: .13em; color: var(--ink-meta); }
-.proj h4 { font-size: 17.5px; font-weight: 600; letter-spacing: -.026em; margin-top: 7px; }
-.proj .sb { font-size: 13px; color: var(--ink-3); margin-top: 3px; letter-spacing: -.008em; line-height: 1.45; }
+.proj h4 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 600;
+  letter-spacing: -.03em; line-height: 1.12; margin-top: 8px;
+}
+.proj .sb { font-size: 14px; color: var(--ink-3); margin-top: 4px; letter-spacing: -.01em; line-height: 1.45; }
 .proj .thumb {
-  margin-top: 16px; overflow: hidden; border-radius: var(--r-md);
-  border: 1px solid var(--line); background: var(--paper-sink); aspect-ratio: 4/3;
+  margin-top: 18px; overflow: hidden; border-radius: var(--r-md);
+  border: 1px solid var(--line); background: var(--paper-sink); aspect-ratio: 16/10;
 }
-.proj .thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.005); transition: transform .9s var(--ease); }
-.proj:hover .thumb img { transform: scale(1.035); }
-.proj .tags { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 13px; }
-.proj .tags span { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-meta); position: relative; }
-.proj .tags span + span::before { content:''; position: absolute; left: -7px; top: 50%; transform: translateY(-50%); width: 2.5px; height: 2.5px; border-radius: 50%; background: var(--line-2); }
-.proj .arrow { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); transition: color .3s var(--ease); }
+.proj .thumb img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top left;
+  transform: scale(1.005); transition: transform .9s var(--ease);
+}
+.proj:hover .thumb img { transform: scale(1.032); }
+.proj .desc {
+  font-size: 14px; line-height: 1.6; color: var(--ink-2);
+  margin-top: 16px; max-width: 48ch;
+}
+.proj .tags { display: flex; flex-wrap: wrap; gap: 0 13px; margin-top: 14px; }
+.proj .tags span {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-meta); position: relative;
+}
+.proj .tags span + span::before {
+  content:''; position: absolute; left: -7.5px; top: 50%; transform: translateY(-50%);
+  width: 2.5px; height: 2.5px; border-radius: 50%; background: var(--line-2);
+}
+.proj .arrow {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 14px;
+  font-size: 13px; font-weight: 500; color: var(--ink-3);
+  transition: color .3s var(--ease);
+}
 .proj .arrow .ar { transition: transform .3s var(--ease); }
 .proj:hover .arrow { color: var(--accent-ink); }
 .proj:hover .arrow .ar { transform: translate(2px,-2px); }
@@ -731,38 +729,25 @@ h1.display    { animation-delay: .13s; }
       <span class="cnt">04 Projects</span>
     </div>
 
-    <!-- 01 — lead -->
-    <a class="lead-proj rv" href="Cards/voltfleet.html">
-      <div class="lead-head">
-        <div>
-          <span class="no">01 — VoltFleet</span>
-          <h3>EV Fleet Management &amp; Connected Vehicle Experience</h3>
-          <p class="sb">117 EVs across five disconnected tools and 33.7% downtime — consolidated into one
-             operations dashboard that ranks urgency instead of dumping telemetry.</p>
-        </div>
-        <div class="rt">
-          <span class="m">Role · Product Design, IA, UI</span>
-          <span class="m">System · 8 screens, tokenised</span>
-          <span class="m">Year · 2025</span>
-        </div>
-      </div>
-      <div class="shot">
-        <img src="img/voltfleet-dash.webp" alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue" loading="lazy" width="1800" height="1013" />
-      </div>
-      <div class="lead-foot">
-        <div class="tags">
-          <span>EV</span><span>Dashboard</span><span>Design System</span><span>HMI Exploration</span>
-        </div>
-        <span class="case-link">View Case Study
-          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-        </span>
-      </div>
-    </a>
-
-    <!-- 02 / 03 / 04 -->
+    <!-- four projects, equal weight -->
     <div class="proj-grid" id="works">
 
-      <a class="proj rv" href="#contact">
+      <a class="proj rv" href="Cards/voltfleet.html">
+        <span class="no">01</span>
+        <h4>VoltFleet</h4>
+        <p class="sb">EV Fleet Management &amp; Connected Vehicle Experience</p>
+        <div class="thumb">
+          <img src="img/voltfleet-dash.webp" alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue" loading="lazy" width="1800" height="1013" />
+        </div>
+        <p class="desc">117 EVs across five disconnected tools and 33.7% downtime — consolidated
+           into one operations dashboard that ranks urgency instead of dumping telemetry.</p>
+        <div class="tags"><span>EV</span><span>Dashboard</span><span>Design System</span><span>HMI</span></div>
+        <span class="arrow">View case study
+          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+      </a>
+
+      <a class="proj rv d1" href="#contact">
         <span class="no">02</span>
         <h4>CareSmartz360</h4>
         <p class="sb">Enterprise Operations Platform</p>
@@ -772,38 +757,45 @@ h1.display    { animation-delay: .13s; }
             <span class="pl">Cover to be added</span>
           </div>
         </div>
+        <p class="desc">Scheduling, caregiver records and billing spread across separate screens —
+           restructured around the daily operational decisions staff actually make.</p>
         <div class="tags"><span>Enterprise</span><span>Operations</span><span>Web App</span></div>
         <span class="arrow">Case study in progress
-          <svg class="ar" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
         </span>
       </a>
 
-      <a class="proj rv d1" href="Cards/capiciti.html">
+      <a class="proj rv d2" href="Cards/capiciti.html">
         <span class="no">03</span>
         <h4>SimpleCITI</h4>
         <p class="sb">Complex Financial Product Experience</p>
         <div class="thumb">
           <img src="img/simpleciti-cover.png" alt="SimpleCITI — commercial real estate lending pipeline dashboard" loading="lazy" />
         </div>
+        <p class="desc">Loan officers lost 20–30 minutes each morning working out which deal was
+           at risk — a pipeline view that surfaces an LTV signal competitors don't show.</p>
         <div class="tags"><span>Fintech</span><span>Dashboard</span><span>Risk Signals</span></div>
         <span class="arrow">View case study
-          <svg class="ar" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
         </span>
       </a>
 
-      <a class="proj rv d2" href="Cards/gpay.html">
+      <a class="proj rv d3" href="Cards/gpay.html">
         <span class="no">04</span>
         <h4>GPay</h4>
         <p class="sb">Payment Failure &amp; Recovery States</p>
         <div class="thumb">
           <img src="img/gpay-cover.png" alt="GPay — UPI payment failure state redesign" loading="lazy" />
         </div>
+        <p class="desc">A failed UPI screen looks identical whether money is safe or stuck — a
+           state-aware layer with a live refund tracker that tells you which it is.</p>
         <div class="tags"><span>Payments</span><span>State Design</span><span>Mobile</span></div>
         <span class="arrow">View case study
-          <svg class="ar" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
         </span>
       </a>
 
+    </div>
     </div>
   </div>
 </section>
