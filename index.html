@@ -747,8 +747,28 @@ h1.display    { animation-delay: .13s; }
         </span>
       </a>
 
+      <!-- 02 — HMI. PLACEHOLDER: files to be supplied. Replace the .ph-tile with
+           an <img>, and swap the subtitle, description, tags and href. -->
       <a class="proj rv d1" href="#contact">
         <span class="no">02</span>
+        <h4>HMI</h4>
+        <p class="sb">In-Vehicle Interface Exploration</p>
+        <div class="thumb">
+          <div class="ph-tile">
+            <span class="bx"></span>
+            <span class="pl">Cover to be added</span>
+          </div>
+        </div>
+        <p class="desc">Placeholder — in-vehicle HMI exploration. Screens, flows and
+           description to be added.</p>
+        <div class="tags"><span>Automotive</span><span>HMI</span><span>Interaction</span></div>
+        <span class="arrow">Case study in progress
+          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+      </a>
+
+      <a class="proj rv d2" href="#contact">
+        <span class="no">03</span>
         <h4>CareSmartz360</h4>
         <p class="sb">Enterprise Operations Platform</p>
         <div class="thumb">
@@ -765,8 +785,8 @@ h1.display    { animation-delay: .13s; }
         </span>
       </a>
 
-      <a class="proj rv d2" href="Cards/capiciti.html">
-        <span class="no">03</span>
+      <a class="proj rv d3" href="Cards/capiciti.html">
+        <span class="no">04</span>
         <h4>SimpleCITI</h4>
         <p class="sb">Complex Financial Product Experience</p>
         <div class="thumb">
@@ -775,21 +795,6 @@ h1.display    { animation-delay: .13s; }
         <p class="desc">Loan officers lost 20–30 minutes each morning working out which deal was
            at risk — a pipeline view that surfaces an LTV signal competitors don't show.</p>
         <div class="tags"><span>Fintech</span><span>Dashboard</span><span>Risk Signals</span></div>
-        <span class="arrow">View case study
-          <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-        </span>
-      </a>
-
-      <a class="proj rv d3" href="Cards/gpay.html">
-        <span class="no">04</span>
-        <h4>GPay</h4>
-        <p class="sb">Payment Failure &amp; Recovery States</p>
-        <div class="thumb">
-          <img src="img/gpay-cover.png" alt="GPay — UPI payment failure state redesign" loading="lazy" />
-        </div>
-        <p class="desc">A failed UPI screen looks identical whether money is safe or stuck — a
-           state-aware layer with a live refund tracker that tells you which it is.</p>
-        <div class="tags"><span>Payments</span><span>State Design</span><span>Mobile</span></div>
         <span class="arrow">View case study
           <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
         </span>
@@ -806,39 +811,49 @@ h1.display    { animation-delay: .13s; }
     <h2 class="also-hd rv" id="also-hd">Other projects and collaborations.</h2>
   </div>
 
-  <!-- PLACEHOLDERS — swap title / discipline / year, and drop a cover image
-       into .also-thumb in place of the .also-ph tile when you have one. -->
-  <div class="also-rail" aria-hidden="true">
+  <!-- The first set is the real one. The second is a verbatim duplicate that
+       exists only so the marquee loops seamlessly — it is inert and hidden from
+       assistive tech so the GPay link is not announced or focusable twice.
+       PLACEHOLDER cards are <span>, not <a>: they go nowhere yet, so they must
+       not be focusable. Swap one to <a href="..."> when it has a destination. -->
+  <div class="also-rail">
     <div class="also-track">
       <span class="also-set">
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">01</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">02</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">03</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">04</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">05</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">06</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
+        <a class="also-card" href="Cards/gpay.html">
+          <span class="also-thumb">
+            <img src="img/gpay-cover.png" alt="GPay — UPI payment failure state redesign" loading="lazy" />
+          </span>
+          <span class="also-t">GPay</span><span class="also-m">Payments · UPI · 2026</span></a>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">02</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">03</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">04</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">05</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">06</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
       </span>
-      <span class="also-set">
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">01</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">02</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">03</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">04</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">05</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
-        <a class="also-card" href="#"><span class="also-thumb"><span class="also-ph">06</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></a>
+      <span class="also-set" aria-hidden="true" inert>
+        <span class="also-card">
+          <span class="also-thumb">
+            <img src="img/gpay-cover.png" alt="" loading="lazy" />
+          </span>
+          <span class="also-t">GPay</span><span class="also-m">Payments · UPI · 2026</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">02</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">03</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">04</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">05</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+        <span class="also-card"><span class="also-thumb"><span class="also-ph">06</span></span>
+          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
       </span>
     </div>
+  </div>
   </div>
 </section>
 
