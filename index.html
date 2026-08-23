@@ -592,8 +592,8 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
    CONTACT / FOOTER
    ========================================================================== */
 .contact { border-top: 1px solid var(--ink); padding: 104px 0 88px; }
-.contact .grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 64px; align-items: end; }
-@media (max-width: 860px) { .contact { padding: 76px 0 64px; } .contact .grid { grid-template-columns: 1fr; gap: 34px; align-items: start; } }
+.contact .grid { display: grid; grid-template-columns: minmax(0, 62ch); gap: 64px; }
+@media (max-width: 860px) { .contact { padding: 76px 0 64px; } .contact .grid { grid-template-columns: 1fr; gap: 34px; } }
 .contact h2 { font-size: clamp(2rem,4.2vw,3.4rem); letter-spacing: -.04em; line-height: 1.08; font-weight: 600; margin: 16px 0 22px; text-wrap: balance; }
 .contact p { font-size: 15.5px; color: var(--ink-2); line-height: 1.62; max-width: 44ch; }
 .mailto {
@@ -605,16 +605,6 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 .mailto .ar { transition: transform .35s var(--ease); }
 .mailto:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .mailto:hover .ar { transform: translate(3px,-3px); }
-.clist { display: flex; flex-direction: column; gap: 2px; }
-.clist a {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 13px 0; border-bottom: 1px solid var(--line);
-  font-size: 14.5px; color: var(--ink-2);
-  transition: color .3s var(--ease), padding-left .35s var(--ease);
-}
-.clist a .ar { color: var(--ink-4); transition: transform .3s var(--ease), color .3s var(--ease); }
-.clist a:hover { color: var(--ink); padding-left: 8px; }
-.clist a:hover .ar { transform: translate(2px,-2px); color: var(--accent-ink); }
 
 footer { border-top: 1px solid var(--line); padding: 26px 0 34px; }
 footer .fi { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; }
@@ -1050,16 +1040,6 @@ h1.display    { animation-delay: .13s; }
         <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
       </a>
     </div>
-    <div class="clist rv d2">
-      <a href="Eshanki-UD-Resume.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)
-        <svg class="ar" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-      <a href="#" data-placeholder="linkedin">LinkedIn
-        <svg class="ar" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-      <a href="#" data-placeholder="behance">Behance
-        <svg class="ar" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-      <a href="https://eshanud.github.io" target="_blank" rel="noopener">Full portfolio archive
-        <svg class="ar" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-    </div>
   </div>
 </section>
 
@@ -1152,11 +1132,6 @@ h1.display    { animation-delay: .13s; }
       else { raf = null; }
     }
   }
-
-  /* placeholder links shouldn't jump the page --------------------------- */
-  document.querySelectorAll('a[data-placeholder]').forEach(function (a) {
-    a.addEventListener('click', function (ev) { ev.preventDefault(); });
-  });
 })();
 </script>
 
