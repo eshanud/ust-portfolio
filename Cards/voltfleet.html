@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<!-- saved from url=(0132)file:///C:/Users/hp/AppData/Local/Packages/CLAUDE~1/LOCALC~1/Roaming/Claude/LOCAL-~1/3B7996~1/C58408~1/LOCAL_~4/outputs/VOLTFL~4.HTM -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltFleet — Electric Fleet Operations Dashboard · Case Study</title>
+<meta name="description" content="VoltFleet consolidates 5 fragmented fleet tools into one operations dashboard for 117 vehicles — research, information architecture, and screen design for enterprise fleet ops." />
+<meta property="og:title" content="VoltFleet — Electric Fleet Operations Dashboard · Case Study" />
+<meta property="og:description" content="Consolidating 5 fragmented fleet tools into one operations dashboard for 117 vehicles." />
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:      #0D9E55;
+  --green-lt:   #E8F7EF;
+  --green-bd:   #B6E4CC;
+  --green-dk:   #0A7A42;
+  --red:        #D63030;
+  --red-lt:     #FEF0EF;
+  --red-bd:     #F5C1BD;
+  --amber:      #C47B1A;
+  --amber-lt:   #FEF8ED;
+  --amber-bd:   #F5D78E;
+  --nav-bg:     #0E1A13;
+  --bg:         #F5F7F6;
+  --panel:      #FFFFFF;
+  --panel-2:    #F9FBFA;
+  --border:     #E0E9E4;
+  --text:       #0E1A13;
+  --text-2:     #3D5748;
+  --text-3:     #7A9A87;
+  --text-4:     #B0C8BC;
+  --sidebar-w:  220px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;}
+
+/* ── SHELL ── */
+.page-wrap{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:fixed;top:0;left:0;height:100vh;
+  padding:44px 0 44px 28px;
+  display:flex;flex-direction:column;
+  z-index:100;background:var(--panel);
+  border-right:1px solid var(--border);
+}
+.sidebar-logo{font-size:13px;font-weight:700;color:var(--green);margin-bottom:6px;letter-spacing:-0.2px;}
+.sidebar-tagline{font-size:10px;color:var(--text-4);font-weight:400;margin-bottom:36px;line-height:1.4;}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;list-style:none;}
+.sidebar-nav a{display:block;font-size:13px;font-weight:400;color:var(--text-3);text-decoration:none;padding:5px 0;transition:color .15s;line-height:1.4;}
+.sidebar-nav a:hover{color:var(--text);}
+.sidebar-nav a.active{font-weight:700;color:var(--text);}
+.sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px;}
+.sb-read-time{font-size:11px;color:var(--text-4);font-weight:400;line-height:1.5;}
+.sb-read-time span{display:block;font-size:11.5px;font-weight:700;color:var(--text-3);margin-bottom:1px;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;max-width:calc(var(--sidebar-w) + 740px + 80px);}
+.section{padding:80px 60px;border-bottom:1px solid var(--border);position:relative;z-index:1;}
+.section:last-child{border-bottom:none;}
+.section-alt{background:var(--panel);}
+
+/* ── HERO ── */
+#overview{
+  padding-top:60px;padding-bottom:60px;
+  background:linear-gradient(150deg,#edf7f2 0%,#ffffff 55%);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:12px;}
+h1{font-size:clamp(36px,5.5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-2px;color:var(--text);margin-bottom:20px;}
+h1 em{font-style:normal;color:var(--green);}
+h2{font-size:clamp(24px,3.5vw,34px);font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--text);margin-bottom:22px;}
+h3{font-size:19px;font-weight:700;letter-spacing:-0.3px;color:var(--text);margin-bottom:10px;margin-top:40px;}
+h3:first-child{margin-top:0;}
+p{font-size:15.5px;color:var(--text-2);font-weight:400;margin-bottom:18px;line-height:1.75;}
+p:last-child{margin-bottom:0;}
+p strong{color:var(--text);font-weight:600;}
+em{color:var(--text);font-style:italic;}
+
+/* ── META STRIP ── */
+/* ── DESIGN SYSTEM · real Figma exports ── */
+.dsf{display:flex;flex-direction:column;gap:26px;margin-top:26px;}
+.dsf-figcap{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.6;color:var(--text-3);background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 16px;}
+.dsf-chip{flex-shrink:0;font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-dk);background:var(--green-lt);border:1px solid var(--green-bd);border-radius:5px;padding:3px 8px;}
+.dsf-item{margin:0;}
+.dsf-item img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(14,26,19,.05);}
+.dsf-item figcaption{font-size:12.5px;line-height:1.65;color:var(--text-3);margin-top:10px;max-width:760px;}
+.dsf-item figcaption b{color:var(--text);font-weight:700;}
+.myrole{margin-top:24px;border:1px solid var(--border);border-left:3px solid var(--green);border-radius:10px;background:#fff;padding:16px 20px 18px;max-width:760px;}
+.myrole-lbl{font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-4);margin-bottom:11px;}
+.myrole-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.myrole-tags span{font-size:12px;font-weight:600;color:var(--text-2);background:var(--green-lt);border:1px solid var(--green-bd);border-radius:6px;padding:5px 11px;}
+.vf-product-title{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.2px;margin-bottom:5px;}
+.vf-product-disciplines{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--green-dk);margin-bottom:20px;}
+.meta-strip{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;width:fit-content;margin-top:36px;box-shadow:0 1px 6px rgba(13,158,85,.05);}
+.mc{padding:13px 22px;border-right:1px solid var(--border);}
+.mc:last-child{border-right:none;}
+.mc label{display:block;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-4);margin-bottom:3px;}
+.mc span{font-size:13px;font-weight:600;color:var(--text);}
+
+/* ── CALLOUTS ── */
+.callout{border-left:3px solid var(--green);background:var(--green-lt);padding:18px 22px;margin:28px 0;border-radius:0 8px 8px 0;}
+.callout p{font-size:16.5px;font-style:italic;color:var(--text);font-weight:500;margin:0;line-height:1.6;}
+.tension{background:var(--red-lt);border:1px solid var(--red-bd);border-radius:10px;padding:20px 24px;margin:28px 0;}
+.tension .t-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.tension p{color:#6B2A24;margin:0;font-size:14.5px;}
+.insight{background:var(--green-lt);border:1px solid var(--green-bd);border-radius:10px;padding:24px 28px;margin:28px 0;}
+.insight .i-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.insight p{font-size:17px;color:var(--text);font-weight:500;margin:0;line-height:1.6;}
+
+/* ── PAIN CARDS (icon + micro-interaction) ── */
+.pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+.pain-card{
+  display:flex;align-items:center;gap:11px;padding:14px 15px;
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.pain-card.in{opacity:1;transform:none;}
+.pain-card:hover{border-color:var(--pain-c,var(--text-3));box-shadow:0 6px 18px rgba(14,26,19,.08);transform:translateY(-3px);}
+.pain-ico{
+  flex-shrink:0;width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--pain-c-lt,var(--panel-2));color:var(--pain-c,var(--text-3));
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.pain-card:hover .pain-ico{transform:rotate(-8deg) scale(1.1);}
+.pain-card span.pain-lbl{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.3;}
+
+/* ── CONSEQUENCE STAT STRIP ── */
+.cstat-grid{background:#0E1A13;border-radius:12px;padding:22px 24px;margin-bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+.cstat{padding:0 22px;position:relative;transition:transform .3s ease;}
+.cstat:first-child{padding-left:0;}
+.cstat:last-child{padding-right:0;}
+.cstat:not(:last-child)::after{content:'';position:absolute;top:2px;bottom:2px;right:0;width:1px;background:rgba(255,255,255,.08);}
+.cstat:hover{transform:translateY(-2px);}
+.cstat-ico{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:rgba(255,255,255,.75);}
+.cstat-num{font-size:30px;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums;}
+.cstat-lbl{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.4;}
+
+/* ── METRIC CARDS (progress bar + icon) ── */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.metric-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;
+  text-align:center;transition:transform .3s ease,box-shadow .3s ease;overflow:hidden;
+}
+.metric-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(14,26,19,.08);}
+.metric-num{font-size:32px;font-weight:900;letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums;}
+.metric-lbl{font-size:10.5px;color:var(--text-3);margin-top:6px;line-height:1.4;}
+.metric-track{height:4px;border-radius:3px;background:var(--border);margin-top:12px;overflow:hidden;}
+.metric-fill{height:100%;border-radius:3px;width:0%;transition:width 1.1s cubic-bezier(.22,.9,.36,1) .1s;}
+
+/* ── CORE TENSION ── */
+.tension{display:flex;align-items:flex-start;gap:14px;}
+.tension-ico{flex-shrink:0;width:32px;height:32px;border-radius:9px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;}
+@media(max-width:720px){
+  .pain-grid{grid-template-columns:1fr 1fr;}
+  .metric-grid{grid-template-columns:1fr 1fr;}
+  .cstat-grid{grid-template-columns:1fr;gap:14px;}
+  .cstat:not(:last-child)::after{display:none;}
+  .cstat{padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .cstat:last-child{border-bottom:none;padding-bottom:0;}
+}
+
+
+/* ── STEPS ── */
+.steps{margin:24px 0;}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.step-n{font-size:11px;font-weight:700;color:var(--green);background:var(--green-lt);border:1px solid var(--green-bd);width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-body h4{font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.step-body p{font-size:13.5px;margin:0;line-height:1.55;}
+
+/* ── FEATURE CARDS ── */
+.feat-grid{display:grid;gap:12px;margin:24px 0;}
+.feat-card{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;transition:border-color .15s,box-shadow .15s;}
+.feat-card:hover{border-color:var(--green-bd);box-shadow:0 2px 12px rgba(13,158,85,.06);}
+.feat-card .fn{font-size:20px;font-weight:800;color:var(--green-bd);line-height:1;padding-top:3px;}
+.feat-card h4{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.feat-card p{font-size:13.5px;margin:0;line-height:1.6;}
+
+/* ── CRITIQUE TABLE ── */
+.crit-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13.5px;}
+.crit-table th{text-align:left;font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-3);padding:9px 14px;border-bottom:1px solid var(--border);background:var(--panel-2);}
+.crit-table td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-2);vertical-align:top;}
+.crit-table tr:last-child td{border-bottom:none;}
+.score-pill{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:700;}
+.sp-good{background:var(--green-lt);color:var(--green-dk);}
+.sp-warn{background:var(--amber-lt);color:var(--amber);}
+.sp-bad {background:var(--red-lt);color:var(--red);}
+
+/* ── SCREEN GALLERY ── */
+.screen-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0;}
+.screen-gallery.single{grid-template-columns:1fr;}
+.screen-gallery.three{grid-template-columns:1fr 1fr 1fr;}
+
+/* ── IMAGE PLACEHOLDERS ── */
+.ph{
+  background:var(--panel-2);border:1.5px dashed var(--border);
+  border-radius:12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  color:var(--text-4);cursor:default;
+  transition:border-color .15s,background .15s;
+}
+.ph:hover{border-color:var(--green-bd);background:var(--green-lt);}
+.ph-icon{font-size:22px;opacity:.5;}
+.ph-label{font-size:11.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;}
+.ph-sub{font-size:11px;color:var(--text-4);font-weight:400;text-align:center;padding:0 12px;}
+.ph-xl{height:440px;}
+.ph-lg{height:300px;}
+.ph-md{height:220px;}
+.ph-sm{height:160px;}
+.ph-xs{height:120px;}
+
+/* ── LEARNINGS ── */
+.learn-list{display:flex;flex-direction:column;gap:18px;margin:20px 0;}
+.learn-item{display:flex;gap:14px;align-items:start;}
+.l-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:9px;}
+.learn-item p{font-size:15.5px;margin:0;line-height:1.7;}
+
+/* ── ROADMAP GRID ── */
+.roadmap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:24px 0;}
+.r-card{background:var(--panel-2);border:1px solid var(--border);border-radius:9px;padding:16px 18px;transition:border-color .15s;}
+.r-card:hover{border-color:var(--green-bd);}
+.r-card .ri{font-size:17px;margin-bottom:8px;}
+.r-card h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.r-card p{font-size:12px;margin:0;line-height:1.5;}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:12px;margin:44px 0;color:var(--text-4);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── CHAPTER HEADER ── */
+.chapter-head{display:flex;align-items:center;gap:14px;margin-bottom:32px;}
+.chapter-num{font-size:11px;font-weight:700;color:var(--green);background:var(--green-lt);border:1px solid var(--green-bd);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-lt);border:1px solid var(--green-bd);color:var(--green-dk);font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:22px;letter-spacing:0.5px;text-transform:uppercase;}
+.badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── FADE ── */
+.fade{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.fade.in{opacity:1;transform:none;}
+
+/* ── FOOTER ── */
+footer{background:var(--nav-bg);padding:44px 60px;margin-left:var(--sidebar-w);}
+footer p{font-size:13px;color:rgba(255,255,255,.35);font-weight:400;}
+footer span{color:var(--green);}
+
+@media(max-width:720px){
+  .sidebar{display:none;}
+  .main,footer{margin-left:0;}
+  .section{padding:56px 24px;}
+  #overview{padding:56px 24px;}
+  .roadmap-grid{grid-template-columns:1fr 1fr;}
+  .screen-gallery,.screen-gallery.three{grid-template-columns:1fr;}
+  .meta-strip{flex-direction:column;width:100%;}
+  .mc{border-right:none;border-bottom:1px solid var(--border);}
+  .mc:last-child{border-bottom:none;}
+}
+/* ── JOURNEY MAP STYLES (moved from body) ── */
+
+    .jm-wrap { font-family:'Plus Jakarta Sans',sans-serif; overflow-x:auto; }
+    .jm-persona { display:flex;align-items:center;gap:14px;background:#0E1A13;border-radius:12px 12px 0 0;padding:14px 20px; }
+    .jm-av { width:42px;height:42px;border-radius:50%;background:#0D9E55;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .jm-pname { font-size:14px;font-weight:700;color:#fff; }
+    .jm-prole { font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px; }
+    .jm-pchips { margin-left:auto;display:flex;gap:6px; }
+    .jm-pc { font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);border:0.5px solid rgba(255,255,255,0.1); }
+
+    .jm-grid { display:grid;grid-template-columns:100px repeat(6,1fr);border:1px solid #E0E9E4;border-top:none;background:#E0E9E4;gap:1px; }
+
+    .jm-cell { background:#fff;padding:10px 12px;font-size:12px;color:#3D5748;line-height:1.5;min-height:56px; }
+    .jm-cell.crit { background:#FEF0EF; }
+    .jm-cell.opp  { background:#E8F7EF; }
+    .jm-cell.opp-lbl { background:#D8F2E5; }
+    .jm-rlbl { background:#F9FBFA;display:flex;align-items:center;justify-content:flex-end;padding:10px 10px;text-align:right; }
+    .jm-rlbl span { font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7A9A87;line-height:1.4; }
+    .jm-rlbl.opp-lbl { background:#D8F2E5; }
+    .jm-rlbl.opp-lbl span { color:#0A7A42; }
+
+    .jm-sh { background:#F5F7F6;padding:11px 12px 9px;border-bottom:2px solid #E0E9E4; }
+    .jm-sh.crit { background:#FEF0EF;border-bottom-color:#D63030; }
+    .jm-stime { font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B0C8BC;margin-bottom:2px; }
+    .jm-sname { font-size:12.5px;font-weight:700;color:#0E1A13;line-height:1.3; }
+    .jm-sh.crit .jm-sname { color:#D63030; }
+    .jm-snum { display:inline-block;width:17px;height:17px;border-radius:50%;background:#E0E9E4;font-size:10px;font-weight:800;color:#7A9A87;text-align:center;line-height:17px;margin-bottom:4px; }
+    .jm-sh.crit .jm-snum { background:#FEF0EF;color:#D63030; }
+
+    .at { display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600;background:#E8F7EF;color:#0A7A42;margin:2px 2px 2px 0;border:0.5px solid #B6E4CC; }
+    .at.tool { background:#F5F7F6;color:#7A9A87;border-color:#E0E9E4; }
+    .at.red  { background:#FEF0EF;color:#D63030;border-color:#F5C1BD; }
+
+    .jm-thought { font-size:11.5px;font-style:italic;color:#3D5748;line-height:1.6; }
+    .jm-thought::before { content:'"'; }
+    .jm-thought::after  { content:'"'; }
+
+    .pt { display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;margin:2px 2px 2px 0;line-height:1.4; }
+    .pt-h { background:#FEF0EF;color:#D63030;border:0.5px solid #F5C1BD; }
+    .pt-m { background:#FEF8ED;color:#C47B1A;border:0.5px solid #F5D78E; }
+    .pt-l { background:#F9FBFA;color:#7A9A87;border:0.5px solid #E0E9E4; }
+
+    .ot { display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;background:#fff;color:#0A7A42;border:0.5px solid #B6E4CC;margin:2px 2px 2px 0;line-height:1.5; }
+
+    .jm-emo { display:grid;grid-template-columns:100px repeat(6,1fr);background:#E0E9E4;gap:1px;border:1px solid #E0E9E4;border-top:none;border-radius:0 0 12px 12px;overflow:hidden; }
+    .jm-elbl { background:#F9FBFA;display:flex;align-items:center;justify-content:flex-end;padding:10px 10px; }
+    .jm-elbl span { font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7A9A87; }
+    .jm-ecell { background:#F9FBFA;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;gap:5px; }
+    .jm-ecell.crit { background:#FEF0EF; }
+    .jm-ebar { width:100%;height:6px;border-radius:3px; }
+    .jm-elabel { font-size:11px;font-weight:700;text-align:center;line-height:1.3; }
+
+    .jm-legend { display:flex;gap:14px;flex-wrap:wrap;padding:12px 0 2px;font-size:11px;color:#7A9A87; }
+    .jm-li { display:flex;align-items:center;gap:5px; }
+    .jm-dot { width:7px;height:7px;border-radius:50%;flex-shrink:0; }
+    
+
+/* ── DESIGN SYSTEM EMBED STYLES (moved from body) ── */
+
+/* ── DESIGN SYSTEM SCOPED STYLES ── */
+.ds-embed { font-family:'Plus Jakarta Sans',sans-serif; }
+.ds-embed .section-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;}
+.ds-embed h2.ds-h2{font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-0.5px;}
+.ds-embed .ds-section{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border);}
+.ds-embed .ds-section:last-child{border-bottom:none;margin-bottom:0;}
+
+/* type scale */
+.ds-embed .type-scale{display:flex;flex-direction:column;gap:10px;}
+.ds-embed .ts-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);}
+.ds-embed .ts-row:last-child{border-bottom:none;}
+.ds-embed .ts-label{font-size:10px;font-weight:700;color:var(--text-3);min-width:80px;text-transform:uppercase;letter-spacing:1px;}
+.ds-embed .ts-meta{font-size:10px;color:var(--text-4);min-width:160px;}
+
+/* colour grid */
+.ds-embed .colour-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px;}
+.ds-embed .swatch{border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+.ds-embed .swatch-color{height:44px;}
+.ds-embed .swatch-label{padding:6px 8px;background:var(--panel);}
+.ds-embed .swatch-name{font-size:11px;font-weight:700;color:var(--text);}
+.ds-embed .swatch-hex{font-size:10px;color:var(--text-3);font-family:monospace;}
+
+/* spacing */
+.ds-embed .spacing-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px;}
+.ds-embed .sp-item{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.ds-embed .sp-bar{background:var(--green-lt);border:1px solid var(--green-bd);border-radius:3px;width:32px;}
+.ds-embed .sp-val{font-size:10px;font-weight:700;color:var(--text-3);}
+
+/* badges */
+.ds-embed .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;}
+.ds-embed .db{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;}
+.ds-embed .db-dot{width:6px;height:6px;border-radius:50%;}
+.ds-embed .db-green{background:var(--green-lt);color:var(--green-dk);border:0.5px solid var(--green-bd);}
+.ds-embed .db-amber{background:var(--amber-lt);color:var(--amber);border:0.5px solid var(--amber-bd);}
+.ds-embed .db-red{background:var(--red-lt);color:var(--red);border:0.5px solid var(--red-bd);}
+.ds-embed .db-neutral{background:var(--panel-2);color:var(--text-3);border:0.5px solid var(--border);}
+
+/* kpi cards mini */
+.ds-embed .kpi-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.ds-embed .kpi-mini{padding:14px 16px;border-radius:10px;min-width:120px;}
+.ds-embed .kpi-mini.kp{background:var(--nav-bg);border:1px solid transparent;}
+.ds-embed .kpi-mini.kd{background:var(--red-lt);border:1px solid var(--red-bd);}
+.ds-embed .kpi-mini.kw{background:var(--amber-lt);border:1px solid var(--amber-bd);}
+.ds-embed .kpi-mini.kn{background:var(--panel-2);border:1px solid var(--border);}
+.ds-embed .kpi-lbl2{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
+.ds-embed .kpi-mini.kp .kpi-lbl2{color:rgba(255,255,255,0.4);}
+.ds-embed .kpi-mini.kd .kpi-lbl2{color:var(--red);opacity:.75;}
+.ds-embed .kpi-mini.kw .kpi-lbl2{color:var(--amber);opacity:.75;}
+.ds-embed .kpi-n2{font-size:22px;font-weight:800;letter-spacing:-0.8px;line-height:1;}
+.ds-embed .kpi-mini.kp .kpi-n2{color:#fff;}
+.ds-embed .kpi-mini.kd .kpi-n2{color:var(--red);}
+.ds-embed .kpi-mini.kw .kpi-n2{color:var(--amber);}
+.ds-embed .kpi-mini.kn .kpi-n2{color:var(--text);}
+.ds-embed .kpi-sub2{font-size:10px;margin-top:3px;color:var(--text-3);}
+.ds-embed .kpi-mini.kp .kpi-sub2{color:rgba(255,255,255,.45);}
+
+/* alert banner */
+.ds-embed .alert-demo{padding:10px 16px;border-radius:8px;display:flex;align-items:center;gap:10px;margin-top:12px;}
+.ds-embed .al-red{background:var(--red);animation:none;}
+.ds-embed .al-text{font-size:12px;font-weight:600;color:#fff;}
+.ds-embed .al-btn{background:#fff;color:var(--red);border:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
+
+/* view full button */
+.ds-view-btn{display:inline-flex;align-items:center;gap:6px;background:var(--nav-bg);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:20px;text-decoration:none;transition:opacity .15s;}
+.ds-view-btn:hover{opacity:.85;}
+
+
+
+/* ── SCREEN ANNOTATIONS — external callout lines (Toss-style) ── */
+.ann-frame{display:grid;grid-template-columns:1fr 200px;width:100%;}
+@media(min-width:1401px){.ann-frame{width:calc(100% + 200px);}}
+.ann-screen{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.08);}
+.ann-screen img{width:100%;display:block;}
+.ann-dot{position:absolute;right:-5px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2.5px solid white;transform:translateY(-50%);z-index:3;box-shadow:0 0 0 1.5px var(--green-bd);}
+.ann-panel{position:relative;}
+.ann-row{position:absolute;left:0;right:4px;display:flex;align-items:flex-start;gap:0;transform:translateY(-50%);}
+.ann-line{flex-shrink:0;width:18px;height:1.5px;background:var(--green-bd);margin-top:10px;}
+.ann-badge{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:7px;}
+.ann-body{flex:1;padding-top:0;}
+.ann-body b{display:block;font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--green-dk);margin-bottom:2px;}
+.ann-body p{margin:0;font-size:11px;font-weight:500;color:var(--text);line-height:1.4;}
+
+/* ── INSIGHT BOARD (research synthesis) ── */
+.insight-board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0 8px;}
+.ib-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:5px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease,transform .25s ease;
+}
+.ib-card.in{opacity:1;transform:none;}
+.ib-card:hover{box-shadow:0 8px 18px rgba(14,26,19,.08);transform:translateY(-2px);}
+.ib-top{display:flex;align-items:center;gap:7px;}
+.ib-ico{
+  width:22px;height:22px;border-radius:6px;background:var(--green-lt);color:var(--green-dk);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.ib-card:hover .ib-ico{transform:scale(1.12) rotate(-5deg);}
+.ib-tag{font-size:9px;font-weight:700;color:var(--text-3);background:var(--panel-2);border:1px solid var(--border);padding:2px 7px;border-radius:9px;letter-spacing:.4px;}
+.ib-num{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--text-4);margin-left:auto;}
+.ib-h{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;}
+.ib-evid{font-size:10.5px;color:var(--text-2);line-height:1.45;}
+
+/* ── QUOTE TIMELINE (interview rail) ── */
+.qtl{position:relative;margin:26px 0;padding-left:46px;}
+.qtl::before{content:'';position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--border),var(--border) 70%,transparent);}
+.qtl-item{position:relative;display:flex;gap:16px;margin-bottom:18px;opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .5s ease;}
+.qtl-item.in{opacity:1;transform:none;}
+.qtl-item:last-child{margin-bottom:0;}
+.qtl-item:nth-child(even){margin-left:22px;}
+.qtl-marker{position:absolute;left:-46px;top:2px;width:36px;height:36px;flex-shrink:0;}
+.qtl-av{
+  width:36px;height:36px;border-radius:50%;background:var(--panel);
+  border:2.5px solid var(--qc,var(--green-dk));color:var(--qc,var(--green-dk));
+  font-size:11.5px;font-weight:800;letter-spacing:.2px;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;
+  box-shadow:0 0 0 4px var(--bg);position:relative;z-index:1;
+}
+.qtl-item:hover .qtl-av{transform:scale(1.14) rotate(-4deg);box-shadow:0 0 0 4px var(--bg),0 4px 10px rgba(14,26,19,.15);}
+.qtl-bubble{
+  position:relative;flex:1;min-width:0;background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:16px 18px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.qtl-bubble::before{
+  content:'';position:absolute;left:-6px;top:14px;width:11px;height:11px;
+  background:var(--panel);border-left:1px solid var(--border);border-bottom:1px solid var(--border);
+  transform:rotate(45deg);border-radius:0 0 0 3px;transition:border-color .25s ease;
+}
+.qtl-item:hover .qtl-bubble{border-color:var(--qc,var(--green-dk));box-shadow:0 8px 20px rgba(14,26,19,.07);transform:translateY(-2px);}
+.qtl-item:hover .qtl-bubble::before{border-color:var(--qc,var(--green-dk));}
+.qtl-num{position:absolute;top:14px;right:16px;font-size:10px;font-weight:800;color:var(--border);letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+.qtl-bubble p{font-size:13.5px;font-style:italic;color:var(--text);font-weight:500;margin:0 0 12px;line-height:1.6;padding-right:26px;}
+.qtl-who{font-size:11.5px;font-weight:700;color:var(--qc,var(--green-dk));}
+.qtl-role{font-size:10.5px;font-weight:600;color:var(--text-4);}
+
+/* ── RESEARCH FOOTPRINT CHIPS ── */
+.rf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;}
+.rf-chip{
+  background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px 14px;
+  display:flex;align-items:flex-start;gap:10px;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .5s ease,transform .5s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.rf-chip.in{opacity:1;transform:none;}
+.rf-chip:hover{border-color:var(--green-bd);box-shadow:0 6px 16px rgba(14,26,19,.06);transform:translateY(-2px);}
+.rf-ico{flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--green-lt);color:var(--green-dk);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.rf-chip:hover .rf-ico{transform:scale(1.12) rotate(-6deg);}
+.rf-num{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.5px;line-height:1;font-variant-numeric:tabular-nums;}
+.rf-lbl{font-size:10.5px;color:var(--text-3);margin-top:4px;line-height:1.4;}
+
+/* ── RESEARCH HIGHLIGHT METRIC: pain → fix split ── */
+.rh-metric{
+  position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:0;margin-top:20px;
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(14,26,19,.04);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease;
+}
+.rh-metric.in{opacity:1;transform:none;}
+.rh-metric:hover{box-shadow:0 10px 26px rgba(14,26,19,.09);}
+.rh-pain{background:var(--red-lt);padding:20px 36px 18px 22px;border-right:1px solid var(--border);}
+.rh-pain-tag{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.rh-num{font-size:34px;font-weight:800;color:var(--red);letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums;}
+.rh-lbl{font-size:12.5px;font-weight:600;color:#6B2A24;margin-top:5px;line-height:1.4;max-width:280px;}
+.rh-stats{display:flex;margin-top:15px;padding-top:13px;border-top:1px dashed var(--red-bd);}
+.rh-stat{flex:1;padding:0 12px;}
+.rh-stat:first-child{padding-left:0;}
+.rh-stat:not(:first-child){border-left:1px solid var(--red-bd);}
+.rh-stat b{display:block;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.3px;font-variant-numeric:tabular-nums;}
+.rh-stat span{display:block;font-size:10px;color:var(--text-3);line-height:1.35;margin-top:2px;}
+.rh-arrow{
+  position:absolute;left:55.5%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--green-dk);
+  box-shadow:0 2px 10px rgba(14,26,19,.14);
+}
+.rh-solution{background:var(--green-lt);padding:18px 20px 18px 34px;display:flex;flex-direction:column;justify-content:center;gap:8px;}
+.rh-sol-lbl{font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--green-dk);}
+.rh-sol-item{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--green-bd);border-radius:9px;padding:8px 12px;transition:transform .25s ease,box-shadow .25s ease;}
+.rh-sol-item:hover{transform:translateX(3px);box-shadow:0 4px 12px rgba(14,26,19,.07);}
+.rh-sol-ico{flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--green-dk);color:#fff;display:flex;align-items:center;justify-content:center;}
+.rh-sol-item b{display:block;font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;}
+.rh-sol-item span{display:block;font-size:10px;color:var(--text-3);margin-top:1px;}
+@media(max-width:640px){
+  .rh-metric{grid-template-columns:1fr;}
+  .rh-pain{border-right:none;border-bottom:1px solid var(--border);padding:18px;}
+  .rh-solution{padding:18px;}
+  .rh-arrow{display:none;}
+  .rh-stats{flex-direction:column;gap:10px;}
+  .rh-stat{padding:0;}
+  .rh-stat:not(:first-child){border-left:none;}
+}
+
+/* ── SYSTEM THINKING: compact friction cards + severity tiers ── */
+.st-friction-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 20px;}
+.st-friction{
+  display:flex;gap:10px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--ac,var(--border));
+  border-radius:0 8px 8px 0;padding:11px 14px;
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease,transform .25s ease;
+}
+.st-friction.in{opacity:1;transform:none;}
+.st-friction:hover{box-shadow:0 8px 18px rgba(14,26,19,.08);transform:translateY(-2px);}
+.st-ico{
+  flex-shrink:0;width:24px;height:24px;border-radius:7px;background:var(--ac-lt,var(--panel-2));color:var(--ac,var(--text-3));
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.st-friction:hover .st-ico{transform:scale(1.12) rotate(-5deg);}
+.st-tag{font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ac,var(--text-3));margin-bottom:4px;}
+.st-friction p{font-size:11px;color:var(--text-2);margin:0;line-height:1.5;}
+
+.sig-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:var(--panel-2);color:var(--text-3);margin-right:7px;vertical-align:-4px;flex-shrink:0;}
+
+.sev-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px;}
+.sev-tier{
+  border-radius:8px;padding:8px 10px;
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,box-shadow .2s ease,transform .2s ease;
+}
+.sev-tier.in{opacity:1;transform:none;}
+.sev-tier:hover{box-shadow:0 6px 14px rgba(14,26,19,.07);transform:translateY(-2px);}
+.sev-hd{display:flex;align-items:center;gap:6px;font-weight:700;font-size:10px;letter-spacing:.8px;text-transform:uppercase;}
+.sev-tier p{margin:3px 0 0;font-size:10.5px;line-height:1.45;}
+@media(max-width:600px){ .st-friction-grid{grid-template-columns:1fr;} .sev-grid{grid-template-columns:1fr;} }
+
+/* ── SCREENS: compact 8-item question list ── */
+.scr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 28px;}
+.scr-card{
+  display:flex;gap:8px;min-width:0;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease,transform .25s ease,background .2s ease;
+}
+.scr-card.in{opacity:1;transform:none;}
+.scr-card:hover{box-shadow:0 6px 16px rgba(14,26,19,.08);transform:translateY(-2px);background:var(--panel);}
+.scr-ico{
+  flex-shrink:0;width:20px;height:20px;border-radius:6px;background:var(--green-lt);color:var(--green-dk);
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.scr-card:hover .scr-ico{transform:scale(1.15) rotate(-5deg);}
+.scr-card>div:last-child{flex:1;min-width:0;}
+.scr-name{font-size:10.5px;font-weight:700;color:var(--text);display:block;margin-bottom:2px;line-height:1.3;}
+.scr-q{font-size:10.5px;color:var(--text-2);line-height:1.35;}
+@media(max-width:760px){ .scr-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:480px){ .scr-grid{grid-template-columns:1fr;} }
+
+/* ── SOLUTION: compact direction comparison ── */
+.sol-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.sol-opt{
+  border-radius:9px;padding:10px 12px;border:1px solid;
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease,transform .25s ease;
+}
+.sol-opt.in{opacity:1;transform:none;}
+.sol-opt:hover{box-shadow:0 6px 16px rgba(14,26,19,.08);transform:translateY(-2px);}
+.sol-opt--no{background:var(--red-lt);border-color:var(--red-bd);}
+.sol-opt--yes{background:var(--green-lt);border-color:var(--green-bd);}
+.sol-tag{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:5px;}
+.sol-opt--no .sol-tag{color:var(--red);}
+.sol-opt--yes .sol-tag{color:var(--green-dk);}
+.sol-tag svg{flex-shrink:0;}
+.sol-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3;}
+.sol-why{font-size:10.5px;color:var(--text-2);line-height:1.4;}
+.sol-principles{font-size:11.5px;color:var(--text-2);}
+@media(max-width:640px){ .sol-compare{grid-template-columns:1fr;} }
+@media(max-width:720px){
+  .rf-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ── TOOL FRAGMENTATION MAP: operator's desk at 7:00 AM ── */
+.opdesk{
+  display:grid;grid-template-columns:290px 1fr;gap:10px 34px;margin:14px 0 24px;align-items:stretch;
+  background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:22px 26px 0;
+}
+.opdesk-note{
+  grid-column:1/-1;border-top:1px solid var(--border);margin-top:20px;padding:13px 2px 15px;
+  font-size:11.5px;color:var(--text-3);line-height:1.6;
+}
+.opdesk-note strong{color:var(--red);font-weight:700;}
+.opdesk-cap{font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-4);margin-bottom:10px;text-align:center;}
+.op-phone{
+  background:linear-gradient(165deg,#22343C,#0E1A13 75%);
+  border:5px solid #0A120D;border-radius:30px;padding:14px 10px 16px;
+  box-shadow:0 20px 46px rgba(14,26,19,.28),inset 0 1px 0 rgba(255,255,255,.06);
+  position:relative;
+}
+.op-notch{width:78px;height:16px;background:#0A120D;border-radius:0 0 10px 10px;margin:-14px auto 8px;}
+.op-clock{text-align:center;margin:6px 0 14px;}
+.op-time{font-size:34px;font-weight:300;color:#fff;letter-spacing:1px;line-height:1;font-variant-numeric:tabular-nums;}
+.op-date{font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;}
+.op-notifs{display:flex;flex-direction:column;gap:6px;}
+.op-notif{
+  display:flex;gap:8px;align-items:flex-start;
+  background:rgba(255,255,255,.94);border-radius:12px;padding:8px 10px;
+  opacity:0;transform:translateY(-10px);
+  transition:opacity .45s ease,transform .45s ease,box-shadow .25s ease;
+}
+.op-notif.in{opacity:1;transform:none;}
+.op-notif:hover{box-shadow:0 6px 16px rgba(0,0,0,.25);}
+.op-nico{flex-shrink:0;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.op-ntxt{flex:1;min-width:0;}
+.op-nhd{display:flex;align-items:baseline;gap:6px;}
+.op-napp{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8A8F98;}
+.op-ntime{font-size:9px;color:#B0B5BC;margin-left:auto;flex-shrink:0;display:flex;align-items:center;}
+.op-live{width:5px;height:5px;border-radius:50%;background:#22B860;display:inline-block;margin-right:4px;animation:opLive 1.8s ease infinite;}
+@keyframes opLive{0%,100%{box-shadow:0 0 0 0 rgba(34,184,96,.5);}50%{box-shadow:0 0 0 4px rgba(34,184,96,0);}}
+.op-nmsg{font-size:10.5px;color:#1A1D21;line-height:1.4;margin-top:1px;}
+/* desk artifacts */
+.op-desk{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:8px 4px;}
+.op-artifact{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,box-shadow .3s ease;}
+.op-artifact.in{opacity:1;transform:none;}
+.op-sticky{
+  align-self:flex-start;background:#FEF3C7;border-radius:3px;padding:16px 18px 18px;max-width:250px;
+  transform:rotate(-2.5deg) translateY(12px);box-shadow:0 8px 18px rgba(138,100,16,.22);
+  position:relative;
+}
+.op-sticky.in{transform:rotate(-2.5deg);}
+.op-sticky:hover{transform:rotate(0deg);box-shadow:0 12px 26px rgba(138,100,16,.3);}
+.op-sticky::before{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(1deg);width:56px;height:16px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);}
+.op-sticky p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;color:#7A5A10;line-height:1.5;margin:0;}
+.op-slip{
+  align-self:flex-start;margin-left:38px;background:#fff;border:1px solid #E5E1D8;border-radius:2px;padding:14px 16px;max-width:260px;
+  transform:rotate(1.5deg) translateY(12px);box-shadow:0 8px 18px rgba(14,26,19,.14);position:relative;overflow:hidden;
+}
+.op-slip.in{transform:rotate(1.5deg);}
+.op-slip:hover{transform:rotate(0deg);box-shadow:0 12px 26px rgba(14,26,19,.2);}
+.op-slip::before{content:'';position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(214,48,48,.25);}
+.op-slip-hd{font-family:'Courier New',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--text);padding-left:18px;}
+.op-slip-body{font-family:'Courier New',monospace;font-size:10.5px;color:var(--text-3);padding-left:18px;margin-top:5px;line-height:1.7;background:repeating-linear-gradient(transparent,transparent 17px,rgba(14,26,19,.06) 17px,rgba(14,26,19,.06) 18px);}
+.op-stamp{
+  display:inline-block;margin-top:8px;margin-left:18px;padding:2px 9px;
+  border:2px solid rgba(214,48,48,.55);border-radius:3px;color:rgba(214,48,48,.75);
+  font-family:'Courier New',monospace;font-size:10px;font-weight:700;letter-spacing:2px;transform:rotate(-4deg);
+}
+@media(prefers-reduced-motion: reduce){ .op-live{animation:none;} }
+@media(max-width:720px){
+  .opdesk{grid-template-columns:1fr;}
+  .op-phone{max-width:290px;margin:0 auto;}
+  .op-desk{align-items:center;}
+  .op-sticky,.op-slip{align-self:center;}
+}
+
+
+/* ── MOBILE FIXES ── */
+@media(max-width:720px){
+  .ann-frame{display:block;}
+  .ann-panel{display:flex;flex-direction:column;gap:8px;padding:10px 0 2px;}
+  .ann-row{position:static;transform:none;}
+  .ann-dot,.ann-line{display:none;}
+  .insight-board{grid-template-columns:1fr;}
+  .qtl{padding-left:38px;}
+  .qtl::before{left:13px;}
+  .qtl-marker{left:-38px;width:30px;height:30px;}
+  .qtl-av{width:30px;height:30px;font-size:10px;}
+  .qtl-item:nth-child(even){margin-left:0;}
+  .qtl-bubble p{padding-right:0;}
+  .qtl-num{position:static;display:block;margin-bottom:6px;}
+  /* Make impact table scrollable / stacked */
+  #impact .impact-tbl{overflow-x:auto;}
+  /* Generic compact cells when screen narrow */
+  .feat-card{grid-template-columns:32px 1fr;gap:10px;padding:14px 16px;}
+}
+
+
+/* ── AFFINITY BOARD (sticky-note style) ── */
+.aff-board{background:linear-gradient(180deg,#1B1330 0%,#0F0A22 100%);border-radius:14px;padding:22px 22px 18px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 6px 28px rgba(0,0,0,0.25);overflow:hidden;}
+.aff-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;}
+.aff-title{font-size:11px;font-weight:800;color:#fff;letter-spacing:2px;}
+.aff-meta{font-size:10px;font-weight:600;color:#86EFAC;letter-spacing:1px;}
+.aff-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+.aff-col{display:flex;flex-direction:column;gap:8px;}
+.aff-h{font-size:9.5px;font-weight:800;color:#fff;letter-spacing:1px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);padding:7px 8px;border-radius:6px;text-align:center;line-height:1.3;min-height:34px;display:flex;align-items:center;justify-content:center;}
+.aff-h-1{background:#CA8A04;color:#fff;}  /* yellow header */
+.aff-h-2{background:#BE185D;color:#fff;}  /* hot pink header */
+.aff-h-3{background:#C2410C;color:#fff;}  /* orange header */
+.aff-h-4{background:#0369A1;color:#fff;}  /* sky blue header */
+.aff-h-5{background:#6D28D9;color:#fff;}  /* lavender header */
+.aff-h-6{background:#15803D;color:#fff;}  /* mint green header */
+
+.note{font-size:10.5px;font-weight:500;line-height:1.4;padding:8px 9px;border-radius:2px;color:#1A1A1A;box-shadow:0 2px 5px rgba(0,0,0,0.35),0 0 0 1px rgba(0,0,0,0.05);position:relative;font-family:'Plus Jakarta Sans',sans-serif;}
+/* 6 fully distinct sticky colours chosen for max contrast across the board */
+.n-c1{background:#FDE047;color:#3F2706;}    /* 01 Fragmented Tools Bright Yellow */
+.n-c2{background:#F472B6;color:#3F0822;}    /* 02 No Real-Time Visibility Hot Pink */
+.n-c3{background:#FB923C;color:#451A03;}    /* 03 Reactive Maintenance Saturated Orange */
+.n-c4{background:#38BDF8;color:#0C2A4A;}    /* 04 Manual Data Entry Vivid Sky Blue */
+.n-c5{background:#A78BFA;color:#2B0F5C;}    /* 05 Decisions Under Uncertainty Strong Lavender */
+.n-c6{background:#4ADE80;color:#0A2E1A;}    /* 06 Operator Management Bright Mint Green */
+
+/* Quote notes inherit their column colour family (lighter tint of the cluster hue + thicker accent border) */
+.n-quote{font-style:italic;font-weight:600;padding-left:11px;border-left:4px solid;}
+.n-quote.q-c1{background:#FEF9C3;color:#3F2706;border-left-color:#CA8A04;}
+.n-quote.q-c2{background:#FCE7F3;color:#831843;border-left-color:#BE185D;}
+.n-quote.q-c3{background:#FFEDD5;color:#7C2D12;border-left-color:#C2410C;}
+.n-quote.q-c4{background:#E0F2FE;color:#0C2A4A;border-left-color:#0369A1;}
+.n-quote.q-c5{background:#EDE9FE;color:#2B0F5C;border-left-color:#6D28D9;}
+.n-quote.q-c6{background:#DCFCE7;color:#0A2E1A;border-left-color:#15803D;}
+.tilt-l{transform:rotate(-1.2deg);}
+.tilt-r{transform:rotate(1deg);}
+.note:hover{transform:rotate(0) scale(1.04);z-index:5;transition:transform .18s ease;box-shadow:0 6px 14px rgba(0,0,0,0.4);}
+
+.aff-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 14px;border:0.5px solid rgba(255,255,255,0.06);}
+.aff-stat{display:flex;align-items:baseline;gap:8px;}
+.aff-stat .ast-n{font-size:22px;font-weight:800;color:#FCA5A5;letter-spacing:-1px;line-height:1;}
+.aff-stat .ast-l{font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);}
+
+.aff-hmw{margin-top:12px;background:rgba(74,222,128,0.06);border:0.5px solid rgba(74,222,128,0.2);border-radius:8px;padding:12px 16px;}
+.aff-hmw-lbl{font-size:9.5px;font-weight:800;color:#4ADE80;letter-spacing:1.5px;margin-bottom:5px;}
+.aff-hmw p{font-size:12.5px;color:rgba(255,255,255,0.85);font-weight:500;margin:0;line-height:1.55;}
+.aff-hmw em{color:#86EFAC;font-style:italic;}
+
+@media(max-width:720px){
+  .aff-grid{grid-template-columns:repeat(2,1fr);}
+  .aff-stats{grid-template-columns:1fr 1fr;}
+}
+
+/* ── MICRO INTERACTIONS ── */
+#read-progress{position:fixed;top:0;left:0;height:2px;background:var(--green);z-index:9999;width:0%;transition:width .08s linear;pointer-events:none;border-radius:0 2px 2px 0;}
+
+.stat-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.stat-reveal.in{opacity:1;transform:none;}
+
+@keyframes chapPop{0%{transform:scale(1)}40%{transform:scale(1.22)}70%{transform:scale(0.92)}100%{transform:scale(1)}}
+.chapter-num.pop{animation:chapPop .38s ease forwards;}
+
+.swatch-hex{cursor:pointer;user-select:none;transition:color .15s;}
+.swatch-hex:hover{color:var(--green);}
+.swatch-hex.swatch-copied{color:var(--green)!important;font-weight:700;}
+
+.sidebar-nav a{position:relative;padding-left:14px;}
+.sidebar-nav a::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:transparent;transition:background .2s,transform .2s;}
+.sidebar-nav a.active::before{background:var(--green);transform:translateY(-50%) scale(1.1);}
+
+/* ── ILLUSTRATED JOURNEY MAP ── */
+.ijm-wrap{padding:0;}
+.ijm-persona-bar{display:flex;align-items:center;gap:24px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 22px;margin-bottom:32px;flex-wrap:wrap;}
+.ijm-avatar{width:48px;height:48px;border-radius:50%;background:var(--green-lt);border:2px solid var(--green-bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ijm-persona-info{flex:1;min-width:140px;}
+.ijm-persona-info strong{display:block;font-size:14px;color:var(--text);font-weight:600;}
+.ijm-persona-info span{font-size:12px;color:var(--text-3);}
+.ijm-persona-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.ijm-tag{font-size:11px;font-weight:600;color:var(--text-2);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 10px;}
+.ijm-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-bottom:0;}
+.ijm-stage{background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:16px 14px 14px;cursor:pointer;transition:border-color .22s,box-shadow .22s,transform .18s;position:relative;display:flex;flex-direction:column;gap:8px;}
+.ijm-stage:hover{border-color:var(--green-bd);box-shadow:0 4px 18px rgba(13,158,85,.09);transform:translateY(-2px);}
+.ijm-stage.active{border-color:var(--green);box-shadow:0 6px 24px rgba(13,158,85,.14);}
+.ijm-stage-num{font-size:10px;font-weight:700;color:var(--text-4);letter-spacing:.08em;text-transform:uppercase;}
+.ijm-stage-time{font-size:11px;color:var(--green);font-weight:700;letter-spacing:.03em;}
+.ijm-stage-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;}
+.ijm-scene{width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;margin:4px 0;}
+.ijm-mood-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:20px;padding:3px 9px;align-self:flex-start;}
+.ijm-mood-chip.low{background:#FEF0EF;color:var(--red);}
+.ijm-mood-chip.mid{background:var(--amber-lt);color:var(--amber);}
+.ijm-mood-chip.high{background:var(--green-lt);color:var(--green-dk);}
+.ijm-arc-wrap{margin:0 0 0;padding:8px 0 0;}
+.ijm-arc-wrap svg{width:100%;display:block;}
+.ijm-arc-path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);}
+.ijm-arc-path.drawn{stroke-dashoffset:0;}
+.ijm-arc-dot{transition:r .2s,fill .2s;}
+.ijm-detail-panel{background:var(--panel);border:1.5px solid var(--green-bd);border-radius:12px;padding:22px 24px;margin-top:12px;animation:detailSlide .28s ease;}
+@keyframes detailSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ijm-detail-panel h4{font-size:14px;font-weight:700;color:var(--text);margin:0 0 10px;}
+.ijm-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ijm-detail-block{background:var(--bg);border-radius:8px;padding:12px 14px;}
+.ijm-detail-block p{margin:0;font-size:12px;color:var(--text-2);line-height:1.55;}
+.ijm-detail-block strong{display:block;font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.ijm-pain-chip{display:inline-block;background:var(--red-lt);color:var(--red);font-size:11px;font-weight:700;border-radius:4px;padding:2px 7px;margin-bottom:6px;}
+.ijm-quote{margin:12px 0 0;padding:12px 16px;background:var(--amber-lt);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;font-size:13px;color:var(--text-2);font-style:italic;line-height:1.6;}
+@media(max-width:860px){.ijm-stages{grid-template-columns:repeat(3,1fr);row-gap:8px;}.ijm-detail-grid{grid-template-columns:1fr;}}
+@media(max-width:560px){.ijm-stages{grid-template-columns:1fr 1fr;}.ijm-detail-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="portfolio-chrome.css">
+<a href="../index.html#featured" class="pf-bar"><span class="pf-arw"></span>Back to portfolio</a>
+<div class="page-wrap">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">VoltFleet</div>
+  <div class="sidebar-tagline">UX Case Study / 2025</div>
+  <ul class="sidebar-nav">
+    <li><a href="#overview" class="active">Overview</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#journey">Journey Map</a></li>
+    <li><a href="#system-thinking">System Thinking</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#iteration">Iteration</a></li>
+    <li><a href="#screens">Screens</a></li>
+    <li><a href="#design-system">Design System</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+  <div class="sidebar-bottom">
+    <div class="sb-read-time">
+      <span>Read time</span>
+      6 min read
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<section class="section" id="overview">
+  <div class="badge">⚡ Industrial IoT · Fleet Operations · 2024–2025</div>
+  <div class="vf-product-title">VoltFleet — EV Fleet Management &amp; Monitoring Platform</div>
+  <div class="vf-product-disciplines">Product Design · EV Experience · Dashboard · Design System</div>
+  <h1>117 vehicles. Five tools.<br>No way to tell what needed attention first.</h1>
+  <p style="font-size:18px;color:var(--text-2);max-width:560px;line-height:1.65;font-weight:400;margin-bottom:0;">
+    <strong style="color:var(--text);">117 electric rickshaws.</strong> 5 disconnected tools. <strong style="color:var(--red);">33.7% fleet downtime.</strong> Operators had data everywhere — they didn't have <em>a decision layer</em>.
+  </p>
+  <div class="meta-strip">
+    <div class="mc"><label>Role</label><span>Product Designer · Cross-functional Team</span></div>
+    <div class="mc"><label>Type</label><span>Enterprise IoT Dashboard</span></div>
+    <div class="mc"><label>Tools</label><span>Figma, FigJam, Excel</span></div>
+    <div class="mc"><label>Screens</label><span>8 dashboard screens</span></div>
+  </div>
+
+  <!-- MY ROLE — what I personally designed -->
+  <div class="myrole">
+    <div class="myrole-lbl">What I personally designed</div>
+    <div class="myrole-tags">
+      <span>UX Research</span>
+      <span>Information Architecture</span>
+      <span>Interaction Design</span>
+      <span>Dashboard Design</span>
+      <span>Visual Design</span>
+      <span>Prototyping</span>
+      <span>Design System</span>
+      <span>Developer Handoff</span>
+    </div>
+  </div>
+
+  <!-- quick-jump pills -->
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+    <a href="#screens" style="display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:var(--panel);border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--text);font-size:13px;font-weight:500;font-family:var(--sans);letter-spacing:-.01em;transition:background .2s,border-color .2s;" onmouseover="this.style.background='var(--green-lt)';this.style.borderColor='var(--green-bd)'" onmouseout="this.style.background='var(--panel)';this.style.borderColor='var(--border)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Screen Design
+    </a>
+    <a href="https://www.figma.com/proto/lhXmFwol0se9pMGA6UkyPH/Volt-Fleet-dashboard?node-id=134-848&p=f&viewport=13%2C271%2C0.09&t=PFQf4tOh27Wvk6WD-1&scaling=scale-down&content-scaling=fixed&page-id=105%3A204" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:var(--green);border:1px solid var(--green);border-radius:999px;text-decoration:none;color:#fff;font-size:13px;font-weight:600;font-family:var(--sans);letter-spacing:-.01em;box-shadow:0 2px 12px rgba(13,158,85,.35);transition:opacity .2s;" onmouseover="this.style.opacity='0.82'" onmouseout="this.style.opacity='1'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      View Prototype
+    </a>
+  </div>
+
+  <div style="margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 40px rgba(0,0,0,0.1);">
+    <img src="img/vf-01-voltfleet-hero-mockup.jpg" alt="VoltFleet Hero Mockup" style="width:100%;display:block;">
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section section-alt fade" id="problem">
+  <div class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div><div class="eyebrow">Problem</div></div>
+  </div>
+  <h2>The system wasn't broken.<br>It was just never designed.</h2>
+
+  <!-- context line -->
+  <p style="font-size:15px;color:var(--text-2);margin-bottom:24px;">117 vehicles &nbsp;&middot;&nbsp; 34 operators &nbsp;&middot;&nbsp; 5 tools &nbsp;&middot;&nbsp; <strong style="color:var(--red);">zero shared context</strong></p>
+
+  <!-- pain cards -->
+  <div class="pain-grid">
+    <div class="pain-card" style="--pain-c:var(--red);--pain-c-lt:var(--red-lt);">
+      <div class="pain-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="10.5" y2="12" stroke-dasharray="1 2.4"/><line x1="13.5" y1="12" x2="16" y2="12" stroke-dasharray="1 2.4"/></svg></div>
+      <span class="pain-lbl">Fragmented<br>workflows</span>
+    </div>
+    <div class="pain-card" style="--pain-c:var(--amber);--pain-c-lt:var(--amber-lt);">
+      <div class="pain-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" opacity=".4"/><line x1="3" y1="3" x2="21" y2="21"/><path d="M9.9 9.9A3 3 0 0 0 14.1 14.1"/></svg></div>
+      <span class="pain-lbl">No real-time<br>visibility</span>
+    </div>
+    <div class="pain-card" style="--pain-c:var(--red);--pain-c-lt:var(--red-lt);">
+      <div class="pain-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.3-6.95"/><polyline points="21 3 21 9 15 9"/></svg></div>
+      <span class="pain-lbl">Permanently<br>reactive</span>
+    </div>
+    <div class="pain-card" style="--pain-c:var(--amber);--pain-c-lt:var(--amber-lt);">
+      <div class="pain-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
+      <span class="pain-lbl">Underutilised<br>assets</span>
+    </div>
+  </div>
+
+  <!-- 3 consequence stats -->
+  <div class="cstat-grid">
+    <div class="cstat">
+      <div class="cstat-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="cstat-num" data-count="11">0</div>
+      <div class="cstat-lbl">drivers stranded<br>mid-shift / month</div>
+    </div>
+    <div class="cstat">
+      <div class="cstat-ico" style="font-size:12px;font-weight:800;">&#8377;</div>
+      <div class="cstat-num" data-count="4.2" data-suffix="L">0</div>
+      <div class="cstat-lbl">revenue lost to<br>unplanned downtime</div>
+    </div>
+    <div class="cstat">
+      <div class="cstat-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="cstat-num" data-count="38">0</div>
+      <div class="cstat-lbl">complaints escalated<br>to depot manager Q3</div>
+    </div>
+  </div>
+
+  <!-- 4 metric cards -->
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-num" style="color:var(--red);" data-count="95.7" data-suffix="%">0%</div>
+      <div class="metric-lbl">assets affected<br><span style="color:var(--text-4);">112 / 117 vehicles</span></div>
+      <div class="metric-track"><div class="metric-fill" data-pct="95.7" style="background:var(--red);"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" style="color:var(--amber);" data-count="33.7" data-suffix="%">0%</div>
+      <div class="metric-lbl">avg fleet downtime<br><span style="color:var(--text-4);">12-month avg</span></div>
+      <div class="metric-track"><div class="metric-fill" data-pct="33.7" style="background:var(--amber);"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" style="color:var(--red);" data-count="56.6" data-suffix="%">0%</div>
+      <div class="metric-lbl">fleet SoH month 12<br><span style="color:var(--text-4);">down from 87.2%</span></div>
+      <div class="metric-track"><div class="metric-fill" data-pct="56.6" style="background:var(--red);"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num" style="color:var(--text);" data-count="0" data-suffix="%">0%</div>
+      <div class="metric-lbl">proactive scheduling<br><span style="color:var(--text-4);">P2 High</span></div>
+      <div class="metric-track"><div class="metric-fill" data-pct="0" style="background:var(--text-4);"></div></div>
+    </div>
+  </div>
+
+  <div class="tension">
+    <div class="tension-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></div>
+    <div>
+      <div class="t-lbl">The core tension</div>
+      <p>Surface the <strong>1% that demands action</strong> before the next driver gets stranded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section fade" id="research">
+  <div class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div><div class="eyebrow">Research</div></div>
+  </div>
+  <h2>I thought I understood the problem.<br>I didn't.</h2>
+  <p><strong>4 operator interviews · 3 depot shift observations · 12 months of operational data · 6 affinity themes.</strong> My first instinct map the technical gaps was wrong.</p>
+  <p>The data told the real story. <strong>85 hours/day of coordination overhead</strong> across 34 operators. Fleet SoH down to 56.6% by month 12. Nobody had designed a unified view — not because it couldn't be built, but because the operational data infrastructure to support it had only become available in 2023.</p>
+  <!-- research footprint — aligned method chips -->
+  <div class="rf-grid">
+    <div class="rf-chip">
+      <div class="rf-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+      <div><div class="rf-num" data-count="4">0</div><div class="rf-lbl">operators interviewed<br><span style="color:var(--text-4);">90 min each</span></div></div>
+    </div>
+    <div class="rf-chip">
+      <div class="rf-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div><div class="rf-num" data-count="6">0</div><div class="rf-lbl">operators shadowed<br><span style="color:var(--text-4);">shift handovers</span></div></div>
+    </div>
+    <div class="rf-chip">
+      <div class="rf-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
+      <div><div class="rf-num" data-count="18" data-suffix=" hrs">0</div><div class="rf-lbl">contextual observation<br><span style="color:var(--text-4);">Electromotion depot</span></div></div>
+    </div>
+    <div class="rf-chip">
+      <div class="rf-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></div>
+      <div><div class="rf-num" data-count="12" data-suffix=" mo">0</div><div class="rf-lbl">operational data<br><span style="color:var(--text-4);">+ 1 depot manager</span></div></div>
+    </div>
+  </div>
+
+  <!-- Operator interview timeline -->
+  <div class="qtl">
+    <div class="qtl-item" style="--qc:var(--green-dk);">
+      <div class="qtl-marker"><span class="qtl-av">RK</span></div>
+      <div class="qtl-bubble">
+        <span class="qtl-num">01</span>
+        <p>"It's not that I don't know my fleet is struggling. I just don't know which vehicle is about to cost me the most until it already has."</p>
+        <div><span class="qtl-who">Ramesh K.</span> <span class="qtl-role">· Fleet Operator · Zone B + C</span></div>
+      </div>
+    </div>
+    <div class="qtl-item" style="--qc:var(--amber);">
+      <div class="qtl-marker"><span class="qtl-av">SM</span></div>
+      <div class="qtl-bubble">
+        <span class="qtl-num">02</span>
+        <p>"By the time WhatsApp tells me a battery is low, the driver is already calling me. The data arrives after the problem."</p>
+        <div><span class="qtl-who">Sunita M.</span> <span class="qtl-role">· Senior Operator · 7 years experience</span></div>
+      </div>
+    </div>
+    <div class="qtl-item" style="--qc:var(--red);">
+      <div class="qtl-marker"><span class="qtl-av">AT</span></div>
+      <div class="qtl-bubble">
+        <span class="qtl-num">03</span>
+        <p>"I trust my gut more than the alerts. The alerts cry wolf. My gut has 4 years of pattern recognition."</p>
+        <div><span class="qtl-who">Arjun T.</span> <span class="qtl-role">· Operator · Zone A</span></div>
+      </div>
+    </div>
+    <div class="qtl-item" style="--qc:var(--text-2);">
+      <div class="qtl-marker"><span class="qtl-av">PN</span></div>
+      <div class="qtl-bubble">
+        <span class="qtl-num">04</span>
+        <p>"Everyone in the WhatsApp group sees the alert. So nobody owns it. We assume someone else will pick it up."</p>
+        <div><span class="qtl-who">Priya N.</span> <span class="qtl-role">· Depot Supervisor</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metric 1 sourced from Pain Point Analysis sheet: Manual Performance Tracking row -->
+  <div class="rh-metric">
+    <div class="rh-pain">
+      <div class="rh-pain-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>Time lost</div>
+      <div class="rh-num">2.5 hrs</div>
+      <div class="rh-lbl">lost per operator daily to manual tracking</div>
+      <div class="rh-stats">
+        <div class="rh-stat"><b>117/117</b><span>assets affected</span></div>
+        <div class="rh-stat"><b>6.4/10</b><span>P2 severity</span></div>
+        <div class="rh-stat"><b>85 hrs/day</b><span>across 34 operators</span></div>
+      </div>
+    </div>
+    <div class="rh-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="rh-solution">
+      <div class="rh-sol-lbl">Addressed by</div>
+      <div class="rh-sol-item">
+        <div class="rh-sol-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <div><b>Trip Logs auto-capture</b><span>no manual entry</span></div>
+      </div>
+      <div class="rh-sol-item">
+        <div class="rh-sol-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+        <div><b>Fleet Registry live sync</b><span>one source of truth</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool Fragmentation Map: messy app collage -->
+  <div style="margin-bottom:24px;">
+    <p class="eyebrow" style="margin-bottom:4px;">Tool Fragmentation Map &middot; Current State</p>
+
+    <div class="opdesk">
+      <!-- The phone -->
+      <div>
+        <div class="opdesk-cap">The operator's phone &middot; 7:00 AM</div>
+        <div class="op-phone">
+          <div class="op-notch"></div>
+          <div class="op-clock">
+            <div class="op-time">7:00</div>
+            <div class="op-date">Tuesday, 8 October</div>
+          </div>
+          <div class="op-notifs">
+            <div class="op-notif">
+              <div class="op-nico" style="background:#25D366;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1C3.7 1 1 3.5 1 6.6c0 1 .3 2 .8 2.8L1 13l3.8-.8C5.7 12.7 6.3 13 7 13c3.3 0 6-2.5 6-5.5S10.3 1 7 1z" fill="white"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">WhatsApp</span><span class="op-ntime"><span class="op-live"></span>now</span></div>
+                <div class="op-nmsg">Vehicle VR-21 battery low, need charging</div>
+              </div>
+            </div>
+            <div class="op-notif">
+              <div class="op-nico" style="background:#EA4335;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="white" stroke-width="1.2" fill="none"/><path d="M1 4.5l6 4 6-4" stroke="white" stroke-width="1.2"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">Email</span><span class="op-ntime"><span class="op-live"></span>now</span></div>
+                <div class="op-nmsg">Daily Trip Summary Zone B.xlsx</div>
+              </div>
+            </div>
+            <div class="op-notif">
+              <div class="op-nico" style="background:#1D6F42;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="1.5" fill="none" stroke="white" stroke-width="1.2"/><path d="M4 5h6M4 7.5h4M4 10h6" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">Excel</span><span class="op-ntime">3m ago</span></div>
+                <div class="op-nmsg">Battery_Log_March_FINAL_v3</div>
+              </div>
+            </div>
+            <div class="op-notif">
+              <div class="op-nico" style="background:var(--red);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">Phone</span><span class="op-ntime">8m ago</span></div>
+                <div class="op-nmsg">3 missed calls &middot; Ramesh, Zone B</div>
+              </div>
+            </div>
+            <div class="op-notif">
+              <div class="op-nico" style="background:#6366F1;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 3.5C2 2.7 2.7 2 3.5 2h7C11.3 2 12 2.7 12 3.5v7c0 .8-.7 1.5-1.5 1.5h-7C2.7 12 2 11.3 2 10.5v-7z" stroke="white" stroke-width="1.2" fill="none"/><path d="M5 7l1.5 1.5L9 5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">Thunderbird</span><span class="op-ntime">15m ago</span></div>
+                <div class="op-nmsg">Service overdue for Vehicle VR-14</div>
+              </div>
+            </div>
+            <div class="op-notif">
+              <div class="op-nico" style="background:#0EA5E9;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="white" stroke-width="1.2" fill="none"/><path d="M7 4v3l2 1.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+              <div class="op-ntxt">
+                <div class="op-nhd"><span class="op-napp">GPS Tracker</span><span class="op-ntime">26m ago</span></div>
+                <div class="op-nmsg">3 vehicles currently charging</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The desk beside it -->
+      <div>
+        <div class="opdesk-cap">&hellip;and the desk beside it</div>
+        <div class="op-desk">
+          <div class="op-sticky op-artifact">
+            <p>Call driver back RE: VR-14 battery??</p>
+          </div>
+          <div class="op-slip op-artifact">
+            <div class="op-slip-hd">TRIP LOG &mdash; #482</div>
+            <div class="op-slip-body">Manual entry &middot; 24m ago<br>Driver: Ramesh &middot; Zone B</div>
+            <span class="op-stamp">PENDING</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="opdesk-note"><strong>5 tools, 0 shared integrations</strong> &mdash; 47 app switches per 90-min shift, every data point moved by hand, and no signal for which alert matters most.</div>
+    </div>
+  </div>
+<div class="aff-board">
+    <div class="aff-head">
+      <div class="aff-title">VOLTFLEET · AFFINITY DIAGRAM · RESEARCH SYNTHESIS</div>
+      <div class="aff-meta">4 operator interviews · Electromotion partner depot observation · Oct 2024</div>
+    </div>
+
+    <div class="aff-grid">
+
+      <!-- 01 Fragmented Tools -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-1">01 · FRAGMENTED TOOLS</div>
+        <div class="note n-c1 tilt-l">Uses WhatsApp for daily dispatch coordination</div>
+        <div class="note n-c1 tilt-r">Excel battery log updated manually each evening</div>
+        <div class="note n-c1 tilt-l">GPS app open on separate phone at all times</div>
+        <div class="note n-quote q-c1 tilt-r">"I have 4 apps open just to know what my fleet is doing."</div>
+        <div class="note n-c1 tilt-l">No tool talks to another copy-paste between apps</div>
+        <div class="note n-c1 tilt-r">Thunderbird only for maintenance reports from service team</div>
+      </div>
+
+      <!-- 02 No Real-Time Visibility -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-2">02 · NO REAL-TIME VISIBILITY</div>
+        <div class="note n-c2 tilt-r">Calls drivers individually to check battery status</div>
+        <div class="note n-c2 tilt-l">Doesn't know which vehicles are active right now</div>
+        <div class="note n-quote q-c2 tilt-r">"I find out about a breakdown when the driver rings me."</div>
+        <div class="note n-c2 tilt-l">GPS updates lag 10–15 minutes behind reality</div>
+        <div class="note n-c2 tilt-r">Zone performance only known at end of shift</div>
+        <div class="note n-c2 tilt-l">No central dashboard no single source of truth</div>
+      </div>
+
+      <!-- 03 Reactive Maintenance -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-3">03 · REACTIVE MAINTENANCE</div>
+        <div class="note n-c3 tilt-l">Fixes vehicles after they break never before</div>
+        <div class="note n-quote q-c3 tilt-r">"I knew that battery was weak. I just had no data to prove it."</div>
+        <div class="note n-c3 tilt-l">Service intervals based on calendar, not actual cycles</div>
+        <div class="note n-c3 tilt-r">No SoH tracking health assessed visually by driver</div>
+        <div class="note n-c3 tilt-l">Downtime happens during peak hours biggest revenue cost</div>
+        <div class="note n-c3 tilt-r">No early warning before a vehicle fails mid-shift</div>
+      </div>
+
+      <!-- 04 Manual Data Entry -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-4">04 · MANUAL DATA ENTRY</div>
+        <div class="note n-c4 tilt-r">Trip logs entered by hand after each shift ends</div>
+        <div class="note n-quote q-c4 tilt-l">"I spend 45 minutes every night updating spreadsheets."</div>
+        <div class="note n-c4 tilt-r">Battery readings guessed or approximated by driver</div>
+        <div class="note n-c4 tilt-l">Revenue tracked in separate Excel file from trip data</div>
+        <div class="note n-c4 tilt-r">Operator assignments updated manually each morning</div>
+        <div class="note n-c4 tilt-l">Data stale by the time it's useful for any decision</div>
+      </div>
+
+      <!-- 05 Decisions Under Uncertainty -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-5">05 · DECISIONS UNDER UNCERTAINTY</div>
+        <div class="note n-quote q-c5 tilt-l">"I assign vehicles based on gut feel, not real data."</div>
+        <div class="note n-c5 tilt-r">Can't prioritise which alert is most urgent</div>
+        <div class="note n-c5 tilt-l">Simultaneous notifications no ranking, no priority</div>
+        <div class="note n-quote q-c5 tilt-r">"All problems look the same I don't know which is critical."</div>
+        <div class="note n-c5 tilt-l">Dispatch decisions made without knowing battery state</div>
+        <div class="note n-c5 tilt-r">No predictive info every decision is reactive</div>
+      </div>
+
+      <!-- 06 Operator Management -->
+      <div class="aff-col">
+        <div class="aff-h aff-h-6">06 · OPERATOR MANAGEMENT</div>
+        <div class="note n-c6 tilt-r">Can't see which operator is performing vs struggling</div>
+        <div class="note n-quote q-c6 tilt-l">"I only find out about battery discipline problems weeks later."</div>
+        <div class="note n-c6 tilt-r">Operators reassigned too often hurts vehicle familiarity</div>
+        <div class="note n-c6 tilt-l">No utilisation data per operator all tracked from memory</div>
+        <div class="note n-c6 tilt-r">Performance reviews done retrospectively, from memory</div>
+        <div class="note n-c6 tilt-l">No link between operator behaviour and battery degradation</div>
+      </div>
+
+    </div>
+
+    <!-- Stats strip -->
+    <div class="aff-stats">
+      <div class="aff-stat"><div class="ast-n">5</div><div class="ast-l">Fragmented tools</div></div>
+      <div class="aff-stat"><div class="ast-n">6</div><div class="ast-l">Pain clusters found</div></div>
+      <div class="aff-stat"><div class="ast-n">0</div><div class="ast-l">Predictive capability</div></div>
+      <div class="aff-stat"><div class="ast-n">1%</div><div class="ast-l">Of data that matters</div></div>
+    </div>
+
+    <!-- HMW -->
+    <div class="aff-hmw">
+      <div class="aff-hmw-lbl">HOW MIGHT WE DESIGN CHALLENGE</div>
+      <p>How might we give fleet operators <em>real-time visibility</em> into vehicle health, utilisation, and performance so they can make proactive, data-driven decisions instead of reacting to failures that were always predictable?</p>
+    </div>
+  </div>
+  <p style="font-size:11.5px;color:var(--text-3);margin-top:7px;text-align:center;">Affinity Diagram · 6 pain clusters · 36 observations · verbatim quotes · FigJam</p>
+  <!-- Synthesised insight board: 6 key research insights with evidence -->
+  <div style="margin-top:28px;">
+    <p class="eyebrow" style="margin-bottom:12px;">3 Key Research Insights</p>
+    <div class="insight-board">
+      <div class="ib-card">
+        <div class="ib-top">
+          <div class="ib-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 17.5A7.5 7.5 0 0 1 6.5 6.5"/><path d="M2 2l20 20"/><path d="M9.9 4.24A7.5 7.5 0 0 1 21 12c0 1.1-.24 2.14-.68 3.08"/></svg></div>
+          <span class="ib-tag">Trust</span>
+          <span class="ib-num">01</span>
+        </div>
+        <div class="ib-h">Operators tune out alerts they can't act on</div>
+        <p class="ib-evid">3 of 4 operators said they "ignore the first 2 alerts" before checking. False-positive fatigue measured at ~38% of all alerts.</p>
+      </div>
+      <div class="ib-card">
+        <div class="ib-top">
+          <div class="ib-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <span class="ib-tag">Tooling</span>
+          <span class="ib-num">04</span>
+        </div>
+        <div class="ib-h">Tool-switching tax = 2.5 hrs/day per operator</div>
+        <p class="ib-evid">Direct observation: operators switched between WhatsApp ↔ Excel ↔ GPS an average of 47 times in a 90-min shadow.</p>
+      </div>
+      <div class="ib-card">
+        <div class="ib-top">
+          <div class="ib-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <span class="ib-tag">Hierarchy</span>
+          <span class="ib-num">06</span>
+        </div>
+        <div class="ib-h">Severity is invisible</div>
+        <p class="ib-evid">"Battery low" alerts looked identical at 18% and 6%. Operators couldn't triage which vehicle to act on first without manually checking each one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY MAP -->
+<section id="journey" class="section fade">
+  <p class="eyebrow" style="margin-bottom:12px;">Operator Experience</p>
+  <h2 class="section-title">A Morning in Ramesh's Shoes</h2>
+  <p style="color:var(--text-2);font-size:15px;line-height:1.7;max-width:640px;margin-bottom:32px;">Before VoltFleet, managing 117 rickshaws meant bouncing between 5 disconnected apps. This is what a single shift looked like — and where the system failed him.</p>
+
+  <div class="ijm-wrap">
+
+    <!-- PERSONA BAR -->
+    <div class="ijm-persona-bar">
+      <div class="ijm-avatar">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="10" r="5" fill="#0D9E55" opacity=".7"/>
+          <path d="M3 24c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#0D9E55" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="ijm-persona-info">
+        <strong>Ramesh K.</strong>
+        <span>Fleet Supervisor · 6 yrs experience</span>
+      </div>
+      <div class="ijm-persona-tags">
+        <span class="ijm-tag">📍 Zone B + C</span>
+        <span class="ijm-tag">🛺 117 Vehicles</span>
+        <span class="ijm-tag">🧩 5 Tools Daily</span>
+        <span class="ijm-tag">📵 No Unified View</span>
+      </div>
+    </div>
+
+    <!-- 5 STAGE CARDS -->
+    <div class="ijm-stages" id="ijm-stages">
+
+      <!-- Stage 1 -->
+      <div class="ijm-stage active" data-stage="0" onclick="ijmActivate(0)">
+        <span class="ijm-stage-num">01</span>
+        <span class="ijm-stage-time">7:00 AM</span>
+        <div class="ijm-scene">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;">
+            <rect x="10" y="62" width="100" height="6" rx="2" fill="#E0E9E4"/>
+            <rect x="20" y="68" width="4" height="16" rx="1" fill="#B0C8BC"/>
+            <rect x="96" y="68" width="4" height="16" rx="1" fill="#B0C8BC"/>
+            <rect x="34" y="38" width="52" height="28" rx="3" fill="#0E1A13" opacity=".85"/>
+            <rect x="36" y="40" width="48" height="24" rx="2" fill="#1a3a28"/>
+            <rect x="40" y="44" width="16" height="3" rx="1" fill="#0D9E55" opacity=".9"/>
+            <rect x="40" y="49" width="10" height="2" rx="1" fill="#7A9A87" opacity=".6"/>
+            <rect x="62" y="44" width="16" height="3" rx="1" fill="#C47B1A" opacity=".8"/>
+            <rect x="62" y="49" width="10" height="2" rx="1" fill="#7A9A87" opacity=".6"/>
+            <rect x="40" y="55" width="38" height="2" rx="1" fill="#D63030" opacity=".4"/>
+            <rect x="28" y="65" width="64" height="4" rx="2" fill="#0E1A13" opacity=".6"/>
+            <circle cx="60" cy="24" r="10" fill="#FEF8ED" stroke="#F5D78E" stroke-width="1.2"/>
+            <text x="57" y="28" font-size="10" fill="#C47B1A">?</text>
+            <rect x="12" y="20" width="12" height="12" rx="3" fill="#E8F7EF" stroke="#B6E4CC" stroke-width="1"/>
+            <text x="15" y="29" font-size="7" fill="#0D9E55">A</text>
+            <rect x="96" y="18" width="12" height="12" rx="3" fill="#FEF0EF" stroke="#F5C1BD" stroke-width="1"/>
+            <text x="99" y="27" font-size="7" fill="#D63030">B</text>
+            <rect x="14" y="44" width="12" height="12" rx="3" fill="#FEF8ED" stroke="#F5D78E" stroke-width="1"/>
+            <text x="17" y="53" font-size="7" fill="#C47B1A">C</text>
+            <line x1="24" y1="26" x2="50" y2="26" stroke="#B0C8BC" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="102" y1="24" x2="72" y2="26" stroke="#B0C8BC" stroke-width="1" stroke-dasharray="3 2"/>
+          </svg>
+        </div>
+        <div class="ijm-stage-title">The Context Hunt</div>
+        <span class="ijm-mood-chip mid">😐 Neutral</span>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="ijm-stage" data-stage="1" onclick="ijmActivate(1)">
+        <span class="ijm-stage-num">02</span>
+        <span class="ijm-stage-time">7:30 AM</span>
+        <div class="ijm-scene">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;">
+            <rect x="30" y="15" width="60" height="62" rx="4" fill="#FFFFFF" stroke="#E0E9E4" stroke-width="1.5"/>
+            <rect x="44" y="10" width="32" height="10" rx="3" fill="#0E1A13" opacity=".7"/>
+            <rect x="38" y="30" width="44" height="2.5" rx="1" fill="#E0E9E4"/>
+            <rect x="38" y="37" width="36" height="2.5" rx="1" fill="#E0E9E4"/>
+            <rect x="38" y="44" width="40" height="2.5" rx="1" fill="#E0E9E4"/>
+            <rect x="38" y="51" width="28" height="2.5" rx="1" fill="#E0E9E4"/>
+            <g transform="translate(78,55) rotate(-30)">
+              <rect x="-2" y="-14" width="5" height="14" rx="1" fill="#C47B1A"/>
+              <polygon points="-2,0 3,0 0.5,5" fill="#F5D78E"/>
+              <rect x="-2" y="-16" width="5" height="3" rx="1" fill="#7A9A87"/>
+            </g>
+            <circle cx="55" cy="65" r="9" fill="#FEF8ED" stroke="#F5D78E" stroke-width="1.2"/>
+            <text x="52" y="69" font-size="9" fill="#C47B1A">?!</text>
+            <text x="38" y="28" font-size="7" fill="#7A9A87">Veh #04</text>
+            <text x="38" y="35" font-size="7" fill="#7A9A87">Veh #11</text>
+            <text x="38" y="42" font-size="7" fill="#7A9A87">Veh #22</text>
+            <text x="38" y="49" font-size="7" fill="#D63030" opacity=".7">???</text>
+          </svg>
+        </div>
+        <div class="ijm-stage-title">The Guess</div>
+        <span class="ijm-mood-chip mid">😤 Frustrated</span>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="ijm-stage" data-stage="2" onclick="ijmActivate(2)">
+        <span class="ijm-stage-num">03</span>
+        <span class="ijm-stage-time">11:00 AM</span>
+        <div class="ijm-scene">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;">
+            <rect x="46" y="18" width="28" height="50" rx="5" fill="#0E1A13" opacity=".85"/>
+            <rect x="49" y="22" width="22" height="40" rx="3" fill="#1a3a28"/>
+            <circle cx="60" cy="38" r="8" fill="#D63030" opacity=".15"/>
+            <text x="56.5" y="41" font-size="10" fill="#D63030">⚠</text>
+            <rect x="51" y="50" width="18" height="2" rx="1" fill="#D63030" opacity=".6"/>
+            <rect x="54" y="54" width="12" height="2" rx="1" fill="#7A9A87" opacity=".5"/>
+            <path d="M82 35 Q90 30 82 25" stroke="#D63030" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/>
+            <path d="M86 38 Q97 30 86 22" stroke="#D63030" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".4"/>
+            <circle cx="26" cy="30" r="12" fill="#FEF0EF" stroke="#F5C1BD" stroke-width="1.2"/>
+            <line x1="26" y1="30" x2="26" y2="22" stroke="#D63030" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="26" y1="30" x2="32" y2="30" stroke="#D63030" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="26" y="50" font-size="6" fill="#D63030" text-anchor="middle">DELAYED</text>
+            <circle cx="72" cy="22" r="6" fill="#D63030"/>
+            <text x="69.5" y="25.5" font-size="7.5" fill="white">!</text>
+          </svg>
+        </div>
+        <div class="ijm-stage-title">The Alert</div>
+        <span class="ijm-mood-chip low">😰 Anxious</span>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="ijm-stage" data-stage="3" onclick="ijmActivate(3)">
+        <span class="ijm-stage-num">04</span>
+        <span class="ijm-stage-time">11:20 AM</span>
+        <div class="ijm-scene">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;">
+            <rect x="0" y="68" width="120" height="22" fill="#E0E9E4"/>
+            <line x1="0" y1="79" x2="120" y2="79" stroke="white" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <rect x="32" y="44" width="56" height="28" rx="4" fill="#1a3a28" opacity=".75"/>
+            <rect x="34" y="46" width="52" height="20" rx="3" fill="#2a5a3a" opacity=".6"/>
+            <circle cx="44" cy="72" r="8" fill="#0E1A13" opacity=".8"/>
+            <circle cx="44" cy="72" r="4" fill="#7A9A87"/>
+            <circle cx="76" cy="72" r="8" fill="#0E1A13" opacity=".8"/>
+            <circle cx="76" cy="72" r="4" fill="#7A9A87"/>
+            <line x1="54" y1="48" x2="66" y2="60" stroke="#D63030" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="66" y1="48" x2="54" y2="60" stroke="#D63030" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="90" cy="38" r="5" fill="#B0C8BC" opacity=".5"/>
+            <circle cx="96" cy="30" r="4" fill="#B0C8BC" opacity=".35"/>
+            <circle cx="100" cy="22" r="3" fill="#B0C8BC" opacity=".2"/>
+            <circle cx="20" cy="40" r="5" fill="#C47B1A" opacity=".8"/>
+            <line x1="20" y1="45" x2="20" y2="60" stroke="#C47B1A" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="50" x2="14" y2="55" stroke="#C47B1A" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="50" x2="26" y2="56" stroke="#C47B1A" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="8" y1="40" x2="14" y2="40" stroke="#C47B1A" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="6" y1="43" x2="12" y2="43" stroke="#C47B1A" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div class="ijm-stage-title">The Scramble</div>
+        <span class="ijm-mood-chip low">😡 Overwhelmed</span>
+      </div>
+
+      <!-- Stage 5 -->
+      <div class="ijm-stage" data-stage="4" onclick="ijmActivate(4)">
+        <span class="ijm-stage-num">05</span>
+        <span class="ijm-stage-time">Mid-shift</span>
+        <div class="ijm-scene">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;">
+            <rect x="16" y="16" width="88" height="58" rx="4" fill="#FEF0EF" stroke="#F5C1BD" stroke-width="1"/>
+            <line x1="24" y1="28" x2="96" y2="28" stroke="#F5C1BD" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="24" y1="42" x2="96" y2="42" stroke="#F5C1BD" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="24" y1="56" x2="96" y2="56" stroke="#F5C1BD" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <polyline points="28,26 44,30 58,38 72,50 88,62" stroke="#D63030" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <polygon points="28,26 44,30 58,38 72,50 88,62 88,68 28,68" fill="#D63030" opacity=".08"/>
+            <circle cx="28" cy="26" r="3" fill="#D63030"/>
+            <circle cx="44" cy="30" r="3" fill="#D63030"/>
+            <circle cx="58" cy="38" r="3" fill="#D63030"/>
+            <circle cx="72" cy="50" r="3" fill="#D63030"/>
+            <circle cx="88" cy="62" r="3.5" fill="#D63030" stroke="white" stroke-width="1.5"/>
+            <rect x="56" y="2" width="50" height="13" rx="3" fill="#D63030" opacity=".9"/>
+            <text x="81" y="12" font-size="8" fill="white" font-weight="bold" text-anchor="middle">₹4,200 lost</text>
+            <line x1="100" y1="58" x2="100" y2="70" stroke="#D63030" stroke-width="1.5" stroke-linecap="round"/>
+            <polyline points="97,67 100,71 103,67" stroke="#D63030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="ijm-stage-title">The Cost</div>
+        <span class="ijm-mood-chip low">😔 Defeated</span>
+      </div>
+    </div><!-- /ijm-stages -->
+
+    <!-- EMOTION ARC SVG -->
+    <div class="ijm-arc-wrap" id="ijm-arc-wrap" style="margin:0 0 12px;">
+      <svg viewBox="0 0 700 100" preserveAspectRatio="none" style="overflow:visible;">
+        <text x="2" y="18" font-size="9" fill="#B0C8BC" font-family="Plus Jakarta Sans,sans-serif">😊</text>
+        <text x="2" y="88" font-size="9" fill="#B0C8BC" font-family="Plus Jakarta Sans,sans-serif">😔</text>
+        <text x="2" y="52" font-size="8" fill="#B0C8BC" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,10,52)" text-anchor="middle">Mood</text>
+        <rect x="0" y="54" width="700" height="46" fill="#FEF0EF" opacity=".35" rx="0"/>
+        <path id="ijm-arc-path" class="ijm-arc-path"
+          d="M70,36 C140,36 168,58 210,62 C252,66 280,70 350,68 C420,66 448,80 490,84 C532,88 560,78 630,74"
+        />
+        <defs>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0D9E55" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#D63030" stop-opacity="0.08"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#arcGrad)"
+          d="M70,36 C140,36 168,58 210,62 C252,66 280,70 350,68 C420,66 448,80 490,84 C532,88 560,78 630,74 L630,100 L70,100 Z"
+          opacity=".5"/>
+        <circle class="ijm-arc-dot" id="adot0" cx="70"  cy="36" r="5" fill="#0D9E55" stroke="white" stroke-width="2"/>
+        <circle class="ijm-arc-dot" id="adot1" cx="210" cy="62" r="5" fill="#C47B1A" stroke="white" stroke-width="2"/>
+        <circle class="ijm-arc-dot" id="adot2" cx="350" cy="68" r="5" fill="#C47B1A" stroke="white" stroke-width="2"/>
+        <circle class="ijm-arc-dot" id="adot3" cx="490" cy="84" r="5" fill="#D63030" stroke="white" stroke-width="2"/>
+        <circle class="ijm-arc-dot" id="adot4" cx="630" cy="74" r="5" fill="#D63030" stroke="white" stroke-width="2"/>
+        <text x="70"  y="14" text-anchor="middle" font-size="8" fill="#7A9A87" font-family="Plus Jakarta Sans,sans-serif">Context</text>
+        <text x="210" y="14" text-anchor="middle" font-size="8" fill="#7A9A87" font-family="Plus Jakarta Sans,sans-serif">Guess</text>
+        <text x="350" y="14" text-anchor="middle" font-size="8" fill="#7A9A87" font-family="Plus Jakarta Sans,sans-serif">Alert</text>
+        <text x="490" y="14" text-anchor="middle" font-size="8" fill="#7A9A87" font-family="Plus Jakarta Sans,sans-serif">Scramble</text>
+        <text x="630" y="14" text-anchor="middle" font-size="8" fill="#7A9A87" font-family="Plus Jakarta Sans,sans-serif">Cost</text>
+      </svg>
+    </div>
+
+    <!-- DETAIL PANEL (swaps on click) -->
+    <div class="ijm-detail-panel" id="ijm-detail-panel"></div>
+
+  </div><!-- /ijm-wrap -->
+</section>
+
+<!-- WRONG TURN -->
+
+<!-- SYSTEM THINKING -->
+<section class="section fade" id="system-thinking">
+  <div class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div><div class="eyebrow">System Thinking</div></div>
+  </div>
+  <h2>Designing the logic layer<br>before any screen.</h2>
+  <p style="max-width:640px;">The interface had to answer <strong>"what should I act on right now?"</strong> — not surface raw telemetry and ask operators to interpret it. That required a scoring pipeline built before any screen was designed.</p>
+
+  <!-- CONSTRAINTS — compressed -->
+  <div class="st-friction-grid">
+    <div class="st-friction" style="--ac:var(--red);--ac-lt:var(--red-lt);">
+      <div class="st-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div>
+      <div>
+        <div class="st-tag">Engineering friction</div>
+        <p>Battery · Proj @4h required a pipeline not yet built (est. 3 weeks). Engineering pushed for static %. I negotiated: V1 shipped a simplified linear model; the full degradation-curve model was a committed Phase 2 handoff.</p>
+      </div>
+    </div>
+    <div class="st-friction" style="--ac:var(--amber);--ac-lt:var(--amber-lt);">
+      <div class="st-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div>
+        <div class="st-tag">Stakeholder friction</div>
+        <p>Ops leadership pushed to keep Zone and Revenue as primary columns. Card sort (n=3) put Status and Battery first; Zone came fourth. Reframed as shift-start vs shift-review questions — leadership accepted the toggle.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIORITIZATION FRAMEWORK -->
+  <div style="margin:0 0 24px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px 18px;">
+    <p class="eyebrow" style="margin-bottom:6px;">Severity scoring · Derived from 12-month incident data</p>
+    <p style="font-size:11px;color:var(--text-3);margin-bottom:12px;line-height:1.5;">Weights from Pearson correlation against confirmed downtime events — Battery %: r=0.68 · SoH: r=0.31 · SLA: r=0.22 · Anomaly: r=0.09 — normalised and validated on a 90-day holdout with 4 operators.</p>
+    <div style="display:grid;grid-template-columns:100px 1fr 70px 70px;gap:0;font-size:11px;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <div style="background:var(--panel-2);padding:7px 10px;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Signal</div>
+      <div style="background:var(--panel-2);padding:7px 10px;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Threshold logic</div>
+      <div style="background:var(--panel-2);padding:7px 10px;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);text-align:right;">Weight</div>
+      <div style="background:var(--panel-2);padding:7px 10px;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);text-align:right;">Trigger</div>
+
+      <div style="padding:8px 10px;border-top:1px solid var(--border);font-weight:700;color:var(--text);"><span class="sig-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="18" height="10" rx="2"/><line x1="23" y1="11" x2="23" y2="13"/></svg></span>Battery %</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text-2);">Projected charge at +4h vs route demand</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text);text-align:right;font-weight:700;">×0.40</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);text-align:right;"><span class="db db-red" style="display:inline-block;background:var(--red-lt);color:var(--red);border:0.5px solid var(--red-bd);padding:2px 7px;border-radius:9px;font-size:9.5px;font-weight:700;">P1</span></div>
+
+      <div style="padding:8px 10px;border-top:1px solid var(--border);font-weight:700;color:var(--text);"><span class="sig-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>SoH</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text-2);">Degradation curve crosses replacement target</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text);text-align:right;font-weight:700;">×0.30</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);text-align:right;"><span style="display:inline-block;background:var(--amber-lt);color:var(--amber);border:0.5px solid var(--amber-bd);padding:2px 7px;border-radius:9px;font-size:9.5px;font-weight:700;">P2</span></div>
+
+      <div style="padding:8px 10px;border-top:1px solid var(--border);font-weight:700;color:var(--text);"><span class="sig-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Maint. SLA</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text-2);">Days overdue × asset utilisation</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text);text-align:right;font-weight:700;">×0.20</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);text-align:right;"><span style="display:inline-block;background:var(--amber-lt);color:var(--amber);border:0.5px solid var(--amber-bd);padding:2px 7px;border-radius:9px;font-size:9.5px;font-weight:700;">P2</span></div>
+
+      <div style="padding:8px 10px;border-top:1px solid var(--border);font-weight:700;color:var(--text);"><span class="sig-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Anomaly</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text-2);">Power draw vs 30-day baseline (&gt;2σ)</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);color:var(--text);text-align:right;font-weight:700;">×0.10</div>
+      <div style="padding:8px 10px;border-top:1px solid var(--border);text-align:right;"><span style="display:inline-block;background:var(--panel-2);color:var(--text-3);border:0.5px solid var(--border);padding:2px 7px;border-radius:9px;font-size:9.5px;font-weight:700;">P3</span></div>
+    </div>
+
+    <div class="sev-grid">
+      <div class="sev-tier" style="background:var(--red-lt);border:1px solid var(--red-bd);">
+        <div class="sev-hd" style="color:var(--red);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Critical · ≥75</div>
+        <p style="color:#6B2A24;">Persistent red banner. Auto-escalates to on-call lead after 5 min.</p>
+      </div>
+      <div class="sev-tier" style="background:var(--amber-lt);border:1px solid var(--amber-bd);">
+        <div class="sev-hd" style="color:var(--amber);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Warning · 40–74</div>
+        <p style="color:#6B4A0F;">Surfaces in queue. Resolved within shift, no escalation.</p>
+      </div>
+      <div class="sev-tier" style="background:var(--panel-2);border:1px solid var(--border);">
+        <div class="sev-hd" style="color:var(--text-3);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Routine · &lt;40</div>
+        <p style="color:var(--text-2);">Background only. Reviewed in weekly fleet report.</p>
+      </div>
+    </div>
+  </div>
+  <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.07);background:#EEF5F0;">
+    <img src="img/vf-02-information-architecture-full-system-map.jpg" alt="Information Architecture Full System Map" style="width:100%;display:block;">
+  </div>
+  <p style="font-size:11.5px;color:var(--text-3);margin-top:7px;text-align:center;">Information Architecture · 8 screens · 3 nav groups · 3 drawers · Live + Historical + Predictive data layers</p>
+  <div style="display:flex;flex-wrap:wrap;gap:0;margin:20px 0 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:12px;">
+    <div style="flex:1;min-width:110px;padding:10px 13px;border-right:1px solid var(--border);"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">01</span><strong>Signal Ingestion</strong></div>
+    <div style="flex:1;min-width:110px;padding:10px 13px;border-right:1px solid var(--border);"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">02</span><strong>Threshold Logic</strong></div>
+    <div style="flex:1;min-width:110px;padding:10px 13px;border-right:1px solid var(--border);"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">03</span><strong>Health Modelling</strong></div>
+    <div style="flex:1;min-width:110px;padding:10px 13px;border-right:1px solid var(--border);"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">04</span><strong>Lifecycle Grouping</strong></div>
+    <div style="flex:1;min-width:110px;padding:10px 13px;border-right:1px solid var(--border);"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">05</span><strong>Severity Scoring</strong></div>
+    <div style="flex:1;min-width:110px;padding:10px 13px;"><span style="display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-bottom:2px;">06</span><strong>Predictive Projection</strong></div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section section-alt fade" id="solution">
+  <div class="chapter-head">
+    <div class="chapter-num">05</div>
+    <div><div class="eyebrow">Solution</div></div>
+  </div>
+  <h2>One view. The right view.</h2>
+
+  <p style="color:var(--text-3);font-size:12px;margin-bottom:12px;">Three directions considered — one chosen.</p>
+  <div class="sol-compare">
+    <div class="sol-opt sol-opt--no">
+      <div class="sol-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>Rejected</div>
+      <div class="sol-name">SMS / WhatsApp alerts</div>
+      <div class="sol-why">Noisy channel &mdash; alerts without context.</div>
+    </div>
+    <div class="sol-opt sol-opt--no">
+      <div class="sol-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>Rejected</div>
+      <div class="sol-name">Automated dispatch</div>
+      <div class="sol-why">Automating untrusted data automates errors.</div>
+    </div>
+    <div class="sol-opt sol-opt--yes">
+      <div class="sol-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Chosen</div>
+      <div class="sol-name">Unified operations dashboard</div>
+      <div class="sol-why">One ranked view. Operator decides, system triages.</div>
+    </div>
+  </div>
+  <p class="sol-principles"><strong>Three principles:</strong> hierarchy over density &middot; prediction over reaction &middot; system over screen.</p>
+
+</section>
+
+<!-- ITERATION -->
+<section class="section section-alt fade" id="iteration">
+  <div class="chapter-head">
+    <div class="chapter-num">06</div>
+    <div><div class="eyebrow">Iteration</div></div>
+  </div>
+  <h2>V1 was structurally right.<br>Cognitively overwhelming.</h2>
+  <p>Every metric was present. Nothing was prioritised. The operator was still doing the triage work in their head across one tool instead of five.</p>
+
+  <h3>Low-fidelity wireframes V2 exploration</h3>
+  <p>Four parallel sketches locked the layout architecture before any pixel was pushed: KPI hierarchy, nav structure, table column order, analytics panel placement.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;">
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-03-wireframe-01-dashboard-concept.jpg" alt="Wireframe 01 Dashboard concept" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 01 Dashboard concept</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-04-wireframe-02-rough-scribble.jpg" alt="Wireframe 02 Rough scribble" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 02 Rough scribble</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-05-wireframe-03-battery-hub.jpg" alt="Wireframe 03 Battery Hub" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 03 Battery Hub</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-06-wireframe-04-maintenance-ops.jpg" alt="Wireframe 04 Maintenance Ops" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 04 Maintenance Ops</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-07-wireframe-05-reports.jpg" alt="Wireframe 05 Reports" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 05 Reports</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-08-wireframe-06-fleet-registry.jpg" alt="Wireframe 06 Fleet Registry" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 06 Fleet Registry</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-09-wireframe-07-trip-logs.jpg" alt="Wireframe 07 Trip Logs" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 07 Trip Logs</p>
+    </div>
+    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--panel);">
+      <img src="img/vf-10-wireframe-08-dashboard-v2.jpg" alt="Wireframe 08 Dashboard v2" style="width:100%;display:block;">
+      <p style="font-size:10px;color:var(--text-3);padding:6px 8px;text-align:center;line-height:1.3;">Wireframe 08 Dashboard v2</p>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top:40px;">V1 → V2 Comparison</div>
+
+  <p>V2 introduced hierarchy: primary KPI dominant, semantic colour throughout, predictive layer surfaced to the top row.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.07);background:#fff;">
+      <img src="img/vf-11-v1-original-design.jpg" alt="V1 Original design" style="width:100%;display:block;">
+      <p style="font-size:11px;color:var(--text-3);padding:8px 14px;background:var(--panel-2);border-top:1px solid var(--border);">V1 Original · 5 equal-weight KPI cards · no semantic colour · decorative borders</p>
+    </div>
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.07);background:#fff;">
+      <img src="img/vf-12-v2-final-redesign.jpg" alt="V2 Final redesign" style="width:100%;display:block;">
+      <p style="font-size:11px;color:var(--text-3);padding:8px 14px;background:var(--panel-2);border-top:1px solid var(--border);">V2 Final · Primary KPI dominant · semantic colour only · predictive @4h column</p>
+    </div>
+  </div>
+
+
+
+</section>
+
+<!-- SCREENS -->
+<section class="section fade" id="screens">
+  <div class="chapter-head">
+    <div class="chapter-num">07</div>
+    <div><div class="eyebrow">Screen Design</div></div>
+  </div>
+  <h2>8 screens. One design language.</h2>
+  <p style="font-size:15px;color:var(--text-2);max-width:600px;line-height:1.7;">The screens are the argument. Each one answers a specific operator question that the fragmented tool setup couldn't answer at all.</p>
+  <div class="scr-grid">
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+      <div><span class="scr-name">01 Dashboard</span><span class="scr-q">What is critical right now?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+      <div><span class="scr-name">02 Fleet Asset Register</span><span class="scr-q">Which asset do I dispatch?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+      <div><span class="scr-name">03 Asset Intelligence</span><span class="scr-q">How is the fleet trending?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div><span class="scr-name">04 Operators</span><span class="scr-q">Who is performing vs struggling?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <div><span class="scr-name">05 Fleet Registry</span><span class="scr-q">What is the health of each asset?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div><span class="scr-name">06 Trip Logs</span><span class="scr-q">What happened on that trip?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div>
+      <div><span class="scr-name">07 Maintenance Ops</span><span class="scr-q">What is overdue and by how much?</span></div>
+    </div>
+    <div class="scr-card">
+      <div class="scr-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="18" height="10" rx="2"/><line x1="23" y1="11" x2="23" y2="13"/></svg></div>
+      <div><span class="scr-name">08 Battery Hub</span><span class="scr-q">Which battery will fail next?</span></div>
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER VISUAL -->
+
+  <!-- Dashboard 01 Operations -->
+  <h3>01 Operations Dashboard</h3>
+  <div class="screen-gallery single">
+    <div class="ann-frame">
+      <div class="ann-screen">
+        <div class="ann-dot" style="top:10%"></div>
+        <div class="ann-dot" style="top:44%"></div>
+        <div class="ann-dot" style="top:76%"></div>
+        <img src="img/vf-13-operations-dashboard-final-v2.png" alt="Operations Dashboard Final V2" style="width:100%;display:block;">
+      </div>
+      <div class="ann-panel">
+        <div class="ann-row" style="top:10%"><div class="ann-line"></div><div class="ann-badge">1</div><div class="ann-body"><b>Key Decision · A</b><p>Primary KPI 1.5× wider — eye lands on Active first, not equal-weight cards.</p></div></div>
+        <div class="ann-row" style="top:44%"><div class="ann-line"></div><div class="ann-badge">2</div><div class="ann-body"><b>Key Decision · B</b><p>Persistent red banner — critical alerts surface even when scrolled past.</p></div></div>
+        <div class="ann-row" style="top:76%"><div class="ann-line"></div><div class="ann-badge">3</div><div class="ann-body"><b>Key Decision · C</b><p>3-state battery panel (good / low / critical) — no decorative palette.</p></div></div>
+      </div>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Operations · V2 · Hierarchy + alert banner + 3-state battery</p>
+    <div style="background:var(--panel-2);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:8px;align-items:flex-start;">
+      <span style="font-size:10px;font-weight:700;color:var(--green-dk);background:var(--green-lt);border:0.5px solid var(--green-bd);padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;">Key decision</span>
+      <span style="font-size:12px;color:var(--text-2);line-height:1.5;">The primary KPI card is 1.5× wider than the others not decorative, deliberate. With 10 critical assets and 27 in warning, the operator's eye needed to land on Active Vehicles first, not scan 5 equal-weight cards. Semantic colour only: red = act now, amber = monitor, no green decorations.</span>
+    </div>
+  </div>
+
+  <h3>02 Fleet Asset Register</h3>
+  <div class="screen-gallery single">
+    <div class="ann-frame">
+      <div class="ann-screen">
+        <div class="ann-dot" style="top:10%"></div>
+        <div class="ann-dot" style="top:50%"></div>
+        <div class="ann-dot" style="top:78%"></div>
+        <img src="img/vf-14-fleet-asset-register-v2.jpg" alt="Fleet Asset Register V2" style="width:100%;display:block;">
+      </div>
+      <div class="ann-panel">
+        <div class="ann-row" style="top:10%"><div class="ann-line"></div><div class="ann-badge">1</div><div class="ann-body"><b>Key Decision · A</b><p>Battery · Proj @4h — answers "will this asset finish its shift?" not the level now.</p></div></div>
+        <div class="ann-row" style="top:50%"><div class="ann-line"></div><div class="ann-badge">2</div><div class="ann-body"><b>Key Decision · B</b><p>Status column placed first — operators read left-to-right; urgency must lead.</p></div></div>
+        <div class="ann-row" style="top:78%"><div class="ann-line"></div><div class="ann-badge">3</div><div class="ann-body"><b>Key Decision · C</b><p>Secondary columns (Revenue, Trips) hidden behind toggle — shift-start only.</p></div></div>
+      </div>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Fleet Register · Status-first table · Battery @4h projection</p>
+    <div style="background:var(--panel-2);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:8px;align-items:flex-start;">
+      <span style="font-size:10px;font-weight:700;color:var(--green-dk);background:var(--green-lt);border:0.5px solid var(--green-bd);padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;">Key decision</span>
+      <span style="font-size:12px;color:var(--text-2);line-height:1.5;">The Battery · Proj @4h column didn't exist in V1. With 67.5% of assets having unknown SoH, current battery % alone is meaningless for dispatch decisions. The projected value tells the operator what matters: will this vehicle complete its shift? Secondary columns (Revenue, Trips) hidden behind a toggle shift-start questions only.</span>
+    </div>
+  </div>
+
+  <h3>03 Asset Intelligence</h3>
+  <div class="screen-gallery single">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <img src="img/vf-15-reports-asset-intelligence-v2.png" alt="Reports / Asset Intelligence V2" style="width:100%;display:block;">
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Reports · Fleet Performance tab · no decorative KPI borders · distinct zone colours (slate/sage/brown) · sustainability white cells</p>
+  </div>
+
+  <h3>04 Operators</h3>
+  <div class="screen-gallery single">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <img src="img/vf-16-operators-dashboard-v2.png" alt="Operators Dashboard V2" style="width:100%;display:block;">
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Operators · Active Now primary · Unassigned danger · unified green bars · collapsible analytics strip</p>
+  </div>
+
+  <h3>05 Fleet Registry</h3>
+  <div class="screen-gallery single">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <img src="img/vf-17-fleet-registry.png" alt="Fleet Registry" style="width:100%;display:block;">
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Fleet Registry · Fleet Composition strip · Zone Distribution · Lifecycle Health · 10-column table · vehicle detail drawer</p>
+  </div>
+  <h3>06 Trip Logs</h3>
+  <div class="screen-gallery single">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <img src="img/vf-18-trip-logs.png" alt="Trip Logs" style="width:100%;display:block;">
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Trip Logs · Hourly volume sparkline · Battery Δ column · Incident badges · Top Operators · Trip anomaly feed</p>
+  </div>
+  <h3>07 Maintenance Ops</h3>
+  <div class="screen-gallery single">
+    <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <img src="img/vf-19-maintenance-operations-v2.png" alt="Maintenance Operations V2" style="width:100%;display:block;">
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Maintenance Ops · Red overdue alert · fault bars neutral + C/W chips · Critical SLA 71% red · technician workload legend</p>
+  </div>
+
+  <h3>08 Battery Hub</h3>
+  <div class="screen-gallery single">
+    <div class="ann-frame">
+      <div class="ann-screen">
+        <div class="ann-dot" style="top:10%"></div>
+        <div class="ann-dot" style="top:45%"></div>
+        <div class="ann-dot" style="top:76%"></div>
+        <img src="img/vf-20-battery-hub-v2.png" alt="Battery Hub V2" style="width:100%;display:block;">
+      </div>
+      <div class="ann-panel">
+        <div class="ann-row" style="top:10%"><div class="ann-line"></div><div class="ann-badge">1</div><div class="ann-body"><b>Key Decision · A</b><p>P1 red alert pinned top — highest-severity asset cannot be missed.</p></div></div>
+        <div class="ann-row" style="top:45%"><div class="ann-line"></div><div class="ann-badge">2</div><div class="ann-body"><b>Key Decision · B</b><p>SoH trend has Y-axis + threshold line — operator reads the gap, not just the shape.</p></div></div>
+        <div class="ann-row" style="top:76%"><div class="ann-line"></div><div class="ann-badge">3</div><div class="ann-body"><b>Key Decision · C</b><p>Stacked bar replaced 5-colour donut — 3 states is all the action vocabulary requires.</p></div></div>
+      </div>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Battery Hub · P1 alert · SoH trend with target line · 3-state stacked bar</p>
+    <div style="background:var(--panel-2);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:8px;align-items:flex-start;">
+      <span style="font-size:10px;font-weight:700;color:var(--green-dk);background:var(--green-lt);border:0.5px solid var(--green-bd);padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;">Key decision</span>
+      <span style="font-size:12px;color:var(--text-2);line-height:1.5;">Fleet SoH declined from 87.2% to 54.3% over 12 months 37% degradation with 0% proactive response. The SoH trend line needed a Y-axis and a target threshold line, not just a shape. Without them, the operator can't read the gap. The stacked bar replaced a 5-colour donut because 3 states (Good/Low/Critical) is all the action vocabulary requires.</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- DESIGN SYSTEM -->
+
+
+
+<section class="section section-alt fade" id="design-system">
+  <div class="chapter-head">
+    <div class="chapter-num">08</div>
+    <div><div class="eyebrow">Design System</div></div>
+  </div>
+  <h2>One rule eliminated<br>six separate problems.</h2>
+  <p>After Dashboard 01 I stopped and built the system before building more screens. Every subsequent dashboard took less time and had fewer decisions to make the system made them in advance.</p>
+  <p><strong>Semantic colours only.</strong> Green = good. Amber = warning. Red = critical. Before the rule: decorative KPI borders, a 5-colour battery donut, three different shades of green used for zone identity. After: every colour on every screen earns its place by answering one question <em>what action does this require?</em></p>
+
+
+<div class="dsf">
+
+  <div class="dsf-figcap">
+    <span class="dsf-chip">Figma</span>
+    Exported directly from the VoltFleet Figma library — every token below is a real published style, not a mockup of one.
+  </div>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-typeface.png" alt="VoltFleet design system — typography scale in Figma: Plus Jakarta Sans across 10 defined roles from 38px hero KPI down to 9.5px nav labels, each with weight and letter-spacing" loading="lazy">
+    <figcaption><b>Typography.</b> One family, ten roles. Every size/weight pairing is a named style — a 12.5px table cell and a 38px KPI can never drift apart.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-colour.png" alt="VoltFleet design system — colour tokens in Figma: 12 semantic swatches with hex codes and exact usage context, organised as nav, semantic status, surface, and text tiers" loading="lazy">
+    <figcaption><b>Colour.</b> Three semantic hues (green/amber/red) plus surface and text tiers. Each token documents <em>where it is allowed to be used</em>, which is what stops colour becoming decoration.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-spacing.png" alt="VoltFleet design system — spacing scale in Figma showing the base unit and step increments used for padding and gaps" loading="lazy">
+    <figcaption><b>Spacing.</b> A single base unit drives every gap and pad, so Auto Layout frames stay consistent as panels are added.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-badges.png" alt="VoltFleet design system — status chip component in Figma with all semantic state variants and their fill, text, and dot colour specs" loading="lazy">
+    <figcaption><b>Status chips.</b> The atom the whole fleet view depends on — one component, one variant per operational state.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-kpi.png" alt="VoltFleet design system — KPI card component in Figma showing four urgency levels: primary, danger, warning and neutral" loading="lazy">
+    <figcaption><b>KPI cards.</b> Four urgency levels. The card's colour is chosen by threshold logic, not by the designer laying out the page.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-table.png" alt="VoltFleet design system — data table component in Figma with header, row, and cell specifications" loading="lazy">
+    <figcaption><b>Tables.</b> Row height, cell padding and column rules fixed once, reused across the operator, registry and trip-log screens.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-nav.png" alt="VoltFleet design system — sidebar navigation component in Figma showing grouped Monitor / Manage / Maintain sections with default and active link states" loading="lazy">
+    <figcaption><b>Navigation.</b> Grouped Monitor / Manage / Maintain, with default and active states defined as component states.</figcaption>
+  </figure>
+
+  <figure class="dsf-item">
+    <img src="ds/ds-alert.png" alt="VoltFleet design system — P1 alert banner component in Figma with critical red treatment, message, and action button" loading="lazy">
+    <figcaption><b>Alert banner.</b> P1 is always red, always top-of-viewport, always paired with an action. No exceptions in the library, so none on screen.</figcaption>
+  </figure>
+
+  <figure class="dsf-item dsf-item--wide">
+    <img src="ds/ds-variants.png" alt="VoltFleet Figma component set showing a variant matrix — four variants on the vertical axis crossed with default and hover states on the horizontal axis, with axis legends" loading="lazy">
+    <figcaption><b>Variants &amp; states — the actual Figma component set.</b> Variants run down the vertical axis, interaction states (default / hover) across the horizontal. Building it as a matrix rather than as loose frames is what makes the handoff predictable: engineering reads one component with props, not twelve unrelated screens.</figcaption>
+  </figure>
+
+</div>
+
+  <a href="https://www.figma.com/proto/lhXmFwol0se9pMGA6UkyPH/VOLTFLEET---V2?node-id=24-3111&p=f&viewport=706%2C501%2C0.03&t=qJ7VXtKed0gmjXCx-1&scaling=min-zoom&content-scaling=fixed&page-id=5%3A634" target="_blank" rel="noopener noreferrer" class="ds-view-btn">⬡ View Full Design System →</a>
+
+</section>
+
+<!-- IMPACT measurable before/after outcomes -->
+<section class="section fade" id="impact">
+  <div class="chapter-head">
+    <div class="chapter-num">09</div>
+    <div><div class="eyebrow">Measurable Impact</div></div>
+  </div>
+  <h2>What the testing showed —<br>and what we're projecting.</h2>
+  <p>Results split by source: <strong>(T)</strong> = timed task in moderated usability testing, 3 sessions × 4 operators on a staging prototype. <strong>(M)</strong> = modeled projection from 12-month operational dataset. <strong>(S)</strong> = self-reported in post-session interview. None are production measurements — VoltFleet had not shipped at time of writing.</p>
+
+  <!-- Hero impact stats -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:22px 0 24px;">
+    <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:12px;padding:18px 20px;">
+      <div style="font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dk);margin-bottom:6px;">Alert triage time <span style="background:var(--green-bd);color:var(--green-dk);border-radius:3px;padding:1px 5px;font-size:8.5px;margin-left:3px;">T</span></div>
+      <div style="font-size:13.5px;color:var(--text-2);text-decoration:line-through;line-height:1;margin-bottom:6px;">45 sec</div>
+      <div style="font-size:30px;font-weight:800;color:var(--green-dk);letter-spacing:-1.5px;line-height:1;">12 sec</div>
+      <div style="font-size:11px;font-weight:600;color:var(--green-dk);margin-top:6px;">Median · "Identify &amp; act on top P1 alert from landing screen" · n=4</div>
+    </div>
+    <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:12px;padding:18px 20px;">
+      <div style="font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dk);margin-bottom:6px;">Fleet downtime <span style="background:var(--amber-lt);color:var(--amber);border:0.5px solid var(--amber-bd);border-radius:3px;padding:1px 5px;font-size:8.5px;margin-left:3px;">M</span></div>
+      <div style="font-size:13.5px;color:var(--text-2);text-decoration:line-through;line-height:1;margin-bottom:6px;">33.7%</div>
+      <div style="font-size:30px;font-weight:800;color:var(--green-dk);letter-spacing:-1.5px;line-height:1;">14–18%</div>
+      <div style="font-size:11px;font-weight:600;color:var(--green-dk);margin-top:6px;">Modeled projection · assumes full predictive feature rollout</div>
+    </div>
+    <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:12px;padding:18px 20px;">
+      <div style="font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dk);margin-bottom:6px;">Operator confidence <span style="background:var(--panel-2);color:var(--text-3);border:0.5px solid var(--border);border-radius:3px;padding:1px 5px;font-size:8.5px;margin-left:3px;">S</span></div>
+      <div style="font-size:13.5px;color:var(--text-2);text-decoration:line-through;line-height:1;margin-bottom:6px;">2.4 / 5 (pre-session baseline)</div>
+      <div style="font-size:30px;font-weight:800;color:var(--green-dk);letter-spacing:-1.5px;line-height:1;">4.1 / 5</div>
+      <div style="font-size:11px;font-weight:600;color:var(--green-dk);margin-top:6px;">"How confident are you making dispatch decisions?" · Likert · n=4</div>
+    </div>
+  </div>
+
+  <div class="impact-tbl" style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel);">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;background:var(--panel-2);border-bottom:1px solid var(--border);">
+      <div style="padding:12px 18px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);">Operational Metric</div>
+      <div style="padding:12px 18px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);">Before</div>
+      <div style="padding:12px 18px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);">After · Source</div>
+      <div style="padding:12px 18px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);text-align:right;">Δ</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;border-bottom:1px solid var(--border);">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Alert triage: P1 to action</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">45 sec <span style="font-size:10px;font-weight:500;color:var(--text-3);">timed baseline</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;">12 sec <span style="font-size:10px;font-weight:500;color:var(--green-dk);">(T)</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;text-align:right;">−73%</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;border-bottom:1px solid var(--border);">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Tools opened during test session</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">5 tools <span style="font-size:10px;font-weight:500;color:var(--text-3);">observed baseline</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;">1 <span style="font-size:10px;font-weight:500;color:var(--green-dk);">(T) all 4 participants</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;text-align:right;">Observed</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;border-bottom:1px solid var(--border);">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Battery failure early warning</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">None — reactive only</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;">+4h window <span style="font-size:10px;font-weight:500;color:var(--green-dk);">(M) Phase 2 feature</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--text-3);font-weight:600;text-align:right;">Modeled</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;border-bottom:1px solid var(--border);">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Morning shift-start review</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">~2 hrs <span style="font-size:10px;font-weight:500;color:var(--text-3);">self-reported</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;">~28 min <span style="font-size:10px;font-weight:500;color:var(--green-dk);">(M)</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;text-align:right;">−77% <span style="font-size:9.5px;font-weight:500;">(M)</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;border-bottom:1px solid var(--border);">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Manual data entry overhead</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">85 hrs/day <span style="font-size:10px;font-weight:500;color:var(--text-3);">time-diary · n=34 operators</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;">~18 hrs/day <span style="font-size:10px;font-weight:500;color:var(--green-dk);">(M)</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--green-dk);font-weight:700;text-align:right;">−79% <span style="font-size:9.5px;font-weight:500;">(M)</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 0.6fr;">
+      <div style="padding:14px 18px;font-size:13.5px;font-weight:600;color:var(--text);">Proactive maintenance capability</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--red);font-weight:700;">None — no predictive layer</div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--text-3);font-weight:600;">Not shipped in V1 <span style="font-size:10px;font-weight:500;">(Phase 2 roadmap)</span></div>
+      <div style="padding:14px 18px;font-size:13.5px;color:var(--text-3);font-weight:600;text-align:right;">—</div>
+    </div>
+  </div>
+  <p style="font-size:11.5px;color:var(--text-4);margin-top:10px;line-height:1.6;"><strong style="color:var(--text-3);">Source key:</strong> <strong>(T)</strong> = timed task in moderated usability testing · 3 sessions, 4 operators, staging prototype. <strong>(M)</strong> = modeled projection from 12-month operational dataset, not a production measurement. <strong>(S)</strong> = self-reported post-session. VoltFleet had not shipped at the time this case study was written.</p>
+
+  <!-- Desktop-first rationale -->
+  <div style="margin-top:36px;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:20px 24px;">
+    <p class="eyebrow" style="margin-bottom:8px;">Why desktop-first operational context</p>
+    <p style="font-size:13.5px;color:var(--text-2);margin:0;line-height:1.6;">Operators live in a depot control room: 24" monitor, hot tea, multiple windows, ambient noise. A shift-start glance needs <strong>peripheral-vision parsing</strong> wide tables, persistent banners, side-by-side comparisons. Phone-screen ergonomics actively hurt that workflow. The mobile field-technician experience is a <strong>separate brief</strong> with different posture, lighting, and intent flagged in roadmap, intentionally out of scope for V1.</p>
+  </div>
+</section>
+
+<!-- REFLECTION (merged Next Steps + What I Learned) -->
+<section class="section fade" id="reflection">
+  <div class="chapter-head">
+    <div class="chapter-num">10</div>
+    <div><div class="eyebrow">Reflection</div></div>
+  </div>
+  <h2>What this project<br>actually taught me.</h2>
+
+  <div class="learn-list">
+    <div class="learn-item">
+      <div class="l-dot"></div>
+      <p><strong>Data communicating ≠ data prioritising.</strong> Designing for the operator's first 30 seconds not for completeness clarified every screen decision.</p>
+    </div>
+    <div class="learn-item">
+      <div class="l-dot"></div>
+      <p><strong>33.7% downtime is a design problem, not an ops problem.</strong> A structurally reactive system needs an interface that surfaces signal <em>before</em> failure, not after. Different brief from most dashboard work.</p>
+    </div>
+    <div class="learn-item">
+      <div class="l-dot"></div>
+      <p><strong>Cutting columns isn't simplification it's triage.</strong> Keeping all 9 would have buried the critical 3 under audit metadata. That reframe changed how I think about hierarchy permanently.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>What still feels unresolved: I designed for the operator in the control room. The field technician's experience is completely undesigned and that's where the next real problem in this space lives.</p>
+  </div>
+
+  <div class="divider">What's next</div>
+
+  <div class="roadmap-grid">
+    <div class="r-card"><div class="ri">🤖</div><h4>Anomaly Detection</h4><p>AI-driven pattern recognition to flag unusual power spikes before failures occur.</p></div>
+    <div class="r-card"><div class="ri">👤</div><h4>Role-Based Views</h4><p>Executives (ROI) vs Maintenance Engineers need fundamentally different dashboards from the same data.</p></div>
+    <div class="r-card"><div class="ri">📱</div><h4>Mobile Field View</h4><p>The field technician's experience is entirely undesigned. That's where the next problem lives.</p></div>
+  </div>
+
+  <div style="margin-top:28px;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+    <img src="img/vf-21-voltfleet-final-suite-all-8-screens.png" alt="VoltFleet Final Suite All 8 Screens" style="width:100%;display:block;">
+  </div>
+  <p style="font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center;">Final suite · 8 screens · Operations · Fleet Register · Operators · Battery Hub · Maintenance · Reports · Fleet Registry · Trip Logs</p>
+
+  <p style="margin-top:32px;font-size:12.5px;color:var(--text-4);">VoltFleet Case Study · © 2026 Design Portfolio · Product Designer</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>VoltFleet Case Study · <span>Designed for operators who don't have time to hunt for answers.</span> · © 2026</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.sidebar-nav a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const a = document.querySelector('.sidebar-nav a[href="#' + e.target.id + '"]');
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => io.observe(s));
+  const fo = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); fo.unobserve(e.target); }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade').forEach(el => fo.observe(el));
+
+  // 1. Scroll progress bar
+  const bar = document.createElement('div');
+  bar.id = 'read-progress';
+  document.body.prepend(bar);
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+
+  // 2. Impact stat cards staggered reveal
+  const impactGrid = document.querySelector('#impact div[style*="grid-template-columns:1fr 1fr 1fr"]');
+  if (impactGrid) {
+    const statObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); statObs.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    [...impactGrid.children].forEach((el, i) => {
+      el.classList.add('stat-reveal');
+      el.style.transitionDelay = (i * 0.12) + 's';
+      statObs.observe(el);
+    });
+  }
+
+  // 3. Chapter number bounce on scroll entry
+  const chapObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const n = e.target.querySelector('.chapter-num');
+        if (n) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+        chapObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.chapter-head').forEach(el => chapObs.observe(el));
+
+  // 4. Pain cards — staggered reveal (same idiom as impact stat cards)
+  const painGrid = document.querySelector('.pain-grid');
+  if (painGrid) {
+    const painObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); painObs.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    [...painGrid.children].forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.09) + 's';
+      painObs.observe(el);
+    });
+  }
+
+  // 4b. Generic staggered reveal for a group of sibling cards
+  function staggerReveal(container, selector, step) {
+    if (!container) return;
+    const items = [...container.querySelectorAll(selector)];
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach((el, i) => { el.style.transitionDelay = (i * step) + 's'; obs.observe(el); });
+  }
+  staggerReveal(document.querySelector('.rf-grid'), '.rf-chip', 0.08);
+  staggerReveal(document.querySelector('.qtl'), '.qtl-item', 0.12);
+  staggerReveal(document.querySelector('.op-notifs'), '.op-notif', 0.1);
+  staggerReveal(document.querySelector('.op-desk'), '.op-artifact', 0.18);
+  staggerReveal(document.querySelector('.insight-board'), '.ib-card', 0.1);
+  staggerReveal(document.querySelector('.st-friction-grid'), '.st-friction', 0.1);
+  staggerReveal(document.querySelector('.sev-grid'), '.sev-tier', 0.08);
+  staggerReveal(document.querySelector('.scr-grid'), '.scr-card', 0.05);
+  staggerReveal(document.querySelector('.sol-compare'), '.sol-opt', 0.08);
+  document.querySelectorAll('.rh-metric').forEach(el => {
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(el); } });
+    }, { threshold: 0.3 }).observe(el);
+  });
+
+  // 5. Count-up numbers (consequence stats + metric cards + research chips).
+  // Watch the closest ancestor grid (always full-size) so a hidden/zero-opacity
+  // number never blocks the observer from firing.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const to = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const decimals = el.dataset.count.includes('.') ? 1 : 0;
+    const setFinal = () => { el.textContent = to.toFixed(decimals) + suffix; };
+    if (reduceMotion) { setFinal(); return; }
+    const watch = el.closest('.cstat, .metric-card, .rf-chip') || el;
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const dur = 1000, start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / dur, 1);
+            const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            el.textContent = (eased * to).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick); else setFinal();
+          };
+          requestAnimationFrame(tick);
+          obs.unobserve(watch);
+        }
+      });
+    }, { threshold: 0.4 }).observe(watch);
+  });
+
+  // 6. Metric bars — grow from the left on scroll-in (resting state full,
+  // JS collapses then re-expands so the bar always renders even if JS stalls)
+  document.querySelectorAll('.metric-fill').forEach(bar => {
+    const pct = bar.dataset.pct + '%';
+    if (reduceMotion) { bar.style.width = pct; return; }
+    const watch = bar.closest('.metric-card') || bar;
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          requestAnimationFrame(() => { bar.style.width = pct; });
+          obs.unobserve(watch);
+        }
+      });
+    }, { threshold: 0.4 }).observe(watch);
+  });
+
+  // ── ILLUSTRATED JOURNEY MAP ──
+  const ijmData = [
+    {
+      stage:'Context Hunt', time:'7:00 AM',
+      action:'Ramesh opens 5 different apps to build a picture of fleet status.',
+      pain:'No single source of truth — cross-referencing takes 30 minutes every morning.',
+      feeling:'Neutral but already spending cognitive load before the shift starts.',
+      quote:'"I open four tabs every morning just to figure out what yesterday actually looked like."',
+      tools:'WhatsApp + Excel + OEM app + operator calls + paper log'
+    },
+    {
+      stage:'The Guess', time:'7:30 AM',
+      action:'Based on fragmented data, Ramesh manually decides which vehicles to prioritise for charging.',
+      pain:'No battery-level data is real-time — he\'s guessing based on 6-hour-old exports.',
+      feeling:'Frustrated. Knows his decision might be wrong but has no better option.',
+      quote:'"I\'m basically guessing which vehicles will make it through the day."',
+      tools:'Excel export from OEM portal (always 4–6 hrs delayed)'
+    },
+    {
+      stage:'The Alert', time:'11:00 AM',
+      action:'A driver calls — his vehicle broke down in Zone C. Ramesh had no early warning.',
+      pain:'Alert arrives after breakdown, not before. Reactive not preventive.',
+      feeling:'Anxious. Now juggling driver support, rerouting, and angry customer calls.',
+      quote:'"By the time I get the call, the damage is already done."',
+      tools:'WhatsApp call (only alert channel available)'
+    },
+    {
+      stage:'The Scramble', time:'11:20 AM',
+      action:'Ramesh rushes to find a replacement vehicle, call the mechanic, and calm the driver.',
+      pain:'No mechanic availability view, no spare vehicle tracker — all from memory.',
+      feeling:'Overwhelmed. Three parallel crises, no decision support system.',
+      quote:'"I keep everything in my head. If I get sick one day, the whole zone breaks."',
+      tools:'Phone calls + personal memory + paper duty roster'
+    },
+    {
+      stage:'The Cost', time:'Mid-shift',
+      action:'Zone C logs 2.5 hrs of downtime. 3 customer trips cancelled. Revenue lost.',
+      pain:'₹4,200 lost in a single incident that could have been predicted 4 hours earlier.',
+      feeling:'Defeated. Knows it\'s systemic but can\'t change it alone.',
+      quote:'"This happens every other week. I write it in the log. Nothing changes."',
+      tools:'End-of-day Excel report (manual entry, post-incident)'
+    }
+  ];
+
+  function ijmActivate(i) {
+    document.querySelectorAll('.ijm-stage').forEach((el,idx) => {
+      el.classList.toggle('active', idx === i);
+    });
+    [0,1,2,3,4].forEach(idx => {
+      const dot = document.getElementById('adot'+idx);
+      if (!dot) return;
+      dot.setAttribute('r', idx === i ? '7' : '5');
+      dot.setAttribute('stroke-width', idx === i ? '2.5' : '2');
+    });
+    const d = ijmData[i];
+    document.getElementById('ijm-detail-panel').innerHTML = `
+      <h4>Stage ${i+1}: ${d.stage} <span style="font-size:12px;font-weight:500;color:var(--text-3);margin-left:8px;">${d.time}</span></h4>
+      <div class="ijm-detail-grid">
+        <div class="ijm-detail-block">
+          <strong>What Ramesh Does</strong>
+          <p>${d.action}</p>
+        </div>
+        <div class="ijm-detail-block">
+          <strong>The System Gap</strong>
+          <span class="ijm-pain-chip">Pain Point</span>
+          <p>${d.pain}</p>
+        </div>
+        <div class="ijm-detail-block">
+          <strong>How He Feels</strong>
+          <p>${d.feeling}</p>
+        </div>
+        <div class="ijm-detail-block">
+          <strong>Tools He Uses</strong>
+          <p style="color:var(--text-3);">${d.tools}</p>
+        </div>
+      </div>
+      <div class="ijm-quote">"${d.quote.replace(/^"|"$/g,'')}"</div>
+    `;
+  }
+
+  ijmActivate(0);
+
+  const arcPath = document.getElementById('ijm-arc-path');
+  if (arcPath) {
+    const arcObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { arcPath.classList.add('drawn'); arcObs.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    arcObs.observe(arcPath);
+  }
+
+  // 4. Hex copy to clipboard
+  document.querySelectorAll('.swatch-hex').forEach(el => {
+    el.title = 'Click to copy';
+    el.addEventListener('click', () => {
+      const hex = el.textContent.trim();
+      navigator.clipboard.writeText(hex).then(() => {
+        const orig = el.textContent;
+        el.classList.add('swatch-copied');
+        el.textContent = 'Copied!';
+        setTimeout(() => { el.textContent = orig; el.classList.remove('swatch-copied'); }, 1200);
+      });
+    });
+  });
+</script>
+
+
+</body></html>

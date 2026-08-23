@@ -1,46 +1,50 @@
-# UTS Portfolio
+# UTS Portfolio — Eshanki UD
 
-Standalone portfolio site prepared for University of Technology Sydney.
-Separate from the main portfolio at `eshanud.github.io`.
+Standalone portfolio prepared for a role at the University of Technology Sydney.
+Separate repo and separate live link from the main portfolio at `eshanud.github.io`.
 
-- Single self-contained file: `index.html` (all CSS + JS inline, no build step)
-- Font: SF Pro on Apple devices, Inter fallback everywhere else
-- Palette: `#FFFFFF` background, `#000000` ink
+Self-contained: the four case studies and all their assets live in this repo, so the
+site works entirely from its own URL with no dependency on the main portfolio.
 
-## What to replace
+## Structure
 
-Everything marked `Placeholder`, `[ ... ]`, or `<!-- PLACEHOLDER -->`:
+    index.html              Home — hero, work grid, reel, process, about, contact
+    img/                    Cover images for the work grid and reel
+    Cards/                  Four full case studies + their assets (img/, screens/, ds/)
+    Dashboards/             CapiCITI interactive dashboard screens (iframed by the case study)
+    Eshanki-UD-Resume.pdf   CV, linked from the hero and contact section
 
-| Section    | Replace |
-|------------|---------|
-| Hero       | Role line, headline, tagline, PDF link |
-| Strip      | Skill words in the marquee (both copies — they must match) |
-| Work       | 4 project cards: cover image, title, problem statement, role, outcomes, link |
-| Reel       | 6 supporting slides (both copies — they must match) |
-| Process    | 4 stage names + descriptions |
-| About      | 4 paragraphs, 3 stats, 10 skill rows |
-| Contact    | Closing line, email, social links |
-| Footer     | Name, last-updated date |
+## Design
 
-### Swapping a placeholder tile for a real image
+- Font: SF Pro on Apple devices, Inter fallback elsewhere
+- Palette: `#FFFFFF` background, `#000000` ink, greyscale accents
+- Australian spelling throughout (visualisation, organisation)
+- Section IDs are `featured`, `works`, `process`, `about`, `contact` — the case
+  studies link back to `../index.html#featured`, so **do not rename these**
 
-Replace:
+## Still to fill in
 
-    <div class="placeholder ph-1">Project 01<small>Cover image · 1600×1200</small></div>
+- LinkedIn and Behance URLs in the contact section (currently `href="#"`)
+- The "Why UTS" paragraph in About is written generically — sharpen it to name the
+  actual team and role once known
 
-with:
+## Known issue
 
-    <img class="craft-img" src="project-01.png" alt="Project One — short description" />
+`Cards/img/vf-21-voltfleet-final-suite-all-8-screens.png` is 6MB and there are
+several other 1MB+ PNGs in `Cards/img/`. The VoltFleet case study is slow on a
+poor connection. Worth compressing before this link goes to anyone.
 
-Cover images: 1600×1200 (4:3). Keep them under ~300KB each.
+## Local preview
+
+    npx serve -l 4321 .
 
 ## Deploy to GitHub Pages
 
-Create an empty repo named `uts-portfolio` on GitHub first, then:
+Create an empty repo named `uts-portfolio` on GitHub, then:
 
-    git remote add origin https://github.com/<username>/uts-portfolio.git
+    git remote add origin https://github.com/eshanud/uts-portfolio.git
     git push -u origin main
 
-Then in the repo: Settings → Pages → Source: `main` / root.
+Then Settings → Pages → Source: `main` / root.
 
-Live at: `https://<username>.github.io/uts-portfolio/`
+Live at `https://eshanud.github.io/uts-portfolio/`

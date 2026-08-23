@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Eshanki UD — UTS Portfolio</title>
-<meta name="description" content="Design portfolio submitted for University of Technology Sydney. Selected projects, process, and practice." />
+<title>Eshanki UD — Portfolio for UTS</title>
+<meta name="description" content="Product and UX designer working on enterprise systems — dashboards, operations tooling, and payments. Portfolio prepared for the University of Technology Sydney." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23000000'/%3E%3Ctext x='50' y='70' font-family='-apple-system,Helvetica,sans-serif' font-size='50' font-weight='600' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
-<meta property="og:title" content="Eshanki UD — UTS Portfolio" />
-<meta property="og:description" content="Design portfolio submitted for University of Technology Sydney." />
+<meta property="og:title" content="Eshanki UD — Portfolio for UTS" />
+<meta property="og:description" content="Product and UX designer working on enterprise systems — dashboards, operations tooling, and payments." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="img/voltfleet-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="noindex, nofollow" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -159,7 +161,7 @@
   }
 
   .hero-tagline {
-    max-width: 500px;
+    max-width: 520px;
     margin: 28px auto 0;
     font-size: clamp(15px, 1.4vw, 18px);
     color: var(--ink-3);
@@ -264,7 +266,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .blob, .blob::before, .blob::after,
-    .strip-track, .slider-track { animation: none !important; }
+    .strip-track, .slider-track, .contact-blob { animation: none !important; }
   }
 
   /* Aside text bottom-right of hero */
@@ -440,32 +442,18 @@
     padding: 6px 10px; border-radius: 999px;
   }
 
-  /* PLACEHOLDER TILE — swap for <img class="craft-img" src="..."> */
+  /* Fallback tile if a cover is ever missing */
   .placeholder {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 8px;
+    align-items: center; justify-content: center; gap: 8px;
     color: rgba(255,255,255,0.95);
     font-family: var(--sf);
     font-weight: 500; letter-spacing: -0.02em;
     text-align: center; padding: 20px;
-    font-size: clamp(16px, 1.8vw, 22px);
-    line-height: 1.15;
+    font-size: clamp(16px, 1.8vw, 22px); line-height: 1.15;
+    background: linear-gradient(135deg, #111827, #374151 60%, #6B7280);
   }
-  .placeholder small {
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    opacity: 0.7;
-  }
-  .ph-1 { background: linear-gradient(135deg, #111827, #374151 60%, #6B7280); }
-  .ph-2 { background: linear-gradient(135deg, #1F2937, #4B5563 60%, #9CA3AF); }
-  .ph-3 { background: linear-gradient(135deg, #0A0A0A, #2E2E2E 60%, #5A5A5A); }
-  .ph-4 { background: linear-gradient(135deg, #262626, #525252 60%, #A3A3A3); }
-  .ph-5 { background: linear-gradient(135deg, #171717, #3F3F46 60%, #71717A); }
-  .ph-6 { background: linear-gradient(135deg, #18181B, #52525B 60%, #D4D4D8); }
-  .ph-7 { background: linear-gradient(135deg, #0C0A09, #44403C 60%, #78716C); }
-  .ph-8 { background: linear-gradient(135deg, #1C1917, #57534E 60%, #A8A29E); }
 
   .craft-meta {
     display: flex; justify-content: space-between; align-items: flex-start;
@@ -569,11 +557,7 @@
   }
 
   /* ============ PROCESS ============ */
-  .process-grid {
-    display: grid; gap: 0;
-    grid-template-columns: 1fr;
-    border-top: 1px solid var(--line);
-  }
+  .process-grid { display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
   .process-row {
     display: grid;
     grid-template-columns: 60px 1fr;
@@ -749,7 +733,7 @@
 <nav id="navbar">
   <a href="#" class="logo" aria-label="Home">E</a>
   <ul>
-    <li><a href="#work" class="active">Work</a></li>
+    <li><a href="#featured" class="active">Work</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -761,25 +745,24 @@
 
   <div class="chip">
     <span class="dot"></span>
-    <span>Portfolio submission · UTS · 2026</span>
+    <span>Portfolio prepared for UTS · 2026</span>
   </div>
 
   <div class="hero-inner">
     <div class="hero-content">
-      <span class="role"><!-- PLACEHOLDER -->Product Designer · Application to UTS</span>
+      <span class="role">Product &amp; UX Designer · Enterprise Systems</span>
 
-      <h1 class="name">[ Headline goes <span class="italic">here.</span> ]</h1>
+      <h1 class="name">Enterprise UX, from complexity to <span class="italic">clarity.</span></h1>
 
       <p class="hero-tagline">
-        <!-- PLACEHOLDER: one or two lines on what you design and why it matters.
-             Aim for ~25 words. -->
-        Placeholder — a short statement of practice. What you design, who it is for,
-        and the kind of problem you like to sit with.
+        I design dashboards, prototypes, and interface systems for complex, data-heavy
+        products — the kind where the hard part isn't showing the data, it's deciding
+        what someone should do about it.
       </p>
 
       <div class="hero-actions">
-        <a href="#work" class="hero-cta">View Work</a>
-        <a href="#" class="hero-cta ghost">Download PDF</a>
+        <a href="#featured" class="hero-cta">View Work</a>
+        <a href="Eshanki-UD-Resume.pdf" class="hero-cta ghost" target="_blank" rel="noopener">Download CV</a>
       </div>
     </div>
 
@@ -797,97 +780,46 @@
 <div class="strip">
   <div class="strip-track">
     <span>
-      Placeholder Skill <i>·</i> Placeholder Skill <i>·</i> Placeholder Skill <i>·</i>
-      Placeholder Skill <i>·</i> Placeholder Skill <i>·</i> Placeholder Skill <i>·</i>
+      Product Design <i>·</i> Interface Systems <i>·</i> Design Systems <i>·</i>
+      Prototyping <i>·</i> User Research <i>·</i> Information Architecture <i>·</i>
+      Data Visualisation <i>·</i> Accessibility <i>·</i>
     </span>
     <span aria-hidden="true">
-      Placeholder Skill <i>·</i> Placeholder Skill <i>·</i> Placeholder Skill <i>·</i>
-      Placeholder Skill <i>·</i> Placeholder Skill <i>·</i> Placeholder Skill <i>·</i>
+      Product Design <i>·</i> Interface Systems <i>·</i> Design Systems <i>·</i>
+      Prototyping <i>·</i> User Research <i>·</i> Information Architecture <i>·</i>
+      Data Visualisation <i>·</i> Accessibility <i>·</i>
     </span>
   </div>
 </div>
 
 <!-- ============ SELECTED WORK ============ -->
-<section id="work" class="block">
+<section id="featured" class="block">
   <div class="reveal">
     <span class="eyebrow">Selected Work</span>
-    <h2 class="section-h">Four projects, <span class="italic">in depth.</span></h2>
+    <h2 class="section-h">Four systems, <span class="italic">in depth.</span></h2>
   </div>
 
   <div class="craft-grid">
 
-    <!-- ---------- PROJECT 01 ---------- -->
+    <!-- ---------- VOLTFLEET ---------- -->
     <article class="craft-item reveal">
-      <a href="#" class="card-link">
+      <a href="Cards/voltfleet.html" class="card-link">
       <div class="craft-thumb">
-        <!-- SWAP: <img class="craft-img" src="project-01.png" alt="..." /> — 1600×1200 -->
-        <div class="placeholder ph-1">Project 01<small>Cover image · 1600×1200</small></div>
-        <span class="label">Category</span>
-        <span class="year">2026</span>
-      </div>
-      <div class="craft-meta">
-        <div>
-          <h3>Project One</h3>
-          <div class="craft-ps">
-            <p>Placeholder problem statement. One sentence naming the real problem
-               and the move you made — the thing a reviewer should remember.</p>
-          </div>
-          <div class="craft-role">Research · Information Architecture · UI Design · Prototype</div>
-          <div class="craft-outcomes"><p>Outcome one · Outcome two · Outcome three</p></div>
-        </div>
-        <div class="craft-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M7 17L17 7M17 7H8M17 7v9"/>
-          </svg>
-        </div>
-      </div>
-      </a>
-    </article>
-
-    <!-- ---------- PROJECT 02 ---------- -->
-    <article class="craft-item reveal">
-      <a href="#" class="card-link">
-      <div class="craft-thumb">
-        <div class="placeholder ph-2">Project 02<small>Cover image · 1600×1200</small></div>
-        <span class="label">Category</span>
-        <span class="year">2026</span>
-      </div>
-      <div class="craft-meta">
-        <div>
-          <h3>Project Two</h3>
-          <div class="craft-ps">
-            <p>Placeholder problem statement. One sentence naming the real problem
-               and the move you made — the thing a reviewer should remember.</p>
-          </div>
-          <div class="craft-role">Research · Interaction Design · Visual Design</div>
-          <div class="craft-outcomes"><p>Outcome one · Outcome two · Outcome three</p></div>
-        </div>
-        <div class="craft-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M7 17L17 7M17 7H8M17 7v9"/>
-          </svg>
-        </div>
-      </div>
-      </a>
-    </article>
-
-    <!-- ---------- PROJECT 03 ---------- -->
-    <article class="craft-item reveal">
-      <a href="#" class="card-link">
-      <div class="craft-thumb">
-        <div class="placeholder ph-3">Project 03<small>Cover image · 1600×1200</small></div>
-        <span class="label">Category</span>
+        <img class="craft-img" src="img/voltfleet-cover.png" alt="VoltFleet — electric fleet operations dashboard" loading="lazy" />
+        <span class="label">EV · Operations</span>
         <span class="year">2025</span>
       </div>
       <div class="craft-meta">
         <div>
-          <h3>Project Three</h3>
+          <h3>VoltFleet</h3>
           <div class="craft-ps">
-            <p>Placeholder problem statement. One sentence naming the real problem
-               and the move you made — the thing a reviewer should remember.</p>
+            <p>117 EVs across 5 disconnected tools, 33.7% downtime — I designed a unified
+               dashboard that ranks urgency instead of dumping raw telemetry.</p>
           </div>
-          <div class="craft-role">Systems Design · Dashboard UI · Prototype</div>
-          <div class="craft-outcomes"><p>Outcome one · Outcome two · Outcome three</p></div>
+          <div class="craft-role">UX Research · Systems Design · IA · Dashboard UI · Prototype</div>
+          <div class="craft-outcomes">
+            <p>Estimated 2.5 hrs/day opportunity · 8-screen system · Severity-ranked triage</p>
+          </div>
         </div>
         <div class="craft-arrow">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -898,23 +830,84 @@
       </a>
     </article>
 
-    <!-- ---------- PROJECT 04 ---------- -->
+    <!-- ---------- CAPICITI ---------- -->
     <article class="craft-item reveal">
-      <a href="#" class="card-link">
+      <a href="Cards/capiciti.html" class="card-link">
       <div class="craft-thumb">
-        <div class="placeholder ph-4">Project 04<small>Cover image · 1600×1200</small></div>
-        <span class="label">Category</span>
-        <span class="year">2025</span>
+        <img class="craft-img" src="img/simpleciti-cover.png" alt="CapiCITI — commercial real estate lending pipeline dashboard" loading="lazy" />
+        <span class="label">Fintech · CRE</span>
+        <span class="year">2026</span>
       </div>
       <div class="craft-meta">
         <div>
-          <h3>Project Four</h3>
+          <h3>CapiCITI</h3>
           <div class="craft-ps">
-            <p>Placeholder problem statement. One sentence naming the real problem
-               and the move you made — the thing a reviewer should remember.</p>
+            <p>Loan officers lost 20–30 min a morning reconstructing which deal was
+               "on fire" — I designed a dashboard with an LTV risk signal competitors
+               don't surface.</p>
           </div>
-          <div class="craft-role">Concept · Product Design · Design System</div>
-          <div class="craft-outcomes"><p>Outcome one · Outcome two · Outcome three</p></div>
+          <div class="craft-role">Secondary Research · Competitive Audit · Information Architecture · Dashboard UI · Prototype</div>
+          <div class="craft-outcomes">
+            <p>&lt;90s to first action (target) · ↓60% doc-gap delay (target)</p>
+          </div>
+        </div>
+        <div class="craft-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M7 17L17 7M17 7H8M17 7v9"/>
+          </svg>
+        </div>
+      </div>
+      </a>
+    </article>
+
+    <!-- ---------- GPAY ---------- -->
+    <article class="craft-item reveal">
+      <a href="Cards/gpay.html" class="card-link">
+      <div class="craft-thumb">
+        <img class="craft-img" src="img/gpay-cover.png" alt="GPay — UPI payment failure redesign" loading="lazy" />
+        <span class="label">Payments · UPI</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="craft-meta">
+        <div>
+          <h3>GPay</h3>
+          <div class="craft-ps">
+            <p>A failed UPI payment screen looks identical whether money is safe or
+               stuck — I designed a state-aware layer with a live refund tracker.</p>
+          </div>
+          <div class="craft-role">UX Research · Interaction Design · UI Design · Prototype</div>
+          <div class="craft-outcomes">
+            <p>12 user interviews · ↓30% support tickets (target)</p>
+          </div>
+        </div>
+        <div class="craft-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M7 17L17 7M17 7H8M17 7v9"/>
+          </svg>
+        </div>
+      </div>
+      </a>
+    </article>
+
+    <!-- ---------- COMPOUND ---------- -->
+    <article class="craft-item reveal">
+      <a href="Cards/compound.html" class="card-link">
+      <div class="craft-thumb">
+        <img class="craft-img" src="img/compound-cover.png" alt="Compound — daily expense and savings app" loading="lazy" />
+        <span class="label">Fintech</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="craft-meta">
+        <div>
+          <h3>Compound</h3>
+          <div class="craft-ps">
+            <p>Expense tracking, savings, and reminders lived as separate tools —
+               Compound unifies them so every rupee spent ties back to a goal.</p>
+          </div>
+          <div class="craft-role">UX Research · Competitor Review · UI Design · Design System</div>
+          <div class="craft-outcomes">
+            <p>25+ screens designed · 5 informal user conversations</p>
+          </div>
         </div>
         <div class="craft-arrow">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -929,65 +922,65 @@
 </section>
 
 <!-- ============ REEL ============ -->
-<section id="more" class="works">
+<section id="works" class="works">
   <div class="works-head reveal">
     <div class="title">
       <span class="eyebrow">Also Made</span>
-      <h2>A reel of supporting <span class="italic">work.</span></h2>
+      <h2>A reel of recent <span class="italic">projects.</span></h2>
     </div>
   </div>
 
   <div class="slider-viewport">
     <div class="slider-track">
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-5">05</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/momentum.png" alt="Momentum habit tracker" loading="lazy"/><span class="slide-tag">UI · Case Study</span></div>
+        <div class="slide-meta"><h3>Momentum</h3><p>Habit tracker app.</p></div>
       </article>
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-6">06</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/knorr.webp" alt="Knorr-Bremse aftermarket service app" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>Knorr-Bremse</h3><p>Aftermarket service app.</p></div>
       </article>
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-7">07</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/qpo.png" alt="QPo distributor store app" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>QPo</h3><p>Distributor store app.</p></div>
       </article>
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-8">08</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/oilgas.png" alt="GLS Services corporate website" loading="lazy"/><span class="slide-tag">Web</span></div>
+        <div class="slide-meta"><h3>Oil &amp; Gas</h3><p>Corporate website.</p></div>
       </article>
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-1">09</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/amcha.png" alt="Aamcha Auto driver app" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>Amcha Auto Driver</h3><p>Driver app.</p></div>
       </article>
       <article class="slide">
-        <div class="slide-image"><div class="placeholder ph-3">10</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/adara.png" alt="Adaara Couture identity and digital" loading="lazy"/><span class="slide-tag">Brand · Web</span></div>
+        <div class="slide-meta"><h3>Adaara</h3><p>Identity &amp; digital.</p></div>
       </article>
 
       <!-- duplicate set for seamless loop -->
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-5">05</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/momentum.png" alt="" loading="lazy"/><span class="slide-tag">UI · Case Study</span></div>
+        <div class="slide-meta"><h3>Momentum</h3><p>Habit tracker app.</p></div>
       </article>
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-6">06</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/knorr.webp" alt="" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>Knorr-Bremse</h3><p>Aftermarket service app.</p></div>
       </article>
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-7">07</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/qpo.png" alt="" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>QPo</h3><p>Distributor store app.</p></div>
       </article>
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-8">08</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/oilgas.png" alt="" loading="lazy"/><span class="slide-tag">Web</span></div>
+        <div class="slide-meta"><h3>Oil &amp; Gas</h3><p>Corporate website.</p></div>
       </article>
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-1">09</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/amcha.png" alt="" loading="lazy"/><span class="slide-tag">Mobile App</span></div>
+        <div class="slide-meta"><h3>Amcha Auto Driver</h3><p>Driver app.</p></div>
       </article>
       <article class="slide" aria-hidden="true">
-        <div class="slide-image"><div class="placeholder ph-3">10</div><span class="slide-tag">Tag</span></div>
-        <div class="slide-meta"><h3>Placeholder</h3><p>Short descriptor.</p></div>
+        <div class="slide-image"><img src="img/adara.png" alt="" loading="lazy"/><span class="slide-tag">Brand · Web</span></div>
+        <div class="slide-meta"><h3>Adaara</h3><p>Identity &amp; digital.</p></div>
       </article>
     </div>
   </div>
@@ -997,34 +990,44 @@
 <section id="process" class="block">
   <div class="reveal">
     <span class="eyebrow">How I Work</span>
-    <h2 class="section-h">Process, <span class="italic">start to finish.</span></h2>
+    <h2 class="section-h">The same four moves, <span class="italic">every project.</span></h2>
   </div>
 
   <div class="process-grid reveal">
+
     <div class="process-row">
       <div class="step">01</div>
-      <h3>Placeholder <span class="italic">stage</span></h3>
-      <p>Placeholder description. Two lines on what happens at this stage and what
-         comes out of it — the artefact, not the adjective.</p>
+      <h3>Find who is <span class="italic">blocked</span></h3>
+      <p>I start with the person stuck in the workflow, not the feature request. On
+         VoltFleet that meant sitting with the fact that one operator was checking five
+         tools before deciding which vehicle to touch first. The problem statement has
+         to name a person and a cost before I open Figma.</p>
     </div>
+
     <div class="process-row">
       <div class="step">02</div>
-      <h3>Placeholder <span class="italic">stage</span></h3>
-      <p>Placeholder description. Two lines on what happens at this stage and what
-         comes out of it — the artefact, not the adjective.</p>
+      <h3>Research and <span class="italic">audit</span></h3>
+      <p>Interviews where I can get them, secondary research and competitive teardowns
+         where I can't. The audit matters as much as the interviews — CapiCITI's LTV
+         risk signal came from noticing that no competitor surfaced it at all.</p>
     </div>
+
     <div class="process-row">
       <div class="step">03</div>
-      <h3>Placeholder <span class="italic">stage</span></h3>
-      <p>Placeholder description. Two lines on what happens at this stage and what
-         comes out of it — the artefact, not the adjective.</p>
+      <h3>Structure before <span class="italic">surface</span></h3>
+      <p>Information architecture, hierarchy, and the rules that decide what gets
+         priority on screen. This is the part that holds up under pressure — if the
+         ranking logic is wrong, no amount of visual polish saves the interface.</p>
     </div>
+
     <div class="process-row">
       <div class="step">04</div>
-      <h3>Placeholder <span class="italic">stage</span></h3>
-      <p>Placeholder description. Two lines on what happens at this stage and what
-         comes out of it — the artefact, not the adjective.</p>
+      <h3>Design, prototype, <span class="italic">pressure-test</span></h3>
+      <p>UI and a component system in Figma, then a working prototype put in front of
+         someone. I design the empty, loading, and error states alongside the happy
+         path — in operations tooling those states are most of the real experience.</p>
     </div>
+
   </div>
 </section>
 
@@ -1034,38 +1037,56 @@
 
   <div class="about-grid">
     <div class="about-text reveal">
-      <h2 class="section-h">Placeholder <span class="italic">positioning line.</span></h2>
+      <h2 class="section-h">Turning complexity into <span class="italic">clarity.</span></h2>
 
-      <p>I'm <strong>[Your Name]</strong> — placeholder paragraph introducing who you
-         are, where you're based, and the kind of design you practise.</p>
+      <p>I'm <strong>Eshanki UD</strong> — a product designer based in Pune, India, focused
+         on <strong>enterprise UX for complex, data-heavy systems</strong>: fintech, fleet
+         operations, lending pipelines, and payments. I turn fragmented workflows and dense
+         data into interfaces people can act on with confidence.</p>
 
-      <p>Placeholder paragraph on how you work: the thinking, the method, the thing
-         that is consistent across every project in this portfolio.</p>
+      <p>My work sits at the intersection of research and systems thinking — mapping how
+         information actually flows through an organisation, then designing the hierarchy,
+         IA, and interaction patterns that hold up under pressure.</p>
 
-      <p>Placeholder paragraph on why UTS — the course you're applying to, what you
-         want from it, and what you'd bring into the studio.</p>
+      <p><strong>Why UTS.</strong> A university runs on exactly the kind of complexity I
+         like working in — overlapping systems, many different kinds of user in the same
+         interface, and workflows that have accumulated rather than been designed. The
+         work in this portfolio is the same problem in a different sector: too many tools,
+         too much data, and not enough clarity about what to do next.</p>
 
-      <p>Placeholder paragraph on education and tools. <strong>[Degree]</strong>,
-         <strong>[Institution]</strong>, [Year].</p>
+      <p><strong>B.Des in Product Design</strong>, MIT School of Design (2024). Recent work:
+         VoltFleet (EV fleet operations), CapiCITI (CRE lending), GPay (UPI payments),
+         Compound (fintech).</p>
+
+      <p>Day to day toolkit: <strong>Figma</strong> and <strong>Adobe XD</strong> for
+         interface design and prototyping, <strong>Photoshop</strong> and
+         <strong>Illustrator</strong> for asset prep and brand work. AI is part of how I
+         work now — <strong>Figma AI</strong> and <strong>v0</strong> for rapid prototyping,
+         <strong>Claude</strong> and <strong>ChatGPT</strong> for research synthesis and
+         affinity mapping.</p>
 
       <div class="stat-row">
-        <div class="stat"><div class="num">0<span class="italic">+</span></div><div class="lbl">Years</div></div>
-        <div class="stat"><div class="num">0<span class="italic">+</span></div><div class="lbl">Projects</div></div>
-        <div class="stat"><div class="num">0</div><div class="lbl">Placeholder</div></div>
+        <div class="stat"><div class="num">3<span class="italic">+</span></div><div class="lbl">Years</div></div>
+        <div class="stat"><div class="num">10<span class="italic">+</span></div><div class="lbl">Projects</div></div>
+        <div class="stat"><div class="num">8</div><div class="lbl">Systems</div></div>
       </div>
     </div>
 
     <div class="skill-list reveal">
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
-      <div class="skill-row"><span class="name">Placeholder <span class="italic">skill</span></span></div>
+      <div class="skill-row"><span class="name">User <span class="italic">research</span></span></div>
+      <div class="skill-row"><span class="name">Information <span class="italic">architecture</span></span></div>
+      <div class="skill-row"><span class="name">Dashboard <span class="italic">design</span></span></div>
+      <div class="skill-row"><span class="name">Systems <span class="italic">thinking</span></span></div>
+      <div class="skill-row"><span class="name">Interaction <span class="italic">design</span></span></div>
+      <div class="skill-row"><span class="name">Design <span class="italic">systems</span></span></div>
+      <div class="skill-row"><span class="name">Data <span class="italic">visualisation</span></span></div>
+      <div class="skill-row"><span class="name">Stakeholder <span class="italic">facilitation</span></span></div>
+      <div class="skill-row"><span class="name">Prototyping</span></div>
+      <div class="skill-row"><span class="name">Visual <span class="italic">design</span></span></div>
+      <div class="skill-row"><span class="name">Photoshop &amp; <span class="italic">Illustrator</span></span></div>
+      <div class="skill-row"><span class="name">Image <span class="italic">retouching</span></span></div>
+      <div class="skill-row"><span class="name">AI-assisted <span class="italic">prototyping</span></span></div>
+      <div class="skill-row"><span class="name">AI research <span class="italic">synthesis</span></span></div>
     </div>
   </div>
 </section>
@@ -1076,18 +1097,18 @@
   <div class="contact-inner reveal">
     <span class="eyebrow">Get in touch</span>
     <h2>Thanks for<br/><span class="italic">reading.</span></h2>
-    <p class="sub">Placeholder closing line — one sentence to end on.</p>
+    <p class="sub">Happy to walk through any of these projects in more detail — process files, wireframes, and Figma sources are all available.</p>
 
-    <a href="mailto:placeholder@email.com" class="email-btn">
-      placeholder@email.com
+    <a href="mailto:eshanki.ud@gmail.com" class="email-btn">
+      eshanki.ud@gmail.com
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
     </a>
 
     <div class="contact-links">
+      <a href="Eshanki-UD-Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a href="https://eshanud.github.io" target="_blank" rel="noopener">Main portfolio</a>
       <a href="#">LinkedIn</a>
       <a href="#">Behance</a>
-      <a href="#">Resume (PDF)</a>
-      <a href="#">Main portfolio</a>
     </div>
   </div>
 </section>
@@ -1095,12 +1116,12 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="left">
-    <span>&copy; 2026 [Your Name]</span>
+    <span>&copy; 2026 Eshanki UD</span>
     <span>·</span>
-    <span>UTS Portfolio</span>
+    <span>Pune, India</span>
   </div>
   <div class="right">
-    <span>Last updated · August 2026</span>
+    <span>Portfolio prepared for UTS · August 2026</span>
   </div>
 </footer>
 
@@ -1124,7 +1145,7 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Active nav link on scroll
-  const sections = ['work', 'process', 'about', 'contact'];
+  const sections = ['featured', 'works', 'process', 'about', 'contact'];
   const links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
   const spy = new IntersectionObserver((entries) => {
     entries.forEach(e => {
