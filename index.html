@@ -810,48 +810,69 @@ h1.display    { animation-delay: .13s; }
     <span class="eyebrow rv">Also Worked On</span>
     <h2 class="also-hd rv" id="also-hd">Other projects and collaborations.</h2>
   </div>
-
-  <!-- The first set is the real one. The second is a verbatim duplicate that
-       exists only so the marquee loops seamlessly — it is inert and hidden from
-       assistive tech so the GPay link is not announced or focusable twice.
-       PLACEHOLDER cards are <span>, not <a>: they go nowhere yet, so they must
-       not be focusable. Swap one to <a href="..."> when it has a destination. -->
+  <!-- The first set is real. The second is a verbatim duplicate that exists only
+       so the marquee loops seamlessly — it is inert and hidden from assistive
+       tech so the linked cards are not announced or tabbed to twice.
+       Cards with a case study are <a>; cards that are cover-only are <span>, so
+       they are not keyboard stops. Promote one by swapping span -> a href, in
+       BOTH sets. -->
   <div class="also-rail">
     <div class="also-track">
+
       <span class="also-set">
+        <a class="also-card" href="Cards/compound.html">
+          <span class="also-thumb"><img src="img/compound-cover.png" alt="Compound — daily expense and savings app" loading="lazy" /></span>
+          <span class="also-t">Compound</span><span class="also-m">Fintech · Case Study</span></a>
         <a class="also-card" href="Cards/gpay.html">
-          <span class="also-thumb">
-            <img src="img/gpay-cover.png" alt="GPay — UPI payment failure state redesign" loading="lazy" />
-          </span>
-          <span class="also-t">GPay</span><span class="also-m">Payments · UPI · 2026</span></a>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">02</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">03</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">04</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">05</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">06</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+          <span class="also-thumb"><img src="img/gpay-cover.png" alt="GPay — UPI payment failure state redesign" loading="lazy" /></span>
+          <span class="also-t">GPay</span><span class="also-m">Payments · Case Study</span></a>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/momentum.png" alt="Momentum habit tracker app" loading="lazy" /></span>
+          <span class="also-t">Momentum</span><span class="also-m">Mobile · Habit Tracker</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/knorr.webp" alt="Knorr-Bremse aftermarket service app" loading="lazy" /></span>
+          <span class="also-t">Knorr-Bremse</span><span class="also-m">Mobile · Aftermarket Service</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/qpo.png" alt="QPo distributor store app" loading="lazy" /></span>
+          <span class="also-t">QPo</span><span class="also-m">Mobile · Distributor Store</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/amcha.png" alt="Amcha Auto driver app" loading="lazy" /></span>
+          <span class="also-t">Amcha Auto</span><span class="also-m">Mobile · Driver App</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/adara.png" alt="Adaara — brand identity and website" loading="lazy" /></span>
+          <span class="also-t">Adaara</span><span class="also-m">Brand · Identity &amp; Web</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/oilgas.png" alt="GLS Services corporate website" loading="lazy" /></span>
+          <span class="also-t">GLS Services</span><span class="also-m">Web · Corporate Site</span></span>
       </span>
+
       <span class="also-set" aria-hidden="true" inert>
         <span class="also-card">
-          <span class="also-thumb">
-            <img src="img/gpay-cover.png" alt="" loading="lazy" />
-          </span>
-          <span class="also-t">GPay</span><span class="also-m">Payments · UPI · 2026</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">02</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">03</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">04</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">05</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
-        <span class="also-card"><span class="also-thumb"><span class="also-ph">06</span></span>
-          <span class="also-t">Project Name</span><span class="also-m">Discipline · Year</span></span>
+          <span class="also-thumb"><img src="img/compound-cover.png" alt="" loading="lazy" /></span>
+          <span class="also-t">Compound</span><span class="also-m">Fintech · Case Study</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/gpay-cover.png" alt="" loading="lazy" /></span>
+          <span class="also-t">GPay</span><span class="also-m">Payments · Case Study</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/momentum.png" alt="" loading="lazy" /></span>
+          <span class="also-t">Momentum</span><span class="also-m">Mobile · Habit Tracker</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/knorr.webp" alt="" loading="lazy" /></span>
+          <span class="also-t">Knorr-Bremse</span><span class="also-m">Mobile · Aftermarket Service</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/qpo.png" alt="" loading="lazy" /></span>
+          <span class="also-t">QPo</span><span class="also-m">Mobile · Distributor Store</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/amcha.png" alt="" loading="lazy" /></span>
+          <span class="also-t">Amcha Auto</span><span class="also-m">Mobile · Driver App</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/adara.png" alt="" loading="lazy" /></span>
+          <span class="also-t">Adaara</span><span class="also-m">Brand · Identity &amp; Web</span></span>
+        <span class="also-card">
+          <span class="also-thumb"><img src="img/oilgas.png" alt="" loading="lazy" /></span>
+          <span class="also-t">GLS Services</span><span class="also-m">Web · Corporate Site</span></span>
       </span>
+
     </div>
   </div>
 </section>
