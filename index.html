@@ -224,30 +224,6 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
 .btn-ghost:hover .ar { transform: translate(2px,-2px); }
 
-/* design-system metadata — reads as spec sheet, not skill pills */
-.ds-meta {
-  margin-top: 42px; padding-top: 20px;
-  border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; align-items: center;
-  gap: 0 18px;
-}
-.ds-meta .k {
-  font-family: var(--mono);
-  font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase;
-  color: var(--ink-meta);
-  padding: 6px 0;
-  position: relative;
-}
-.ds-meta .k + .k::before {
-  content: ''; position: absolute; left: -10px; top: 50%;
-  width: 3px; height: 3px; border-radius: 50%;
-  background: var(--line-2); transform: translateY(-50%);
-}
-.ds-meta .lead {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.13em;
-  text-transform: uppercase; color: var(--ink); font-weight: 600;
-  margin-right: 4px;
-}
 
 /* ============================================================================
    HERO VISUAL — layered VoltFleet surfaces
@@ -405,25 +381,6 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
   78%  { opacity: .5; }
   100% { transform: translateY(-190px) scale(1.1); opacity: 0; }
 }
-/* project label under the visual */
-.viz-label { margin-top: 30px; display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
-.viz-label .idx {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--ink-meta); padding-top: 4px; white-space: nowrap;
-}
-.viz-label .idx b { color: var(--accent-ink); font-weight: 600; }
-.viz-label .body { flex: 1; min-width: 220px; }
-.viz-label h3 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
-.viz-label .sub { font-size: 13px; color: var(--ink-3); margin-top: 3px; letter-spacing: -.008em; }
-.tagrow { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 11px; }
-.tagrow span {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink-meta); position: relative;
-}
-.tagrow span + span::before {
-  content: ''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%);
-  width: 2.5px; height: 2.5px; border-radius: 50%; background: var(--line-2);
-}
 .case-link {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
   font-size: 13px; font-weight: 500; color: var(--ink);
@@ -433,22 +390,6 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 .case-link .ar { transition: transform .3s var(--ease); }
 .case-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .case-link:hover .ar { transform: translate(2px,-2px); }
-
-/* ============================================================================
-   CAPABILITY STRIP
-   ========================================================================== */
-.cap-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-sink); }
-.cap-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding: 17px 0; }
-.cap-inner span {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .11em;
-  text-transform: uppercase; color: var(--ink-2); position: relative; padding: 3px 0;
-}
-.cap-inner span + span::before {
-  content: ''; position: absolute; left: -14px; top: 50%; transform: translateY(-50%);
-  width: 3px; height: 3px; border-radius: 50%; background: var(--line-2);
-}
-@media (max-width: 720px) { .cap-inner { gap: 0 18px; } .cap-inner span { font-size: 9.5px; } .cap-inner span + span::before { left: -10px; } }
-
 /* ============================================================================
    STATEMENT
    ========================================================================== */
@@ -619,16 +560,14 @@ footer span, footer p { font-family: var(--mono); font-size: 9.5px; letter-spaci
 .rv.d3 { transition-delay: .24s; } .rv.d4 { transition-delay: .32s; }
 
 @keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-.hero-eyebrow, h1.display, .hero-sub, .hero-cta, .ds-meta { animation: riseIn .9s var(--ease) both; }
+.hero-eyebrow, h1.display, .hero-sub, .hero-cta { animation: riseIn .9s var(--ease) both; }
 .hero-eyebrow { animation-delay: .05s; }
 h1.display    { animation-delay: .13s; }
 .hero-sub     { animation-delay: .25s; }
 .hero-cta     { animation-delay: .35s; }
-.ds-meta      { animation-delay: .45s; }
 
 .viz-frame  { animation: riseIn 1s var(--ease) .20s both; }
 .bubble-glow{ animation: riseIn 1s var(--ease) .38s both, glowPulse 9s ease-in-out 1.4s infinite; }
-.viz-label  { animation: riseIn .9s var(--ease) .58s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -638,16 +577,14 @@ h1.display    { animation-delay: .13s; }
   .bubble { filter: none; }
 }
 
-/* Short laptop viewports: keep the hero near 90vh and hold the design-system
-   metadata above the fold, since that is the line a recruiter should catch. */
+/* Short laptop viewports: keep the hero near 90vh so the headline, copy
+   and CTAs all sit above the fold. */
 @media (min-width: 981px) and (max-height: 880px) {
   .hero { padding: 120px 0 44px; }
   h1.display { font-size: clamp(2.2rem, 3.55vw, 3.3rem); margin-bottom: 20px; }
   .hero-sub { font-size: 15.5px; }
   .hero-cta { margin-top: 26px; }
-  .ds-meta { margin-top: 26px; padding-top: 16px; }
   .viz-frame { padding: 24px 20px 22px; }
-  .viz-label { margin-top: 22px; }
   .hero-eyebrow { margin-bottom: 20px; }
   .bubble-stage { max-width: 420px; }
 }
@@ -726,15 +663,6 @@ h1.display    { animation-delay: .13s; }
           <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
         </a>
       </div>
-
-      <div class="ds-meta">
-        <span class="lead">System</span>
-        <span class="k">Auto Layout</span>
-        <span class="k">Components</span>
-        <span class="k">Variants</span>
-        <span class="k">Tokens</span>
-        <span class="k">Light / Dark</span>
-      </div>
     </div>
 
     <!-- ---------- right: green water bubble ---------- -->
@@ -753,39 +681,10 @@ h1.display    { animation-delay: .13s; }
           <i class="caustic c4" aria-hidden="true"></i>
         </div>
       </div>
-
-      <!-- project label -->
-      <div class="viz-label">
-        <span class="idx"><b>01</b> / Featured Project</span>
-        <div class="body">
-          <h3>VoltFleet</h3>
-          <p class="sub">EV Fleet Management &amp; Connected Vehicle Experience</p>
-          <div class="tagrow">
-            <span>EV</span><span>Product Design</span><span>Dashboard</span>
-            <span>Design System</span><span>HMI Exploration</span>
-          </div>
-          <a class="case-link" href="Cards/voltfleet.html">View Case Study
-            <svg class="ar" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-          </a>
-        </div>
-      </div>
     </div>
 
   </div>
 </section>
-
-<!-- ========================== CAPABILITY STRIP ========================== -->
-<div class="cap-strip">
-  <div class="wrap cap-inner">
-    <span>Product Design</span>
-    <span>Interaction Design</span>
-    <span>Automotive / EV UX</span>
-    <span>Design Systems</span>
-    <span>Figma</span>
-    <span>Prototyping</span>
-    <span>Developer Handoff</span>
-  </div>
-</div>
 
 <!-- ========================== SKILLS SCROLL ========================== -->
 <section class="skills" aria-label="Skills">
@@ -830,7 +729,6 @@ h1.display    { animation-delay: .13s; }
     <li>Usability Testing</li><li>Data Visualisation</li><li>State Design</li><li>Systems Thinking</li>
     <li>Adobe XD</li><li>Photoshop</li><li>Illustrator</li><li>AI-Assisted Prototyping</li>
   </ul>
-</section>
 </section>
 
 <!-- ========================== SELECTED WORK ========================== -->
