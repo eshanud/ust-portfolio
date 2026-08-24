@@ -113,6 +113,18 @@ body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(
 /* ── MAIN CONTENT ────────────────────────── */
 .main-col { margin-left: 196px; max-width: 920px; border-left: 1px solid var(--border); padding-left: 68px; }
 
+/* MOBILE — this file had no responsive handling at all; .side-nav is a
+   fixed 196px jump-nav that pushes .main-col off-canvas below its own
+   breakpoint, causing horizontal scroll on any phone-width viewport. */
+@media (max-width: 900px) {
+  .side-nav { display: none; }
+  .main-col { margin-left: 0; max-width: none; padding-left: 0; border-left: none; }
+  .body-wrap { padding: 0 24px; }
+  .concept-banner { padding: 10px 24px; }
+  .ds-tokens { flex-wrap: wrap; }
+  .ds-token { flex: 1 1 30%; min-width: 96px; }
+}
+
 section { padding: 92px 0; border-bottom: 1px solid var(--border); }
 section:last-child { border-bottom: none; }
 
@@ -180,7 +192,7 @@ strong { color: var(--text); font-weight: 600; }
 /* PAIN CARDS */
 .pain-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   margin: 36px 0;
   background: var(--border);
@@ -260,7 +272,7 @@ strong { color: var(--text); font-weight: 600; }
 .rs-note { font-size: 11px; color: var(--muted); margin-left: auto; font-style: italic; }
 
 /* ZOOM LEVELS */
-.zoom-levels { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 28px 0; }
+.zoom-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 28px 0; }
 .zoom-card { background: var(--white); padding: 0 0 22px; }
 .zoom-mock { padding: 16px 16px 14px; border-bottom: 1px solid var(--border); background: var(--surf); min-height: 88px; display: flex; flex-direction: column; gap: 5px; }
 /* level 01 — KPI cards */
@@ -325,7 +337,7 @@ strong { color: var(--text); font-weight: 600; }
 .crs-footer { padding: 14px 28px 20px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 11.5px; color: rgba(255,255,255,0.35); font-style: italic; }
 
 /* FINDING GRID — kept for fallback */
-.finding-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0; }
+.finding-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
 .finding { background: var(--surf); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
 .finding-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.06em; }
 .finding h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.35; }
@@ -333,7 +345,7 @@ strong { color: var(--text); font-weight: 600; }
 
 /* COMP TABLE */
 /* PLATFORM AUDIT CARDS */
-.platform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 28px 0; }
+.platform-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 28px 0; }
 .plat-card { background: var(--white); padding: 22px 24px 24px; transition: background 0.2s; cursor: default; }
 .plat-card:hover { background: var(--surf); }
 .plat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -455,7 +467,7 @@ strong { color: var(--text); font-weight: 600; }
 .screen-open a:hover .arr { transform: translate(2px, -2px); }
 
 /* METRICS */
-.metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0; }
+.metrics-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
 .metric-card { background: var(--surf); border: 1px solid var(--border-s); border-radius: 12px; padding: 20px 18px; }
 .mk { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em; }
 .metric-card h4 { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 500; color: var(--navy); margin-bottom: 6px; line-height: 1; }
