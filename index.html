@@ -112,7 +112,9 @@ header.scrolled {
 }
 .head-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
-.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+/* padding gives the link a real ~44px tap target; the row's own height is
+   governed by .btn-talk (its taller sibling), so this doesn't grow the header */
+.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; padding: 11px 0; }
 .brand .nm {
   font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
   white-space: nowrap;
