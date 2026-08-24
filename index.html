@@ -737,7 +737,11 @@ h1.display    { animation-delay: .13s; }
         <h4>VoltFleet</h4>
         <p class="sb">EV Fleet Management &amp; Connected Vehicle Experience</p>
         <div class="thumb">
-          <img src="img/voltfleet-dash.webp" alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue" loading="lazy" width="1800" height="1013" />
+          <img src="img/voltfleet-dash.webp"
+               srcset="img/voltfleet-dash.webp 1280w, img/voltfleet-dash@2x.webp 2560w"
+               sizes="(max-width: 760px) 100vw, (max-width: 1536px) 50vw, 652px"
+               alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue"
+               loading="lazy" width="1280" height="800" />
         </div>
         <p class="desc">117 EVs across five disconnected tools and 33.7% downtime — consolidated
            into one operations dashboard that ranks urgency instead of dumping telemetry.</p>
