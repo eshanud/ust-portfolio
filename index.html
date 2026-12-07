@@ -17,7 +17,7 @@
 <script>
 (function () {
   var t; try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  if (t !== 'light' && t !== 'dark') t = 'dark'; /* dark first, like fittr.com; the toggle remembers a visitor's choice */
   document.documentElement.setAttribute('data-theme', t);
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : '#000000');
 })();
@@ -57,6 +57,10 @@
   --accent-wash:#10201A;
   --on-accent:  #09090A;
   --on-ink:     #09090A;   /* text on an --ink-coloured fill */
+  --spot: rgba(255,255,255,.10);
+  --blob-hi: #596067; --blob-mid: #1F2327; --blob-lo: #08090A;
+  --blob-in-hi: rgba(255,255,255,.10); --blob-in-lo: rgba(0,0,0,.55);
+  --blob-glow: rgba(153,224,165,.16); --blob-shadow: rgba(0,0,0,.55); --blob-sheen: rgba(255,255,255,.7);
   --hdr-bg:     rgba(0,0,0,0.72);
   --grid:       rgba(255,255,255,.05);
 
@@ -87,6 +91,10 @@
   --accent-wash:#E8F4ED;
   --on-accent:  #09090A;
   --on-ink:     #FFFFFF;
+  --spot: rgba(111,203,134,.10);
+  --blob-hi: #FFFFFF; --blob-mid: #E8EBED; --blob-lo: #BCC3C9;
+  --blob-in-hi: rgba(255,255,255,.95); --blob-in-lo: rgba(110,122,134,.35);
+  --blob-glow: rgba(111,203,134,.22); --blob-shadow: rgba(20,30,40,.18); --blob-sheen: rgba(255,255,255,1);
   --hdr-bg:     rgba(255,255,255,0.78);
   --grid:       rgba(0,0,0,.045);
 
@@ -285,23 +293,61 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 /* ============================================================================
    HERO VISUAL — one real project, same treatment as the work grid
    ========================================================================== */
-.hero-mosaic {
-  display: grid; grid-template-columns: 377fr 327fr; grid-template-rows: 1fr 1fr; gap: 16px;
-  aspect-ratio: 720 / 670; width: min(100%, calc((100vh - 230px) * 1.07)); margin-left: auto;
+.viz { position: relative; display: grid; place-items: center; }
+.viz::before {
+  content: ''; position: absolute; inset: -12%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--spot), transparent 72%);
 }
-.hm-cell {
-  position: relative; display: block; overflow: hidden; min-height: 0;
-  border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--paper-sink);
+.blob-wrap {
+  position: relative; width: clamp(300px, 36vw, 540px); aspect-ratio: 1;
+  filter: drop-shadow(0 40px 60px var(--blob-shadow));
 }
-.hm-reel { grid-row: 1 / span 2; }
-.hm-cell img, .hm-cell video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
-.hm-cell:hover img, .hm-cell:hover video { transform: scale(1.025); }
-.hm-tag {
-  position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px;
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
-  background: rgba(0,0,0,.66); color: #fff;
+.blob {
+  position: absolute; inset: 0;
+  border-radius: 53% 47% 58% 42% / 55% 60% 40% 45%;
+  background: radial-gradient(circle at 30% 26%, var(--blob-hi) 0%, var(--blob-mid) 48%, var(--blob-lo) 100%);
+  box-shadow:
+    inset 12px 16px 36px var(--blob-in-hi),
+    inset -16px -22px 40px var(--blob-in-lo),
+    0 0 90px var(--blob-glow);
+  animation: morph 8s cubic-bezier(.45,.05,.55,.95) infinite, drift 12s ease-in-out infinite;
+  filter: url(#water-ripple);
 }
-@media (max-width: 980px) { .hero-mosaic { width: min(100%, 560px); margin: 0; } }
+/* broad curved sheen */
+.blob::before {
+  content: ''; position: absolute; top: 15%; left: 17%; width: 62%; height: 15%;
+  background: linear-gradient(100deg, transparent 0%, var(--blob-sheen) 30%, var(--blob-sheen) 60%, transparent 100%);
+  border-radius: 50%; filter: blur(5px); transform: rotate(-10deg); opacity: .55;
+  animation: shimmer 6s ease-in-out infinite;
+}
+/* thin secondary slash */
+.blob::after {
+  content: ''; position: absolute; top: 42%; left: 13%; width: 24%; height: 4.5%;
+  background: linear-gradient(95deg, transparent, var(--blob-sheen) 50%, transparent);
+  border-radius: 50%; filter: blur(2px); transform: rotate(-12deg); opacity: .4;
+  animation: shimmer 8s ease-in-out infinite reverse;
+}
+@keyframes shimmer {
+  0%, 100% { opacity: .4; transform: rotate(-10deg) scaleX(1); }
+  50%      { opacity: .6; transform: rotate(-8deg) scaleX(1.08); }
+}
+@keyframes morph {
+  0%   { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
+  14%  { border-radius: 48% 52% 50% 50% / 58% 42% 58% 42%; }
+  28%  { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+  42%  { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+  56%  { border-radius: 50% 50% 35% 65% / 65% 35% 50% 50%; }
+  70%  { border-radius: 45% 55% 50% 50% / 40% 60% 40% 60%; }
+  85%  { border-radius: 58% 42% 52% 48% / 52% 48% 56% 44%; }
+  100% { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25%      { transform: translate(-2%, 1.5%) rotate(3deg) scale(1.02); }
+  50%      { transform: translate(1%, -1%) rotate(-1deg) scale(.99); }
+  75%      { transform: translate(2%, -2%) rotate(-2deg) scale(1.01); }
+}
+@media (max-width: 980px) { .blob-wrap { width: min(380px, 72vw); } }
 .case-link {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
   font-size: 13px; font-weight: 500; color: var(--ink);
@@ -453,6 +499,7 @@ section[id] { scroll-margin-top: 72px; }
 .cr-rail::-webkit-scrollbar { display: none; }
 .cr-card { flex: none; scroll-snap-align: start; display: block; }
 .cr-reel { width: 244px; }
+.cr-wide { width: 440px; }
 .cr-still { width: 340px; }
 .cr-media {
   position: relative; overflow: hidden; border-radius: var(--r-md);
@@ -460,6 +507,11 @@ section[id] { scroll-margin-top: 72px; }
 }
 .cr-reel .cr-media { aspect-ratio: 9 / 16; }
 .cr-still .cr-media { aspect-ratio: 1 / 1; }
+.cr-wide .cr-media { aspect-ratio: 16 / 9; }
+.cr-open { position: absolute; left: 12px; bottom: 12px; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: rgba(0,0,0,.66); color: #fff; transition: background .3s var(--ease), color .3s var(--ease); }
+a.cr-card:hover .cr-open { background: var(--accent); color: var(--on-accent); }
+a.cr-card:hover .cr-media img { transform: scale(1.03); }
+.cr-media img { transition: transform .9s var(--ease); }
 .cr-media img, .cr-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cr-media video { background: #000; }
 .cr-snd {
@@ -477,7 +529,7 @@ section[id] { scroll-margin-top: 72px; }
   display: block; margin-top: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--ink-meta);
 }
-@media (max-width: 720px) { .cr-reel { width: 208px; } .cr-still { width: 280px; } .cr-nav { display: none; } }
+@media (max-width: 720px) { .cr-reel { width: 208px; } .cr-still { width: 280px; } .cr-wide { width: 320px; } .cr-nav { display: none; } }
 
 .work { padding: 0 0 128px; }
 .work-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 44px; }
@@ -601,7 +653,7 @@ h1.display    { animation-delay: .13s; }
 .hero-sub     { animation-delay: .25s; }
 .hero-cta     { animation-delay: .35s; }
 
-.hero-mosaic { animation: riseIn 1s var(--ease) .20s both; }
+.blob-wrap { animation: riseIn 1s var(--ease) .20s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -630,6 +682,16 @@ h1.display    { animation-delay: .13s; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="water-ripple" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="5" result="noise">
+        <animate attributeName="baseFrequency" dur="16s" values="0.006 0.009; 0.011 0.014; 0.005 0.008; 0.009 0.012; 0.006 0.009" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <!-- ========================== HEADER ========================== -->
 <header id="hdr">
@@ -680,19 +742,10 @@ h1.display    { animation-delay: .13s; }
       </div>
     </div>
 
-    <!-- ---------- right: the work, three formats ---------- -->
-    <div class="viz hero-mosaic" id="stage">
-      <a class="hm-cell hm-reel" href="#creative" aria-label="Creative work: vertical reel">
-        <video src="creative/reel-forging.mp4" poster="creative/reel-forging.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-      </a>
-      <a class="hm-cell" href="#creative" aria-label="Creative work: Meta ad">
-        <img src="creative/ad-hook.webp" alt="Meta ad: Empty OPD slots, your patients are booking elsewhere" width="1080" height="1080" />
-      </a>
-      <a class="hm-cell" href="#creative" aria-label="Creative work: carousel">
-        <img src="creative/carousel-2.webp" alt="Carousel slide: turn online searches into patient visits" width="1080" height="1080" />
-      </a>
+    <!-- ---------- right: quiet animated form ---------- -->
+    <div class="viz" id="stage" aria-hidden="true">
+      <div class="blob-wrap"><div class="blob"></div></div>
     </div>
-  
 
   </div>
 </section>
@@ -718,7 +771,7 @@ h1.display    { animation-delay: .13s; }
     <div class="cr-hd rv">
       <div>
         <span class="eyebrow">Creative Work</span>
-        <h2 id="cr-h">Short video, ads and carousels.</h2>
+        <h2 id="cr-h">Short video, ads, carousels and motion.</h2>
       </div>
       <div class="cr-nav">
         <button type="button" id="crPrev" aria-label="Scroll creative work left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -786,6 +839,20 @@ h1.display    { animation-delay: .13s; }
         <div class="cr-media"><img src="creative/carousel-3.webp" alt="Carousel slide three: smarter marketing, stronger hospital growth" width="1080" height="1080" loading="lazy" /></div>
         <figcaption><span class="cr-t">Stronger hospital growth</span><span class="cr-m">Carousel &middot; Slide 3</span></figcaption>
       </figure>
+      <figure class="cr-card cr-wide rv">
+        <div class="cr-media">
+          <video src="creative/bento-film.mp4" poster="creative/bento-film.webp" muted loop playsinline preload="none" aria-label="Animated film explaining how conversion rate optimisation turns traffic into revenue"></video>
+          <button class="cr-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        </div>
+        <figcaption><span class="cr-t">CRO explainer film</span><span class="cr-m">Motion &middot; 32 s animated film</span></figcaption>
+      </figure>
+      <a class="cr-card cr-wide rv" href="work/ptw/PTW%20Training%20Storyboard.dc.html" target="_blank" rel="noopener">
+        <div class="cr-media">
+          <img src="creative/ptw-storyboard.webp" alt="Storyboard slide: Heavy and Light Hot Work, a five-screen safety learning module" width="640" height="360" loading="lazy" />
+          <span class="cr-open">Open storyboard &#8599;</span>
+        </div>
+        <span class="cr-t">Safety training storyboard</span><span class="cr-m">E-learning &middot; 5 screens</span>
+      </a>
   </div>
 </section>
 
@@ -1031,8 +1098,23 @@ h1.display    { animation-delay: .13s; }
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* hero reel: still poster when motion is reduced */
-  if (reduce) { var hv = document.querySelector('.hm-reel video'); if (hv) { hv.removeAttribute('autoplay'); hv.pause(); } }
+  /* gentle cursor drift on the blob: a few px, desktop pointers only */
+  var stage = document.getElementById('stage');
+  var blob = stage && stage.querySelector('.blob');
+  if (blob && !reduce && window.matchMedia('(min-width: 981px)').matches && window.matchMedia('(hover: hover)').matches) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    var tick = function () {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      blob.style.translate = (cx * 8).toFixed(2) + 'px ' + (cy * 8).toFixed(2) + 'px';
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(tick); else raf = null;
+    };
+    document.querySelector('.hero').addEventListener('mousemove', function (e) {
+      var r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+  }
 
   /* theme toggle ------------------------------------------------------ */
   var tgl = document.getElementById('themeToggle');

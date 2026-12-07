@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  :root{
+    --ink:#1B1E22; --paper:#F4F1EA; --panel:#1B1E22; --chrome:#12151A;
+    --steel:#5B6570; --line:#DDD8CC; --orange:#F2761E; --red:#E63329; --amber:#FFB020;
+    --heavy:#E8532B; --light:#3E6E8E; --good:#2E9E5B;
+    --font-display:'Barlow Condensed',sans-serif; --font-body:'IBM Plex Sans',sans-serif;
+    --type-badge:22px; --type-title:58px; --type-subtitle:28px; --type-label:19px; --type-body:23px; --type-small:19px;
+    --pad-x:90px; --pad-top:56px; --pad-bottom:56px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  @keyframes pulseRing{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.9);opacity:0;}}
+  @keyframes fadeUp{0%{opacity:0;transform:translateY(14px);}100%{opacity:1;transform:translateY(0);}}
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Cover" data-screen-label="Cover" style="background:var(--paper);width:100%;height:100%;position:relative;overflow:hidden;font-family:var(--font-body);">
+  <div style="position:absolute;top:-180px;right:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 35% 35%, var(--amber), var(--orange) 55%, var(--red) 100%);opacity:0.14;"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(45deg, var(--amber) 0 26px, var(--ink) 26px 52px);"></div>
+  <div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad-x);">
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:180px;object-fit:contain;margin-bottom:56px;">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+      <div style="width:14px;height:14px;background:var(--amber);border-radius:3px;"></div>
+      <span style="font-family:var(--font-body);font-weight:600;letter-spacing:3px;font-size:var(--type-label);color:var(--steel);text-transform:uppercase;">Permit to Work (PTW) &middot; Training Module</span>
+    </div>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:104px;line-height:1.02;color:var(--ink);margin:0;max-width:1500px;">Heavy &amp; Light<br>Hot Work</h1>
+    <p style="font-family:var(--font-body);font-size:var(--type-subtitle);color:var(--steel);margin:32px 0 0;max-width:900px;">Instructional Storyboard (SB) &mdash; five-screen learning module covering hot work classification, risk awareness, and permit requirements.</p>
+    <div style="display:flex;gap:48px;margin-top:64px;">
+      <div style="border-left:3px solid var(--orange);padding-left:18px;">
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Assignment</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--ink);">Interview Storyboard</div>
+      </div>
+      <div style="border-left:3px solid var(--orange);padding-left:18px;">
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Screens</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--ink);">01 &ndash; 05</div>
+      </div>
+      <div style="border-left:3px solid var(--orange);padding-left:18px;">
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Format</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--ink);">OST &middot; VO &middot; Visuals &middot; Animation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Screen 1 - Welcome" data-screen-label="01" data-speaker-notes="Welcome to the PTW training module. Learn Heavy & Light Hot Work, risks and permits." style="background:var(--paper);width:100%;height:100%;position:relative;font-family:var(--font-body);">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad-top) var(--pad-x) 0;">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div style="background:var(--ink);color:var(--amber);font-family:var(--font-display);font-weight:700;font-size:var(--type-badge);padding:6px 16px;border-radius:4px;letter-spacing:1px;">SCREEN 01</div>
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Learning Objective &mdash; Introduce the learner</div>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--type-title);color:var(--ink);margin:0;">Welcome</h2>
+    </div>
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:110px;object-fit:contain;">
+  </div>
+
+  <div style="display:flex;gap:56px;padding:36px var(--pad-x) var(--pad-bottom);height:calc(100% - 190px);">
+    <div style="width:900px;flex-shrink:0;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);position:relative;">
+      <div style="height:46px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 18px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="margin-left:auto;margin-right:auto;color:var(--steel);font-size:15px;">ptw-training.upl-openag.com</div>
+      </div>
+      <div style="position:relative;height:calc(100% - 46px);">
+        <image-slot id="s1-bg" shape="rect" placeholder="Drop industrial plant / PPE photo" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,12,14,.35), rgba(10,12,14,.82));"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 60px;">
+          <div style="font-size:18px;letter-spacing:4px;color:var(--amber);font-weight:600;margin-bottom:14px;">TRAINING MODULE</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:44px;line-height:1.15;">Permit to Work (PTW)</div>
+          <div style="font-family:var(--font-display);font-weight:600;font-size:26px;color:#D7D2C4;margin-top:10px;">Heavy &amp; Light Hot Work</div>
+          <div style="position:relative;margin-top:46px;width:150px;height:150px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--amber);animation:pulseRing 2s ease-out infinite;"></div>
+            <div style="position:absolute;inset:14px;border-radius:50%;border:2px solid var(--amber);animation:pulseRing 2s ease-out infinite .5s;"></div>
+            <div style="width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--orange));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:1px;color:var(--ink);box-shadow:0 12px 30px -8px rgba(0,0,0,.5);">START</div>
+          </div>
+          <div style="margin-top:22px;font-size:16px;color:#B9B3A2;letter-spacing:1px;">Click Start to Begin</div>
+        </div>
+        <div style="position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:16px;">
+          <div style="background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:8px;color:#EDEAE2;font-size:14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 2c-3 3-5 6-5 9a5 5 0 0010 0c0-3-2-6-5-9z"/></svg>
+            Permit Document
+          </div>
+          <div style="background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:8px;color:#EDEAE2;font-size:14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+            Safety Icons
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;">
+      <div>
+        <div style="display:inline-block;background:var(--amber);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">OST</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">"TRAINING MODULE / Permit to Work (PTW) / Heavy &amp; Light Hot Work / Click Start to Begin"</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--steel);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VO</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Welcome to the PTW training module. Learn Heavy &amp; Light Hot Work, risks and permits.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VISUALS</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Industrial plant, PPE worker, permit document, safety icons.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">ANIMATION / INTERACTION</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Fade-in title, zoom background, pulsing Start button.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Screen 2 - Learning Objectives" data-screen-label="02" data-speaker-notes="Overview of module objectives." style="background:var(--paper);width:100%;height:100%;position:relative;font-family:var(--font-body);">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad-top) var(--pad-x) 0;">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div style="background:var(--ink);color:var(--amber);font-family:var(--font-display);font-weight:700;font-size:var(--type-badge);padding:6px 16px;border-radius:4px;letter-spacing:1px;">SCREEN 02</div>
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Learning Objective &mdash; Introduce objectives</div>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--type-title);color:var(--ink);margin:0;">Learning Objectives</h2>
+    </div>
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:110px;object-fit:contain;">
+  </div>
+
+  <div style="display:flex;gap:56px;padding:36px var(--pad-x) var(--pad-bottom);height:calc(100% - 190px);">
+    <div style="width:900px;flex-shrink:0;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);">
+      <div style="height:46px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 18px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="margin-left:auto;margin-right:auto;color:var(--steel);font-size:15px;">ptw-training.upl-openag.com</div>
+      </div>
+      <div style="padding:46px 42px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:18px;background:#242830;border-radius:12px;padding:18px 22px;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--heavy);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2c-3 3-5 6-5 9a5 5 0 0010 0c0-3-2-6-5-9z"/></svg>
+          </div>
+          <span style="color:#EDEAE2;font-size:22px;font-weight:500;">Heavy Hot Work</span>
+          <span style="margin-left:auto;color:var(--good);font-size:22px;">&#10003;</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;background:#242830;border-radius:12px;padding:18px 22px;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v6M12 21v-6M6 12a6 6 0 0112 0"/></svg>
+          </div>
+          <span style="color:#EDEAE2;font-size:22px;font-weight:500;">Light Hot Work</span>
+          <span style="margin-left:auto;color:var(--good);font-size:22px;">&#10003;</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;background:#242830;border-radius:12px;padding:18px 22px;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--steel);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12h6M14 12h6M10 6l4 6-4 6"/></svg>
+          </div>
+          <span style="color:#EDEAE2;font-size:22px;font-weight:500;">Differences</span>
+          <span style="margin-left:auto;color:var(--good);font-size:22px;">&#10003;</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;background:#242830;border-radius:12px;padding:18px 22px;opacity:.55;border:1px dashed #4a5058;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1E22" stroke-width="2"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v3M12 16h.01"/></svg>
+          </div>
+          <span style="color:#EDEAE2;font-size:22px;font-weight:500;">Risks</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;background:#242830;border-radius:12px;padding:18px 22px;opacity:.3;border:1px dashed #4a5058;">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 3h10v18l-5-3-5 3V3z"/></svg>
+          </div>
+          <span style="color:#EDEAE2;font-size:22px;font-weight:500;">Permit Requirements</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;">
+      <div>
+        <div style="display:inline-block;background:var(--amber);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">OST</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">"Heavy Hot Work / Light Hot Work / Differences / Risks / Permit Requirements"</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--steel);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VO</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Overview of module objectives.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VISUALS</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Five safety icons.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">ANIMATION / INTERACTION</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Icons animate one by one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Screen 3 - Heavy vs Light" data-screen-label="03" data-speaker-notes="Explain Heavy vs Light Hot Work and permit requirements." style="background:var(--paper);width:100%;height:100%;position:relative;font-family:var(--font-body);">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad-top) var(--pad-x) 0;">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div style="background:var(--ink);color:var(--amber);font-family:var(--font-display);font-weight:700;font-size:var(--type-badge);padding:6px 16px;border-radius:4px;letter-spacing:1px;">SCREEN 03</div>
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Learning Objective &mdash; Understand differences</div>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--type-title);color:var(--ink);margin:0;">Heavy vs Light Hot Work</h2>
+    </div>
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:110px;object-fit:contain;">
+  </div>
+
+  <div style="display:flex;gap:56px;padding:36px var(--pad-x) var(--pad-bottom);height:calc(100% - 190px);">
+    <div style="width:900px;flex-shrink:0;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);position:relative;">
+      <div style="height:46px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 18px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="margin-left:auto;margin-right:auto;color:var(--steel);font-size:15px;">ptw-training.upl-openag.com</div>
+      </div>
+      <div style="display:flex;height:calc(100% - 46px);">
+        <div style="flex:1;background:linear-gradient(160deg,#3a1f14,#1f120c);position:relative;padding:34px 28px;">
+          <image-slot id="s3-heavy" shape="rect" placeholder="Drop welding / gas cutting photo" style="position:absolute;inset:0;width:100%;height:100%;opacity:.28;"></image-slot>
+          <div style="position:relative;">
+            <div style="display:inline-block;background:var(--heavy);color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:1px;padding:5px 14px;border-radius:4px;">HEAVY</div>
+            <ul style="list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;">
+              <li style="color:#F3E7E1;font-size:20px;display:flex;align-items:center;gap:10px;"><span style="width:8px;height:8px;background:var(--heavy);border-radius:50%;"></span>Welding</li>
+              <li style="color:#F3E7E1;font-size:20px;display:flex;align-items:center;gap:10px;"><span style="width:8px;height:8px;background:var(--heavy);border-radius:50%;"></span>Gas Cutting</li>
+              <li style="color:#F3E7E1;font-size:20px;display:flex;align-items:center;gap:10px;"><span style="width:8px;height:8px;background:var(--heavy);border-radius:50%;"></span>Grinding</li>
+            </ul>
+          </div>
+        </div>
+        <div style="flex:1;background:linear-gradient(200deg,#122530,#0d1a22);position:relative;padding:34px 28px;">
+          <image-slot id="s3-light" shape="rect" placeholder="Drop drilling / chipping photo" style="position:absolute;inset:0;width:100%;height:100%;opacity:.28;"></image-slot>
+          <div style="position:relative;text-align:right;">
+            <div style="display:inline-block;background:var(--light);color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:1px;padding:5px 14px;border-radius:4px;">LIGHT</div>
+            <ul style="list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;align-items:flex-end;">
+              <li style="color:#E4EEF3;font-size:20px;display:flex;align-items:center;gap:10px;">Drilling<span style="width:8px;height:8px;background:var(--light);border-radius:50%;"></span></li>
+              <li style="color:#E4EEF3;font-size:20px;display:flex;align-items:center;gap:10px;">Chipping<span style="width:8px;height:8px;background:var(--light);border-radius:50%;"></span></li>
+              <li style="color:#E4EEF3;font-size:20px;display:flex;align-items:center;gap:10px;">Hammering<span style="width:8px;height:8px;background:var(--light);border-radius:50%;"></span></li>
+            </ul>
+          </div>
+        </div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);width:172px;height:172px;border-radius:50%;border:5px solid var(--amber);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,22,25,.55);box-shadow:0 10px 30px rgba(0,0,0,.4);">
+          <span style="color:var(--amber);font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:1px;">PERMIT</span>
+          <span style="color:var(--amber);font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:1px;">REQUIRED</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;">
+      <div>
+        <div style="display:inline-block;background:var(--amber);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">OST</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">"Heavy: Welding, Gas Cutting, Grinding &mdash; Light: Drilling, Chipping, Hammering"</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--steel);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VO</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Explain Heavy vs Light Hot Work and permit requirements.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VISUALS</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Split-screen with welding and drilling.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">ANIMATION / INTERACTION</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Panels slide in, permit stamp appears.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Screen 4 - Risk Summary" data-screen-label="04" data-speaker-notes="Summarize risks and emphasize permit control." style="background:var(--paper);width:100%;height:100%;position:relative;font-family:var(--font-body);">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad-top) var(--pad-x) 0;">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div style="background:var(--ink);color:var(--amber);font-family:var(--font-display);font-weight:700;font-size:var(--type-badge);padding:6px 16px;border-radius:4px;letter-spacing:1px;">SCREEN 04</div>
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Learning Objective &mdash; Summarize learning</div>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--type-title);color:var(--ink);margin:0;">Risk &amp; Learning Summary</h2>
+    </div>
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:110px;object-fit:contain;">
+  </div>
+
+  <div style="display:flex;gap:56px;padding:36px var(--pad-x) var(--pad-bottom);height:calc(100% - 190px);">
+    <div style="width:900px;flex-shrink:0;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);">
+      <div style="height:46px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 18px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="margin-left:auto;margin-right:auto;color:var(--steel);font-size:15px;">ptw-training.upl-openag.com</div>
+      </div>
+      <div style="padding:38px 40px;display:flex;flex-direction:column;gap:22px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:#2c1912;border:1px solid #4a2a1c;border-radius:12px;padding:20px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--heavy)" stroke-width="2"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v3M12 16h.01"/></svg>
+              <span style="color:#fff;font-family:var(--font-display);font-weight:700;font-size:19px;">HEAVY</span>
+            </div>
+            <div style="color:#E8CFC2;font-size:18px;line-height:1.5;">Open flame.<br>High fire risk.</div>
+          </div>
+          <div style="background:#122530;border:1px solid #1e3c4c;border-radius:12px;padding:20px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--light)" stroke-width="2"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v3M12 16h.01"/></svg>
+              <span style="color:#fff;font-family:var(--font-display);font-weight:700;font-size:19px;">LIGHT</span>
+            </div>
+            <div style="color:#C9DCE6;font-size:18px;line-height:1.5;">Hidden fire risk.</div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(90deg,var(--amber),var(--orange));border-radius:12px;padding:24px 26px;box-shadow:0 14px 30px -10px rgba(242,118,30,.5);">
+          <div style="font-size:15px;letter-spacing:2px;color:#3a2200;font-weight:700;text-transform:uppercase;margin-bottom:8px;">Key Takeaway</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:26px;color:#1B1E22;line-height:1.25;">Intensity &mdash; not Responsibility &mdash; defines the risk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;">
+      <div>
+        <div style="display:inline-block;background:var(--amber);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">OST</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">"Heavy: Open flame, High fire risk. / Light: Hidden fire risk. / Key takeaway: Intensity&mdash;not Responsibility."</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--steel);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VO</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Summarize risks and emphasize permit control.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VISUALS</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Comparison chart, warning icons, permit.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">ANIMATION / INTERACTION</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Risk highlights animate, key message fades in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Screen 5 - Knowledge Check" data-screen-label="05" data-speaker-notes="Provide feedback after submission." style="background:var(--paper);width:100%;height:100%;position:relative;font-family:var(--font-body);">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:var(--pad-top) var(--pad-x) 0;">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div style="background:var(--ink);color:var(--amber);font-family:var(--font-display);font-weight:700;font-size:var(--type-badge);padding:6px 16px;border-radius:4px;letter-spacing:1px;">SCREEN 05</div>
+        <div style="font-size:var(--type-label);color:var(--steel);text-transform:uppercase;letter-spacing:2px;">Learning Objective &mdash; Assess learner</div>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--type-title);color:var(--ink);margin:0;">Knowledge Check</h2>
+    </div>
+    <img src="assets/upl-openag-logo.png" alt="UPL OpenAg" style="width:110px;object-fit:contain;">
+  </div>
+
+  <div style="display:flex;gap:56px;padding:36px var(--pad-x) var(--pad-bottom);height:calc(100% - 190px);">
+    <div style="width:900px;flex-shrink:0;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);">
+      <div style="height:46px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 18px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#3a3f46;"></div>
+        <div style="margin-left:auto;margin-right:auto;color:var(--steel);font-size:15px;">ptw-training.upl-openag.com</div>
+      </div>
+      <div style="padding:32px 38px;display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <div style="color:#EDEAE2;font-size:19px;font-weight:600;margin-bottom:12px;">Q1. Welding &amp; Gas Cutting fall under which category?</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Light Hot Work</div>
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Routine Maintenance</div>
+            <div style="background:rgba(46,158,91,.18);border:1px solid var(--good);border-radius:8px;padding:10px 14px;color:#DFF3E6;font-size:16px;display:flex;justify-content:space-between;">Heavy Hot Work<span style="color:var(--good);">&#10003;</span></div>
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Non-permit Work</div>
+          </div>
+        </div>
+        <div>
+          <div style="color:#EDEAE2;font-size:19px;font-weight:600;margin-bottom:12px;">Q2. What is the purpose of a PTW?</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Increase productivity</div>
+            <div style="background:rgba(46,158,91,.18);border:1px solid var(--good);border-radius:8px;padding:10px 14px;color:#DFF3E6;font-size:16px;display:flex;justify-content:space-between;">Control and manage high-risk work<span style="color:var(--good);">&#10003;</span></div>
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Reduce paperwork</div>
+            <div style="background:#242830;border-radius:8px;padding:10px 14px;color:#C9C5BB;font-size:16px;">Replace supervision</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:4px;">
+          <div style="background:linear-gradient(135deg,var(--amber),var(--orange));color:#1B1E22;font-family:var(--font-display);font-weight:700;font-size:16px;padding:10px 26px;border-radius:8px;">SUBMIT</div>
+          <div style="color:var(--good);font-size:15px;font-weight:600;">&#10003; Both answers correct &mdash; feedback shown instantly</div>
+          <div style="margin-left:auto;background:#3a3f46;color:#EDEAE2;font-family:var(--font-display);font-weight:700;font-size:16px;padding:10px 26px;border-radius:8px;">NEXT &rarr;</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;">
+      <div>
+        <div style="display:inline-block;background:var(--amber);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">OST</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">"Q1. Welding &amp; Gas Cutting? &mdash; Heavy Hot Work &#10003; / Q2. Purpose of PTW? &mdash; Control and manage high-risk work &#10003;"</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--steel);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VO</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Provide feedback after submission.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--orange);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">VISUALS</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Quiz interface with MCQs.</p>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:26px;">
+        <div style="display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;padding:4px 12px;border-radius:4px;margin-bottom:10px;">ANIMATION / INTERACTION</div>
+        <p style="font-size:var(--type-body);color:var(--ink);margin:0;line-height:1.5;">Submit button, instant feedback, Next enabled.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>
