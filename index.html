@@ -796,8 +796,8 @@ h1.display    { animation-delay: .13s; }
   <div class="wrap">
     <div class="work-hd rv">
       <div>
-        <span class="eyebrow">Selected Work</span>
-        <h2>Four product projects.</h2>
+        <span class="eyebrow">Product design</span>
+        <h2>Selected UI/UX work.</h2>
       </div>
       <span class="cnt">04 Projects</span>
     </div>
@@ -1135,6 +1135,42 @@ h1.display    { animation-delay: .13s; }
     prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
     next.addEventListener('click', function () { rail.scrollBy({ left:  step(), behavior: reduce ? 'auto' : 'smooth' }); });
     rail.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); edge();
+
+    /* auto-scroll: a slow drift to the right, then back to the start.
+       Stops while the visitor hovers, touches, focuses or uses the arrows. */
+    if (!reduce) {
+      var pos = 0, last = 0, holdUntil = 0, hovering = false, onScreen = false, endAt = 0, running = false;
+      var SPEED = 38; /* pixels per second */
+      var hold = function (ms) { holdUntil = performance.now() + ms; };
+      rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+      rail.addEventListener('pointerleave', function () { hovering = false; hold(600); });
+      rail.addEventListener('pointerdown', function () { hold(5000); });
+      rail.addEventListener('wheel', function () { hold(4000); }, { passive: true });
+      rail.addEventListener('touchstart', function () { hold(5000); }, { passive: true });
+      rail.addEventListener('focusin', function () { hold(6000); });
+      prev.addEventListener('click', function () { hold(5000); });
+      next.addEventListener('click', function () { hold(5000); });
+      var tick = function (now) {
+        if (!running) return;
+        var dt = Math.min(0.05, (now - last) / 1000); last = now;
+        var max = rail.scrollWidth - rail.clientWidth;
+        if (hovering || now < holdUntil) { pos = rail.scrollLeft; }
+        else if (endAt) {
+          if (now >= endAt) { endAt = 0; rail.scrollTo({ left: 0, behavior: 'smooth' }); hold(1800); }
+        } else {
+          if (pos >= max - 1) { endAt = now + 1500; }
+          else { rail.style.scrollSnapType = 'none'; pos = Math.min(max, pos + SPEED * dt); rail.scrollLeft = pos; }
+        }
+        requestAnimationFrame(tick);
+      };
+      var go = function () {
+        var should = onScreen && !document.hidden;
+        if (should && !running) { running = true; last = performance.now(); pos = rail.scrollLeft; requestAnimationFrame(tick); }
+        else if (!should) { running = false; }
+      };
+      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; go(); }, { threshold: 0.2 }).observe(rail);
+      document.addEventListener('visibilitychange', go);
+    }
 
     /* play a reel only while it is mostly on screen; sound is opt-in per reel */
     var vids = Array.prototype.slice.call(rail.querySelectorAll('video'));
