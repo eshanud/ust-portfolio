@@ -5,7 +5,7 @@
 :root{
   --pf-ink:#0A0A0A;
   --pf-cream:#FAFAF7;
-  --pf-grad:linear-gradient(135deg,#7C3AED,#FF6B6B);
+  --pf-grad:#99E0A5;
   --pf-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
 }
 
@@ -37,18 +37,6 @@
   padding:96px 32px 44px;
 }
 .pf-footer *{ box-sizing:border-box; }
-.pf-footer::before{
-  content:''; position:absolute; top:-45%; left:50%; transform:translateX(-50%);
-  width:1000px; height:680px;
-  background:radial-gradient(ellipse at center,rgba(124,58,237,.26),transparent 62%);
-  pointer-events:none;
-}
-.pf-footer::after{
-  content:''; position:absolute; bottom:-35%; right:-8%;
-  width:560px; height:560px;
-  background:radial-gradient(circle,rgba(255,107,107,.14),transparent 66%);
-  pointer-events:none;
-}
 .pf-in{ position:relative; z-index:2; max-width:1100px; margin:0 auto; }
 
 .pf-eb{
@@ -99,7 +87,7 @@
   padding-top:34px; border-top:1px solid rgba(255,255,255,.1);
 }
 .pf-home{ display:inline-flex; align-items:center; gap:11px; text-decoration:none; color:#fff; font-size:15px; font-weight:600; letter-spacing:-.01em; }
-.pf-home .pf-mk{ width:31px; height:31px; border-radius:9px; background:var(--pf-grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:800; }
+.pf-home .pf-mk{ width:31px; height:31px; border-radius:9px; background:var(--pf-grad); display:flex; align-items:center; justify-content:center; color:#09090A; font-size:12px; font-weight:800; }
 .pf-social{ display:flex; gap:10px; }
 .pf-social a{
   display:inline-flex; align-items:center; padding:8px 17px;

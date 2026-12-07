@@ -1,6 +1,6 @@
-# UTS Portfolio — Eshanki UD
+# Application Portfolio — Eshanki UD
 
-Standalone portfolio prepared for a role at the University of Technology Sydney.
+Standalone portfolio, retuned for each application. The `uts-version` tag holds the earlier version written for the University of Technology Sydney role.
 Separate repo and separate live link from the main portfolio at `eshanud.github.io`.
 
 Self-contained: the four case studies and all their assets live in this repo, so the

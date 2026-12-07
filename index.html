@@ -3,52 +3,54 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Eshanki UD — Product / UI/UX Designer</title>
-<meta name="description" content="Product / UI/UX Designer working across EV platforms, enterprise products and data-heavy interfaces — interaction flows, scalable design systems and production-ready UI." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2317181B'/%3E%3Cpath d='M56 18 L34 54 h14 l-6 28 22-38 H50 z' fill='%230E9E63'/%3E%3C/svg%3E" />
-<meta property="og:title" content="Eshanki UD — Product / UI/UX Designer" />
-<meta property="og:description" content="Designing complex products into clear, scalable experiences. EV platforms, enterprise products, data-heavy interfaces." />
+<title>Eshanki UD — Visual &amp; Product Designer</title>
+<meta name="description" content="Visual and product designer who turns dense, technical information into calm, clear visual stories — typography, hierarchy, composition and design systems that stay consistent as a brand grows." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%2399E0A5'/%3E%3C/svg%3E" />
+<meta property="og:title" content="Eshanki UD — Visual &amp; Product Designer" />
+<meta property="og:description" content="Turning complex information into calm, clear visual stories. Typography, hierarchy, composition and design systems." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="img/voltfleet-dash.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#000000" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
 /* ============================================================================
    TOKENS
-   Palette: graphite / warm off-white / one controlled electric accent.
-   The accent is green because VoltFleet — the featured product and the hero
-   visual — is built on green. A blue portfolio accent would fight the product.
+   Palette: black ground, off-white type, one soft mint accent, Public Sans.
+   Kept calm and quiet so the work carries the colour.
    ========================================================================== */
 :root {
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-          "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Helvetica Neue", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono",
           "JetBrains Mono", Menlo, Consolas, monospace;
 
-  --paper:      #FFFFFF;   /* white ground */
-  --paper-lift: #FFFFFF;   /* raised surfaces */
-  --paper-sink: #F4F4F5;   /* recessed / strip — neutral now the ground is white */
+  --paper:      #000000;   /* black ground, as on fittr.com */
+  --paper-lift: #0C0D0E;   /* raised surfaces */
+  --paper-sink: #111213;   /* recessed / strip */
 
-  --ink:    #000000;       /* black */
-  --ink-2:  #3C3F45;       /* body */
-  --ink-3:  #5F6169;       /* secondary */
-  --ink-4:  #8A8D95;       /* meta — large or non-essential only */
-  --ink-meta:#65686F;      /* small meta text — AA-safe on white AND on --paper-sink */
+  --ink:    #F5F5F5;       /* headings */
+  --ink-2:  #CBCFD2;       /* body */
+  --ink-3:  #A9AEB2;       /* secondary */
+  --ink-4:  #6B6767;       /* large / decorative only */
+  --ink-meta:#9CA2A6;      /* small meta text, AA on black */
 
-  --line:   #E5E5E7;
-  --line-2: #D1D1D5;
+  --line:   #1E2022;
+  --line-2: #33373A;
 
-  --accent:     #0E9E63;   /* graphics, indicators, rules */
-  --accent-ink: #0A7346;   /* accent on text, AA-safe on paper */
-  --accent-wash:#E8F4ED;
+  --accent:     #99E0A5;   /* soft mint */
+  --accent-ink: #99E0A5;
+  --accent-wash:#10201A;
+  --on-accent:  #09090A;
 
-  --alert:  #C8362F;
-  --warn:   #8F5D10;
+  --alert:  #E5675F;
+  --warn:   #D9A441;
 
   --r-sm: 6px;  --r-md: 10px;  --r-lg: 16px;
   --ease: cubic-bezier(.22,.61,.36,1);
@@ -69,7 +71,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-ink);
@@ -105,7 +107,7 @@ header {
 }
 header.scrolled {
   padding: 12px 0;
-  background: rgba(247,245,242,0.72);
+  background: rgba(0,0,0,0.72);
   backdrop-filter: saturate(1.6) blur(18px);
   -webkit-backdrop-filter: saturate(1.6) blur(18px);
   border-bottom-color: var(--line);
@@ -154,7 +156,7 @@ nav.main a.lnk.on::after { transform: scaleX(1); background: var(--accent); }
   transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
 }
 .btn-talk .ar { transition: transform .3s var(--ease); }
-.btn-talk:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-talk:hover { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
 .btn-talk:hover .ar { transform: translate(2px, -2px); }
 @media (max-width: 860px) { nav.main { gap: 20px; } nav.main a.lnk { font-size: 13px; } }
 @media (max-width: 560px) {
@@ -219,8 +221,8 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
               border-color .3s var(--ease), color .3s var(--ease);
 }
 .btn .ar { transition: transform .3s var(--ease); }
-.btn-primary { background: var(--ink); color: #fff; }
-.btn-primary:hover { background: #000; transform: translateY(-1px); }
+.btn-primary { background: var(--ink); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-1px); }
 .btn-primary:hover .ar { transform: translateY(2px); }
 .btn-ghost { border-color: var(--line-2); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
@@ -228,125 +230,18 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 
 
 /* ============================================================================
-   HERO VISUAL — the original blob, unboxed
-   Blob CSS is lifted verbatim from eshanud.github.io. Only the wrapper
-   positioning differs: on the live site .blob-wrap is absolutely centred
-   behind the headline; here it is centred in the hero's right column.
+   HERO VISUAL — one real project, same treatment as the work grid
    ========================================================================== */
-.viz { position: relative; display: grid; place-items: center; }
-
-.blob-wrap {
-  position: relative;
-  width: clamp(320px, 40vw, 560px);
-  aspect-ratio: 1;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.06));
+.hero-shot { display: block; position: relative; }
+.hero-shot img {
+  width: 100%; height: auto; aspect-ratio: 1288 / 805; object-fit: cover; object-position: top left;
+  border-radius: var(--r-lg); border: 1px solid var(--line);
+  transition: transform .9s var(--ease);
 }
-
-.blob {
-  position: absolute;
-  inset: 0;
-  /* Almost fully transparent — just surface reflections */
-  background:
-    /* Big curved top sheen — the main "swoop" highlight */
-    radial-gradient(ellipse 65% 18% at 50% 22%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 40%, transparent 75%),
-    /* Concentrated catch-light upper-left */
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,1) 0%, rgba(255,255,255,0.5) 4%, transparent 12%),
-    /* Soft side reflection right */
-    radial-gradient(ellipse 12% 50% at 88% 50%, rgba(255,255,255,0.4), transparent 70%),
-    /* Subtle warm bottom refraction */
-    radial-gradient(ellipse 50% 25% at 50% 78%, rgba(255,250,245,0.18), transparent 75%),
-    /* Bright thin meniscus rim — the glass edge */
-    radial-gradient(circle at 50% 50%, transparent 78%, rgba(255,255,255,0.5) 88%, rgba(180,185,200,0.25) 96%, rgba(100,110,130,0.15) 100%),
-    /* Whisper of body */
-    rgba(255,255,255,0.03);
-  /* Real lens distortion — this is what makes the text behind look refracted */
-  backdrop-filter: blur(6px) saturate(1.35) brightness(1.08) contrast(1.08);
-  -webkit-backdrop-filter: blur(6px) saturate(1.35) brightness(1.08) contrast(1.08);
-  border-radius: 53% 47% 58% 42% / 55% 60% 40% 45%;
-  animation: morph 7s cubic-bezier(.45,.05,.55,.95) infinite, drift 11s ease-in-out infinite;
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255,255,255,0.25),
-    inset 10px 14px 32px rgba(255,255,255,0.55),
-    inset -10px -14px 30px rgba(140,150,170,0.12),
-    inset 0 -4px 12px rgba(255,255,255,0.15);
-  /* SVG turbulence for living, flowing surface */
-  filter: url(#water-ripple);
-}
-
-/* Big curved sheen streak — main highlight */
-.blob::before {
-  content: '';
-  position: absolute;
-  top: 16%; left: 18%;
-  width: 65%; height: 16%;
-  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.55) 20%, rgba(255,255,255,0.95) 48%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.3) 78%, transparent 100%);
-  border-radius: 50%;
-  filter: blur(3px);
-  transform: rotate(-10deg);
-  opacity: 0.9;
-  animation: shimmer 6s ease-in-out infinite;
-}
-/* Secondary thin reflection slash */
-.blob::after {
-  content: '';
-  position: absolute;
-  top: 42%; left: 14%;
-  width: 28%; height: 5%;
-  background: linear-gradient(95deg, transparent, rgba(255,255,255,0.65) 50%, transparent);
-  border-radius: 50%;
-  filter: blur(1.5px);
-  transform: rotate(-12deg);
-  opacity: 0.75;
-  animation: shimmer 8s ease-in-out infinite reverse;
-}
-
-/* Tiny sparkle dots — subtle catchlights */
-.caustic {
-  position: absolute;
-  width: 5px; height: 5px;
-  background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0.5) 30%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(0.4px);
-}
-.caustic.c1 { top: 32%; left: 62%; animation: drift-c1 9s ease-in-out infinite; }
-.caustic.c2 { top: 68%; left: 40%; width: 3px; height: 3px; animation: drift-c2 12s ease-in-out infinite; }
-.caustic.c3 { top: 78%; left: 58%; width: 4px; height: 4px; animation: drift-c3 10s ease-in-out infinite; }
-.caustic.c4 { top: 48%; left: 78%; width: 2px; height: 2px; animation: drift-c1 8s ease-in-out infinite reverse; }
-
-@keyframes drift-c1 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  50%      { transform: translate(10px, -14px) scale(1.3); opacity: 1; }
-}
-@keyframes drift-c2 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  50%      { transform: translate(-12px, -10px) scale(0.7); opacity: 0.9; }
-}
-@keyframes drift-c3 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  50%      { transform: translate(8px, 12px) scale(1.4); opacity: 0.95; }
-}
-@keyframes shimmer {
-  0%, 100% { opacity: 0.85; transform: rotate(-10deg) scaleX(1); }
-  50%      { opacity: 1;    transform: rotate(-8deg) scaleX(1.08); }
-}
-@keyframes morph {
-  0%   { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
-  14%  { border-radius: 48% 52% 50% 50% / 58% 42% 58% 42%; }
-  28%  { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
-  42%  { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
-  56%  { border-radius: 50% 50% 35% 65% / 65% 35% 50% 50%; }
-  70%  { border-radius: 45% 55% 50% 50% / 40% 60% 40% 60%; }
-  85%  { border-radius: 58% 42% 52% 48% / 52% 48% 56% 44%; }
-  100% { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
-}
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  25%      { transform: translate(-2%, 1.5%) rotate(3deg) scale(1.02); }
-  50%      { transform: translate(1%, -1%) rotate(-1deg) scale(0.99); }
-  75%      { transform: translate(2%, -2%) rotate(-2deg) scale(1.01); }
+.hero-shot:hover img { transform: scale(1.012); }
+.hero-shot-cap {
+  display: block; margin-top: 14px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-meta);
 }
 .case-link {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
@@ -434,6 +329,17 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 .also-thumb img { width: 100%; height: 100%; object-fit: cover;
   transform: scale(1.005); transition: transform .9s var(--ease); }
 .also-card:hover .also-thumb img { transform: scale(1.04); }
+/* video card — dark tile with the Helix mark and a play badge */
+.also-thumb.helix-bg { position: relative; background: #0a0a0a; }
+.helix-thumb { position: absolute; top: 50%; left: 50%; width: 42%; transform: translate(-50%, -50%); transition: transform .6s var(--ease); }
+.also-card:hover .helix-thumb { transform: translate(-50%, -50%) scale(1.08); }
+.play-badge {
+  position: absolute; bottom: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,.92); color: #0a0a0a; display: flex; align-items: center; justify-content: center;
+  transition: transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease);
+}
+.play-badge svg { width: 14px; height: 14px; margin-left: 1px; }
+.also-card:hover .play-badge { background: var(--accent); color: var(--on-accent); transform: scale(1.08); }
 /* placeholder tile — replace the span with an <img> when a cover exists */
 .also-ph {
   width: 100%; height: 100%;
@@ -441,8 +347,8 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
   font-family: var(--mono); font-size: 12px; letter-spacing: .16em;
   color: var(--ink-meta);
   background:
-    linear-gradient(rgba(0,0,0,.04) 1px, transparent 1px) 0 0 / 100% 24px,
-    linear-gradient(90deg, rgba(0,0,0,.04) 1px, transparent 1px) 0 0 / 24px 100%,
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 100%,
     var(--paper-sink);
 }
 .also-t {
@@ -517,8 +423,8 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
   width: 100%; height: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
   background:
-    linear-gradient(rgba(23,24,27,.045) 1px, transparent 1px) 0 0 / 100% 26px,
-    linear-gradient(90deg, rgba(23,24,27,.045) 1px, transparent 1px) 0 0 / 26px 100%,
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 26px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 26px 100%,
     var(--paper-sink);
 }
 .ph-tile .pl {
@@ -581,14 +487,12 @@ h1.display    { animation-delay: .13s; }
 .hero-sub     { animation-delay: .25s; }
 .hero-cta     { animation-delay: .35s; }
 
-.blob-wrap  { animation: riseIn 1s var(--ease) .20s both; }
+.hero-shot  { animation: riseIn 1s var(--ease) .20s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1; transform: none; }
-  /* keep the blob as a still object rather than a blank space */
-  .blob { filter: none; }
 }
 
 /* Short laptop viewports: keep the hero near 90vh so the headline, copy
@@ -600,19 +504,12 @@ h1.display    { animation-delay: .13s; }
   .hero-cta { margin-top: 26px; }
 
   .hero-eyebrow { margin-bottom: 20px; }
-  .blob-wrap { width: clamp(300px, 32vw, 420px); }
 }
 @media (min-width: 981px) and (max-height: 760px) {
   .hero { padding: 108px 0 36px; }
-  .blob-wrap { width: clamp(280px, 28vw, 360px); }
 }
 
-@media (max-width: 980px) {
-
-  .blob-wrap { width: min(400px, 72vw); }
-}
 @media (max-width: 560px) {
-  .blob-wrap { width: min(300px, 78vw); }
   /* standalone text link needs a real tap target (WCAG 2.5.8 min 24px) */
   .case-link { padding: 6px 0 7px; }
 }
@@ -620,24 +517,12 @@ h1.display    { animation-delay: .13s; }
 </head>
 <body>
 
-<!-- SVG filters (water ripple — slow, big, organic flow) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="water-ripple" x="-15%" y="-15%" width="130%" height="130%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="5" result="noise">
-        <animate attributeName="baseFrequency" dur="14s" values="0.006 0.009; 0.011 0.014; 0.005 0.008; 0.009 0.012; 0.006 0.009" repeatCount="indefinite"/>
-        <animate attributeName="seed" dur="20s" values="5;8;3;6;5" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-</svg>
 <!-- ========================== HEADER ========================== -->
 <header id="hdr">
   <div class="wrap head-inner">
     <a class="brand" href="#top" aria-label="Eshanki UD — home">
       <span class="nm">Eshanki UD</span>
-      <span class="desc">Product / UI&#47;UX Designer</span>
+      <span class="desc">Visual / Product Designer</span>
     </a>
     <nav class="main">
       <a class="lnk" href="#featured">Work</a>
@@ -656,14 +541,15 @@ h1.display    { animation-delay: .13s; }
 
     <!-- ---------- left ---------- -->
     <div class="hero-copy">
-      <span class="eyebrow hero-eyebrow"><span class="dot"></span>Product · UI/UX · EV Experiences</span>
+      <span class="eyebrow hero-eyebrow"><span class="dot"></span>Visual Design · Storytelling · Design Systems</span>
 
-      <h1 class="display">Designing complex products into clear, <span class="hl">scalable experiences.</span></h1>
+      <h1 class="display">Turning complex information into <span class="hl">calm, clear visual stories.</span></h1>
 
       <p class="hero-sub">
-        Product / UI/UX Designer working across EV platforms, enterprise products and
-        data-heavy interfaces, from early concepts and interaction flows to scalable
-        design systems and production-ready interfaces.
+        Visual designer with a product-design foundation. I make dense, technical
+        information &mdash; fleet data, lending risk, care schedules &mdash; easy to follow
+        through typography, hierarchy and composition, and keep it recognisably one
+        brand with design systems that scale.
       </p>
 
       <div class="hero-cta">
@@ -676,16 +562,16 @@ h1.display    { animation-delay: .13s; }
       </div>
     </div>
 
-    <!-- ---------- right: the blob ---------- -->
-    <div class="viz" id="stage">
-      <div class="blob-wrap">
-        <div class="blob"></div>
-        <i class="caustic c1"></i>
-        <i class="caustic c2"></i>
-        <i class="caustic c3"></i>
-        <i class="caustic c4"></i>
-      </div>
-    </div>
+    <!-- ---------- right: lead project ---------- -->
+    <a class="viz hero-shot" id="stage" href="Cards/voltfleet.html" aria-label="VoltFleet case study">
+      <img src="img/voltfleet-dash.webp"
+           srcset="img/voltfleet-dash.webp 1288w, img/voltfleet-dash@2x.webp 2576w"
+           sizes="(max-width: 980px) 100vw, 52vw"
+           alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue"
+           width="1288" height="805" />
+      <span class="hero-shot-cap">VoltFleet &middot; Operations dashboard</span>
+    </a>
+  
 
   </div>
 </section>
@@ -696,28 +582,13 @@ h1.display    { animation-delay: .13s; }
 
   <div class="marquee" aria-hidden="true">
     <div class="mq-track">
-      <span class="mq-set">
-        <i>Product Design</i><i>Interaction Design</i><i>Automotive / EV UX</i><i>HMI Exploration</i>
-        <i>Dashboard Design</i><i>Information Architecture</i><i>Design Systems</i><i>Design Tokens</i>
-        <i>Figma</i><i>Prototyping</i><i>Developer Handoff</i><i>User Research</i>
-        <i>Data Visualisation</i><i>State Design</i><i>Systems Thinking</i>
-      </span>
-      <span class="mq-set">
-        <i>Product Design</i><i>Interaction Design</i><i>Automotive / EV UX</i><i>HMI Exploration</i>
-        <i>Dashboard Design</i><i>Information Architecture</i><i>Design Systems</i><i>Design Tokens</i>
-        <i>Figma</i><i>Prototyping</i><i>Developer Handoff</i><i>User Research</i>
-        <i>Data Visualisation</i><i>State Design</i><i>Systems Thinking</i>
-      </span>
+      <span class="mq-set"><i>Visual Design</i><i>Typography</i><i>Hierarchy &amp; Composition</i><i>Visual Storytelling</i><i>Brand Identity</i><i>Design Systems</i><i>Design Tokens</i><i>Information Design</i><i>Data Visualisation</i><i>Figma</i><i>Photoshop</i><i>Illustrator</i><i>Developer Handoff</i><i>Feedback &amp; Iteration</i></span>
+      <span class="mq-set"><i>Visual Design</i><i>Typography</i><i>Hierarchy &amp; Composition</i><i>Visual Storytelling</i><i>Brand Identity</i><i>Design Systems</i><i>Design Tokens</i><i>Information Design</i><i>Data Visualisation</i><i>Figma</i><i>Photoshop</i><i>Illustrator</i><i>Developer Handoff</i><i>Feedback &amp; Iteration</i></span>
     </div>
   </div>
 
   <!-- screen readers get the list once, without the duplicated marquee copy -->
-  <ul class="sr-only">
-    <li>Product Design</li><li>Interaction Design</li><li>Automotive / EV UX</li><li>HMI Exploration</li>
-    <li>Dashboard Design</li><li>Information Architecture</li><li>Design Systems</li><li>Design Tokens</li>
-    <li>Figma</li><li>Prototyping</li><li>Developer Handoff</li><li>User Research</li>
-    <li>Data Visualisation</li><li>State Design</li><li>Systems Thinking</li>
-  </ul>
+  <ul class="sr-only"><li>Visual Design</li><li>Typography</li><li>Hierarchy &amp; Composition</li><li>Visual Storytelling</li><li>Brand Identity</li><li>Design Systems</li><li>Design Tokens</li><li>Information Design</li><li>Data Visualisation</li><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Developer Handoff</li><li>Feedback &amp; Iteration</li></ul>
 </section>
 
 <!-- ========================== SELECTED WORK ========================== -->
@@ -726,7 +597,7 @@ h1.display    { animation-delay: .13s; }
     <div class="work-hd rv">
       <div>
         <span class="eyebrow">Selected Work</span>
-        <h2>Products, systems and experiences.</h2>
+        <h2>Complex information, made clear.</h2>
       </div>
       <span class="cnt">04 Projects</span>
     </div>
@@ -816,7 +687,7 @@ h1.display    { animation-delay: .13s; }
 <section class="also" aria-labelledby="also-hd">
   <div class="wrap">
     <span class="eyebrow rv">Also Worked On</span>
-    <h2 class="also-hd rv" id="also-hd">Other projects and collaborations.</h2>
+    <h2 class="also-hd rv" id="also-hd">Brand, mobile and web work.</h2>
   </div>
   <!-- The first set is real. The second is a verbatim duplicate that exists only
        so the marquee loops seamlessly — it is inert and hidden from assistive
@@ -828,6 +699,9 @@ h1.display    { animation-delay: .13s; }
     <div class="also-track">
 
       <span class="also-set">
+        <a class="also-card" href="helix-explainer.html" target="_blank" rel="noopener">
+          <span class="also-thumb helix-bg"><svg class="helix-thumb" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M30 25 Q 50 40, 70 55 Q 50 70, 30 70" stroke="#FF5B02" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 25 Q 50 40, 30 55 Q 50 70, 70 70" stroke="#FF5B02" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.55"/></svg><span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="also-t">Helix</span><span class="also-m">Motion &middot; Explainer Video</span></a>
         <a class="also-card" href="Cards/compound.html">
           <span class="also-thumb"><img src="img/compound-cover.png" alt="Compound — daily expense and savings app" loading="lazy" /></span>
           <span class="also-t">Compound</span><span class="also-m">Fintech · Case Study</span></a>
@@ -855,6 +729,9 @@ h1.display    { animation-delay: .13s; }
       </span>
 
       <span class="also-set" aria-hidden="true" inert>
+        <span class="also-card">
+          <span class="also-thumb helix-bg"><svg class="helix-thumb" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M30 25 Q 50 40, 70 55 Q 50 70, 30 70" stroke="#FF5B02" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 25 Q 50 40, 30 55 Q 50 70, 70 70" stroke="#FF5B02" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.55"/></svg><span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="also-t">Helix</span><span class="also-m">Motion &middot; Explainer Video</span></span>
         <span class="also-card">
           <span class="also-thumb"><img src="img/compound-cover.png" alt="" loading="lazy" /></span>
           <span class="also-t">Compound</span><span class="also-m">Fintech · Case Study</span></span>
@@ -890,32 +767,32 @@ h1.display    { animation-delay: .13s; }
   <div class="wrap grid">
     <div class="rv">
       <span class="eyebrow">About</span>
-      <h2>Complex systems. Clear interfaces.</h2>
+      <h2>Clear visuals. Calm hierarchy.</h2>
       <p>
-        <strong>I&rsquo;m Eshanki UD, a Product / UI/UX Designer working on complex digital
-        products from fleet operations and lending pipelines to payment states and care
-        platforms.</strong>
+        <strong>I&rsquo;m Eshanki UD, a designer with a product-design foundation who treats
+        every screen as a visual story: what the viewer understands first, what comes next,
+        and what they do about it.</strong>
       </p>
       <p>
-        I work from structure outward: understanding how information moves, deciding what
-        deserves priority on screen, and building components and design tokens that keep
-        experiences consistent as products scale.
+        I start from the objective &mdash; what the piece is for and who it is for &mdash; then
+        decide what deserves the most weight. Typography, hierarchy and composition carry the
+        message; the design system keeps it recognisably one brand as it grows.
       </p>
       <p>
-        I work closely with engineers and product stakeholders across large Figma systems,
-        using <strong>Auto Layout, components, variants, tokens and light/dark theming</strong>
-        to create clear, scalable and production-ready interfaces.
+        I&rsquo;m used to dense, high-stakes information, and to making it accurate, calm and
+        easy to follow. I build in Figma with <strong>components, variants, tokens and light/dark
+        theming</strong>, welcome feedback, and push back when something could be better.
       </p>
     </div>
 
     <div class="rv d2" id="experience">
       <span class="eyebrow">Experience &amp; Capability</span>
       <div class="spec" style="margin-top:22px">
-        <div class="spec-row"><span class="k">Focus</span><span class="v">EV &amp; Automotive UX<small>Fleet operations, connected vehicle, HMI exploration</small></span></div>
-        <div class="spec-row"><span class="k">Systems</span><span class="v">Design systems &amp; tokens<small>Components, variants, auto layout, light/dark, handoff</small></span></div>
-        <div class="spec-row"><span class="k">Tools</span><span class="v">Figma · Adobe XD · Photoshop · Illustrator</span></div>
+        <div class="spec-row"><span class="k">Focus</span><span class="v">Visual design &amp; storytelling<small>Typography, hierarchy and composition across screens and sequences</small></span></div>
+        <div class="spec-row"><span class="k">Systems</span><span class="v">Design systems &amp; tokens<small>Components, variants, auto layout, light/dark &mdash; one consistent look as it scales</small></span></div>
+        <div class="spec-row"><span class="k">Tools</span><span class="v">Figma · Photoshop · Illustrator · Adobe XD</span></div>
         <div class="spec-row"><span class="k">Education</span><span class="v">B.Des Product Design<small>MIT School of Design · 2024</small></span></div>
-        <div class="spec-row"><span class="k">Based</span><span class="v">Pune, India<small>Open to relocation and remote collaboration</small></span></div>
+        <div class="spec-row"><span class="k">Based</span><span class="v">Pune, India<small>Open to full-time roles</small></span></div>
       </div>
     </div>
   </div>
@@ -926,10 +803,10 @@ h1.display    { animation-delay: .13s; }
   <div class="wrap grid">
     <div class="rv">
       <span class="eyebrow">Contact</span>
-      <h2>Let&rsquo;s talk about the complex one.</h2>
+      <h2>Let&rsquo;s talk about the brief.</h2>
       <p>
-        Happy to walk through any of these systems in detail — research, IA decisions,
-        component structure and the Figma files behind them.
+        Happy to walk through how any of these went from objective to final visuals &mdash;
+        the thinking, the hierarchy decisions and the Figma files behind them.
       </p>
       <a class="mailto" href="mailto:eshanki.ud@gmail.com">eshanki.ud@gmail.com
         <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
@@ -941,8 +818,8 @@ h1.display    { animation-delay: .13s; }
 <footer>
   <div class="wrap fi">
     <span>&copy; 2026 Eshanki UD</span>
-    <span>Product / UI&#47;UX Designer · Pune, India</span>
-    <span>Updated August 2026</span>
+    <span>Visual / Product Designer · Pune, India</span>
+    <span>Updated December 2026</span>
   </div>
 </footer>
 
@@ -978,30 +855,6 @@ h1.display    { animation-delay: .13s; }
     var el = document.getElementById(id); if (el) spy.observe(el);
   });
 
-  /* gentle cursor drift on the blob — a few px, desktop pointers only */
-  var stage = document.getElementById('stage');
-  var blob = stage && stage.querySelector('.blob');
-  if (blob && !reduce && window.matchMedia('(min-width: 981px)').matches &&
-      window.matchMedia('(hover: hover)').matches) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    stage.addEventListener('mousemove', function (e) {
-      var r = stage.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width  - 0.5) * 2;
-      ty = ((e.clientY - r.top)  / r.height - 0.5) * 2;
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    stage.addEventListener('mouseleave', function () {
-      tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick);
-    });
-    function tick() {
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      /* offset only — the element's own morph/drift keyframes own `transform` */
-      blob.style.translate = (cx * 6).toFixed(2) + 'px ' + (cy * 6).toFixed(2) + 'px';
-      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(tick);
-      else raf = null;
-    }
-  }
 })();
 </script>
 
