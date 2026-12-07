@@ -285,17 +285,23 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 /* ============================================================================
    HERO VISUAL — one real project, same treatment as the work grid
    ========================================================================== */
-.hero-shot { display: block; position: relative; }
-.hero-shot img {
-  width: 100%; height: auto; aspect-ratio: 1288 / 805; object-fit: cover; object-position: top left;
-  border-radius: var(--r-lg); border: 1px solid var(--line);
-  transition: transform .9s var(--ease);
+.hero-mosaic {
+  display: grid; grid-template-columns: 377fr 327fr; grid-template-rows: 1fr 1fr; gap: 16px;
+  aspect-ratio: 720 / 670; width: min(100%, calc((100vh - 230px) * 1.07)); margin-left: auto;
 }
-.hero-shot:hover img { transform: scale(1.012); }
-.hero-shot-cap {
-  display: block; margin-top: 14px;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-meta);
+.hm-cell {
+  position: relative; display: block; overflow: hidden; min-height: 0;
+  border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--paper-sink);
 }
+.hm-reel { grid-row: 1 / span 2; }
+.hm-cell img, .hm-cell video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
+.hm-cell:hover img, .hm-cell:hover video { transform: scale(1.025); }
+.hm-tag {
+  position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(0,0,0,.66); color: #fff;
+}
+@media (max-width: 980px) { .hero-mosaic { width: min(100%, 560px); margin: 0; } }
 .case-link {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
   font-size: 13px; font-weight: 500; color: var(--ink);
@@ -595,7 +601,7 @@ h1.display    { animation-delay: .13s; }
 .hero-sub     { animation-delay: .25s; }
 .hero-cta     { animation-delay: .35s; }
 
-.hero-shot  { animation: riseIn 1s var(--ease) .20s both; }
+.hero-mosaic { animation: riseIn 1s var(--ease) .20s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -674,15 +680,18 @@ h1.display    { animation-delay: .13s; }
       </div>
     </div>
 
-    <!-- ---------- right: lead project ---------- -->
-    <a class="viz hero-shot" id="stage" href="Cards/voltfleet.html" aria-label="VoltFleet case study">
-      <img src="img/voltfleet-dash.webp"
-           srcset="img/voltfleet-dash.webp 1288w, img/voltfleet-dash@2x.webp 2576w"
-           sizes="(max-width: 980px) 100vw, 52vw"
-           alt="VoltFleet operations dashboard — fleet utilisation, battery charge states and maintenance queue"
-           width="1288" height="805" />
-      <span class="hero-shot-cap">VoltFleet &middot; Operations dashboard</span>
-    </a>
+    <!-- ---------- right: the work, three formats ---------- -->
+    <div class="viz hero-mosaic" id="stage">
+      <a class="hm-cell hm-reel" href="#creative" aria-label="Creative work: vertical reel">
+        <video src="creative/reel-forging.mp4" poster="creative/reel-forging.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      </a>
+      <a class="hm-cell" href="#creative" aria-label="Creative work: Meta ad">
+        <img src="creative/ad-hook.webp" alt="Meta ad: Empty OPD slots, your patients are booking elsewhere" width="1080" height="1080" />
+      </a>
+      <a class="hm-cell" href="#creative" aria-label="Creative work: carousel">
+        <img src="creative/carousel-2.webp" alt="Carousel slide: turn online searches into patient visits" width="1080" height="1080" />
+      </a>
+    </div>
   
 
   </div>
@@ -738,6 +747,20 @@ h1.display    { animation-delay: .13s; }
           <button class="cr-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
         </div>
         <figcaption><span class="cr-t">Tourism</span><span class="cr-m">Reel &middot; Vertical video</span></figcaption>
+      </figure>
+      <figure class="cr-card cr-reel rv">
+        <div class="cr-media">
+          <video src="creative/reel-tourism-1.mp4" poster="creative/reel-tourism-1.webp" muted loop playsinline preload="none" aria-label="Short vertical tourism reel about a traveller browsing hotels on a phone"></video>
+          <button class="cr-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        </div>
+        <figcaption><span class="cr-t">Tourism, quick cut</span><span class="cr-m">Reel &middot; Vertical video</span></figcaption>
+      </figure>
+      <figure class="cr-card cr-reel rv">
+        <div class="cr-media">
+          <video src="creative/reel-brand-voice.mp4" poster="creative/reel-brand-voice.webp" muted loop playsinline preload="none" aria-label="Vertical explainer reel comparing brand voice and brand tone"></video>
+          <button class="cr-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        </div>
+        <figcaption><span class="cr-t">Brand voice vs brand tone</span><span class="cr-m">Reel &middot; Explainer</span></figcaption>
       </figure>
       <figure class="cr-card cr-still rv">
         <div class="cr-media"><img src="creative/ad-hook.webp" alt="Meta ad: Empty OPD slots, your patients are booking elsewhere" width="1080" height="1080" loading="lazy" /></div>
@@ -1007,6 +1030,9 @@ h1.display    { animation-delay: .13s; }
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero reel: still poster when motion is reduced */
+  if (reduce) { var hv = document.querySelector('.hm-reel video'); if (hv) { hv.removeAttribute('autoplay'); hv.pause(); } }
 
   /* theme toggle ------------------------------------------------------ */
   var tgl = document.getElementById('themeToggle');
