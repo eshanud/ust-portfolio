@@ -57,10 +57,8 @@
   --accent-wash:#10201A;
   --on-accent:  #09090A;
   --on-ink:     #09090A;   /* text on an --ink-coloured fill */
-  --spot: rgba(255,255,255,.10);
-  --blob-hi: #596067; --blob-mid: #1F2327; --blob-lo: #08090A;
-  --blob-in-hi: rgba(255,255,255,.10); --blob-in-lo: rgba(0,0,0,.55);
-  --blob-glow: rgba(153,224,165,.16); --blob-shadow: rgba(0,0,0,.55); --blob-sheen: rgba(255,255,255,.7);
+  --tick-rgb: 255,255,255;   /* hero field: resting lines */
+  --tick-on-rgb: 153,224,165; /* hero field: lines in focus */
   --hdr-bg:     rgba(0,0,0,0.72);
   --grid:       rgba(255,255,255,.05);
 
@@ -91,10 +89,8 @@
   --accent-wash:#E8F4ED;
   --on-accent:  #09090A;
   --on-ink:     #FFFFFF;
-  --spot: rgba(111,203,134,.10);
-  --blob-hi: #FFFFFF; --blob-mid: #E8EBED; --blob-lo: #BCC3C9;
-  --blob-in-hi: rgba(255,255,255,.95); --blob-in-lo: rgba(110,122,134,.35);
-  --blob-glow: rgba(111,203,134,.22); --blob-shadow: rgba(20,30,40,.18); --blob-sheen: rgba(255,255,255,1);
+  --tick-rgb: 10,10,10;
+  --tick-on-rgb: 27,122,60;
   --hdr-bg:     rgba(255,255,255,0.78);
   --grid:       rgba(0,0,0,.045);
 
@@ -293,61 +289,17 @@ h1.display .hl { color: var(--accent-ink); font-weight: 600; }
 /* ============================================================================
    HERO VISUAL — one real project, same treatment as the work grid
    ========================================================================== */
-.viz { position: relative; display: grid; place-items: center; }
-.viz::before {
-  content: ''; position: absolute; inset: -12%; pointer-events: none;
-  background: radial-gradient(closest-side, var(--spot), transparent 72%);
+.viz { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.field {
+  display: block; width: min(100%, 660px); aspect-ratio: 1.08 / 1; touch-action: pan-y;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
 }
-.blob-wrap {
-  position: relative; width: clamp(300px, 36vw, 540px); aspect-ratio: 1;
-  filter: drop-shadow(0 40px 60px var(--blob-shadow));
+.field-hint {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-meta); padding-right: 6%;
 }
-.blob {
-  position: absolute; inset: 0;
-  border-radius: 53% 47% 58% 42% / 55% 60% 40% 45%;
-  background: radial-gradient(circle at 30% 26%, var(--blob-hi) 0%, var(--blob-mid) 48%, var(--blob-lo) 100%);
-  box-shadow:
-    inset 12px 16px 36px var(--blob-in-hi),
-    inset -16px -22px 40px var(--blob-in-lo),
-    0 0 90px var(--blob-glow);
-  animation: morph 8s cubic-bezier(.45,.05,.55,.95) infinite, drift 12s ease-in-out infinite;
-  filter: url(#water-ripple);
-}
-/* broad curved sheen */
-.blob::before {
-  content: ''; position: absolute; top: 15%; left: 17%; width: 62%; height: 15%;
-  background: linear-gradient(100deg, transparent 0%, var(--blob-sheen) 30%, var(--blob-sheen) 60%, transparent 100%);
-  border-radius: 50%; filter: blur(5px); transform: rotate(-10deg); opacity: .55;
-  animation: shimmer 6s ease-in-out infinite;
-}
-/* thin secondary slash */
-.blob::after {
-  content: ''; position: absolute; top: 42%; left: 13%; width: 24%; height: 4.5%;
-  background: linear-gradient(95deg, transparent, var(--blob-sheen) 50%, transparent);
-  border-radius: 50%; filter: blur(2px); transform: rotate(-12deg); opacity: .4;
-  animation: shimmer 8s ease-in-out infinite reverse;
-}
-@keyframes shimmer {
-  0%, 100% { opacity: .4; transform: rotate(-10deg) scaleX(1); }
-  50%      { opacity: .6; transform: rotate(-8deg) scaleX(1.08); }
-}
-@keyframes morph {
-  0%   { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
-  14%  { border-radius: 48% 52% 50% 50% / 58% 42% 58% 42%; }
-  28%  { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
-  42%  { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
-  56%  { border-radius: 50% 50% 35% 65% / 65% 35% 50% 50%; }
-  70%  { border-radius: 45% 55% 50% 50% / 40% 60% 40% 60%; }
-  85%  { border-radius: 58% 42% 52% 48% / 52% 48% 56% 44%; }
-  100% { border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%; }
-}
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  25%      { transform: translate(-2%, 1.5%) rotate(3deg) scale(1.02); }
-  50%      { transform: translate(1%, -1%) rotate(-1deg) scale(.99); }
-  75%      { transform: translate(2%, -2%) rotate(-2deg) scale(1.01); }
-}
-@media (max-width: 980px) { .blob-wrap { width: min(380px, 72vw); } }
+@media (max-width: 980px) { .viz { align-items: flex-start; } .field { width: min(100%, 520px); } .field-hint { padding-right: 0; } }
 .case-link {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
   font-size: 13px; font-weight: 500; color: var(--ink);
@@ -653,7 +605,7 @@ h1.display    { animation-delay: .13s; }
 .hero-sub     { animation-delay: .25s; }
 .hero-cta     { animation-delay: .35s; }
 
-.blob-wrap { animation: riseIn 1s var(--ease) .20s both; }
+.viz { animation: riseIn 1s var(--ease) .20s both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -682,16 +634,7 @@ h1.display    { animation-delay: .13s; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="water-ripple" x="-15%" y="-15%" width="130%" height="130%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="5" result="noise">
-        <animate attributeName="baseFrequency" dur="16s" values="0.006 0.009; 0.011 0.014; 0.005 0.008; 0.009 0.012; 0.006 0.009" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-</svg>
+
 
 <!-- ========================== HEADER ========================== -->
 <header id="hdr">
@@ -743,8 +686,9 @@ h1.display    { animation-delay: .13s; }
     </div>
 
     <!-- ---------- right: quiet animated form ---------- -->
-    <div class="viz" id="stage" aria-hidden="true">
-      <div class="blob-wrap"><div class="blob"></div></div>
+    <div class="viz" id="stage">
+      <canvas id="field" class="field" aria-hidden="true"></canvas>
+      <span class="field-hint" aria-hidden="true">Move your cursor to bring it into focus</span>
     </div>
 
   </div>
@@ -817,27 +761,11 @@ h1.display    { animation-delay: .13s; }
       </figure>
       <figure class="cr-card cr-still rv">
         <div class="cr-media"><img src="creative/ad-hook.webp" alt="Meta ad: Empty OPD slots, your patients are booking elsewhere" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Hook</span><span class="cr-m">Meta ad &middot; Hospital</span></figcaption>
-      </figure>
-      <figure class="cr-card cr-still rv">
-        <div class="cr-media"><img src="creative/ad-problem.webp" alt="Meta ad: Visibility equals patient enquiries, high versus low visibility" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Problem</span><span class="cr-m">Meta ad &middot; Hospital</span></figcaption>
-      </figure>
-      <figure class="cr-card cr-still rv">
-        <div class="cr-media"><img src="creative/ad-solution.webp" alt="Meta ad: Make your hospital the first choice" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Solution</span><span class="cr-m">Meta ad &middot; Hospital</span></figcaption>
+        <figcaption><span class="cr-t">Hospital enquiries</span><span class="cr-m">Meta ad &middot; Static</span></figcaption>
       </figure>
       <figure class="cr-card cr-still rv">
         <div class="cr-media"><img src="creative/carousel-1.webp" alt="Carousel slide one: smart digital growth for hospitals" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Smart digital growth</span><span class="cr-m">Carousel &middot; Slide 1</span></figcaption>
-      </figure>
-      <figure class="cr-card cr-still rv">
-        <div class="cr-media"><img src="creative/carousel-2.webp" alt="Carousel slide two: turn online searches into patient visits" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Searches into visits</span><span class="cr-m">Carousel &middot; Slide 2</span></figcaption>
-      </figure>
-      <figure class="cr-card cr-still rv">
-        <div class="cr-media"><img src="creative/carousel-3.webp" alt="Carousel slide three: smarter marketing, stronger hospital growth" width="1080" height="1080" loading="lazy" /></div>
-        <figcaption><span class="cr-t">Stronger hospital growth</span><span class="cr-m">Carousel &middot; Slide 3</span></figcaption>
+        <figcaption><span class="cr-t">Smart digital growth</span><span class="cr-m">Carousel &middot; Cover slide</span></figcaption>
       </figure>
       <figure class="cr-card cr-wide rv">
         <div class="cr-media">
@@ -1098,22 +1026,80 @@ h1.display    { animation-delay: .13s; }
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* gentle cursor drift on the blob: a few px, desktop pointers only */
-  var stage = document.getElementById('stage');
-  var blob = stage && stage.querySelector('.blob');
-  if (blob && !reduce && window.matchMedia('(min-width: 981px)').matches && window.matchMedia('(hover: hover)').matches) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    var tick = function () {
-      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-      blob.style.translate = (cx * 8).toFixed(2) + 'px ' + (cy * 8).toFixed(2) + 'px';
-      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(tick); else raf = null;
+  /* hero field --------------------------------------------------------
+     A grid of fine lines. Left alone they drift in loose disorder; near the
+     cursor they snap into calm, parallel order and pick up the accent. */
+  var cv = document.getElementById('field');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), hero = document.querySelector('.hero');
+    var W = 0, H = 0, gap = 28, cols = 0, rows = 0, ox = 0, oy = 0;
+    var base = [255, 255, 255], on = [153, 224, 165];
+    var px = 0, py = 0, lastMove = -1e9, running = false, visible = true, t0 = performance.now();
+    var rgb = function (v, d) { var p = String(v).split(',').map(function (n) { return parseFloat(n); }); return p.length === 3 && p.every(isFinite) ? p : d; };
+    var readTheme = function () {
+      var cs = getComputedStyle(document.documentElement);
+      base = rgb(cs.getPropertyValue('--tick-rgb'), base);
+      on = rgb(cs.getPropertyValue('--tick-on-rgb'), on);
     };
-    document.querySelector('.hero').addEventListener('mousemove', function (e) {
-      var r = stage.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
+    var size = function () {
+      var r = cv.getBoundingClientRect(); if (!r.width) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W < 420 ? 20 : 28;
+      cols = Math.max(2, Math.floor(W / gap)); rows = Math.max(2, Math.floor(H / gap));
+      ox = (W - (cols - 1) * gap) / 2; oy = (H - (rows - 1) * gap) / 2;
+      if (!px && !py) { px = W / 2; py = H / 2; }
+    };
+    var draw = function (now) {
+      var t = (now - t0) / 1000;
+      /* target: the pointer while it is active, otherwise a slow wander */
+      var idle = now - lastMove > 2200;
+      var tx = idle ? W * (0.5 + 0.30 * Math.sin(t * 0.5)) : tx0;
+      var ty = idle ? H * (0.5 + 0.26 * Math.sin(t * 0.37 + 1)) : ty0;
+      px += (tx - px) * 0.09; py += (ty - py) * 0.09;
+      var R = Math.min(W, H) * 0.44;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round'; ctx.lineWidth = 1.8;
+      for (var j = 0; j < rows; j++) {
+        for (var i = 0; i < cols; i++) {
+          var x = ox + i * gap, y = oy + j * gap;
+          var n = Math.sin(x * 0.011 + t * 0.5) * 1.6 + Math.cos(y * 0.013 - t * 0.4) * 1.6 + Math.sin((x + y) * 0.006 + t * 0.3) * 1.2;
+          var d = Math.sqrt((px - x) * (px - x) + (py - y) * (py - y));
+          var w = Math.max(0, 1 - d / R); w = w * w * (3 - 2 * w);
+          var vx = Math.cos(n) * (1 - w) + w, vy = Math.sin(n) * (1 - w);
+          var ang = Math.atan2(vy, vx);
+          var len = 6 + 13 * w, c = Math.cos(ang) * len / 2, s2 = Math.sin(ang) * len / 2;
+          var r = Math.round(base[0] + (on[0] - base[0]) * w), g = Math.round(base[1] + (on[1] - base[1]) * w), bl = Math.round(base[2] + (on[2] - base[2]) * w);
+          ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + bl + ',' + (0.2 + 0.7 * w).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(x - c, y - s2); ctx.lineTo(x + c, y + s2); ctx.stroke();
+        }
+      }
+    };
+    var tx0 = 0, ty0 = 0;
+    var loop = function (now) { if (!running) return; draw(now); requestAnimationFrame(loop); };
+    var start = function () { if (!running && visible && !document.hidden && !reduce) { running = true; requestAnimationFrame(loop); } };
+    var stop = function () { running = false; };
+
+    readTheme(); size();
+    new MutationObserver(function () { readTheme(); if (reduce) draw(performance.now()); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    window.addEventListener('resize', function () { size(); if (reduce) draw(performance.now()); });
+    if (reduce) {
+      /* still frame: order gathered at the centre, no animation */
+      draw(performance.now());
+    } else {
+      var move = function (e) {
+        var r = cv.getBoundingClientRect();
+        tx0 = e.clientX - r.left; ty0 = e.clientY - r.top; lastMove = performance.now();
+      };
+      hero.addEventListener('pointermove', move, { passive: true });
+      hero.addEventListener('pointerdown', move, { passive: true });
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(cv);
+      document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+      start();
+    }
   }
 
   /* theme toggle ------------------------------------------------------ */
